@@ -847,15 +847,42 @@ let activePair="EUR/USD";
 
 /* NAVIGATION */
 
-function showView(id){
-    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-    document.getElementById(id).classList.add("active");
-    window.scrollTo(0,0);
 
-    if(id==="terminal"){
+function showView(id){
+    window.location.hash = id;
+    renderPage(id);
+}
+
+function renderPage(id){
+    document.querySelectorAll(".view").forEach(v=>{
+        v.classList.remove("active");
+    });
+
+    let page = document.getElementById(id);
+
+    if(page){
+        page.classList.add("active");
+    } else {
+        document.getElementById("home").classList.add("active");
+    }
+
+    if(id === "terminal"){
         setup();
     }
+
+    window.scrollTo(0,0);
 }
+
+window.addEventListener("load",function(){
+    let page = window.location.hash.replace("#","") || "home";
+    renderPage(page);
+});
+
+window.addEventListener("hashchange",function(){
+    let page = window.location.hash.replace("#","") || "home";
+    renderPage(page);
+});
+
 
 /* REGISTER */
 
