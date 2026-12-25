@@ -6,47 +6,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VANTAGE FX | Global Trading</title>
 <style>
-:root{--green:#15a34a;--green2:#77bf55;--dark:#07111f;--panel:#0e1b2d;--line:#263950;--muted:#94a8bd;--white:#fff;--red:#e34e64}
+:root{--green:#15a34a;--green2:#77bf55;--dark:#07111f;--panel:#0e1b2d;--line:#263950;--muted:#94a8bd;--red:#e34e64}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--dark);color:white}
-button,input,select{font:inherit}
-button{cursor:pointer}
-a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
 .hidden{display:none!important}
 .topbar{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#0b1829;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.brand{font-size:25px;font-weight:800;color:var(--green2);letter-spacing:1px}
-.brand span{color:white}
-.nav{display:flex;align-items:center;gap:22px}
-.nav a{color:#c2d0df}
+.brand{font-size:25px;font-weight:800;color:var(--green2);letter-spacing:1px}.brand span{color:white}
+.nav{display:flex;align-items:center;gap:22px}.nav a{color:#c2d0df}
 .btn{background:linear-gradient(90deg,var(--green2),var(--green));color:white;border:0;padding:13px 20px;border-radius:7px;font-weight:bold}
 .btn2{background:#21364c;color:white;border:0;padding:13px 20px;border-radius:7px}
-.view{display:none;min-height:calc(100vh - 72px)}
-.view.active{display:block}
+.view{display:none;min-height:calc(100vh - 72px)}.view.active{display:block}
 .hero{padding:80px 7%;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;background:radial-gradient(ellipse at 80% 20%,#19324d,transparent 50%)}
-.hero h1{font-size:55px;line-height:1.1}
-.hero h1 span{color:var(--green2)}
+.hero h1{font-size:55px;line-height:1.1}.hero h1 span{color:var(--green2)}
 .hero p{font-size:17px;line-height:1.8;color:#a9bbcf}
 .hero-actions{display:flex;gap:14px;margin-top:28px}
 .market-card,.panel,.feature{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
 .market-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}
 .market-row:last-child{border-bottom:0}
 .green{color:#38d49b}.red{color:#ff7386}
-.section{padding:60px 7%}
-.section h2{text-align:center;font-size:32px}
+.section{padding:60px 7%}.section h2{text-align:center;font-size:32px}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
 .feature p{color:var(--muted);line-height:1.7}
 .footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line)}
 .auth-screen{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;background:#fff;color:#171b22;padding:35px 20px}
-.auth-card{width:100%;max-width:440px}
-.auth-logo{text-align:center;margin-bottom:35px;font-size:30px;font-weight:800;color:#151b20}
-.auth-logo span{color:#65b54f}
-.auth-title{text-align:center;font-size:20px;font-weight:500;margin-bottom:32px}
+.auth-card{width:100%;max-width:440px}.auth-logo{text-align:center;margin-bottom:35px;font-size:30px;font-weight:800;color:#151b20}
+.auth-logo span{color:#65b54f}.auth-title{text-align:center;font-size:20px;font-weight:500;margin-bottom:32px}
 .auth-label{display:block;margin:20px 0 9px;font-size:16px}
 .auth-input{width:100%;height:43px;border:1px solid #ddd;border-radius:8px;padding:0 15px;font-size:15px;color:#202020;background:#fff}
 .auth-input:focus{outline:1px solid #65b54f;border-color:#65b54f}
 .auth-options{display:flex;justify-content:space-between;align-items:center;margin:25px 0}
-.auth-options a,.signup a{color:#59a94a}
-.remember{display:flex;gap:8px;align-items:center}
+.auth-options a,.signup a{color:#59a94a}.remember{display:flex;gap:8px;align-items:center}
 .remember input{accent-color:#65b54f;width:20px;height:20px}
 .auth-submit{width:100%;height:42px;background:linear-gradient(90deg,#7abe58,#0b9e4b);color:white;border:0;border-radius:7px;font-size:13px;font-weight:bold}
 .or-row{display:flex;align-items:center;gap:15px;margin:28px 0;color:#888}
@@ -57,8 +47,7 @@ a{text-decoration:none;color:inherit}
 .auth-message{display:none;background:#fff4e0;color:#79531a;padding:12px;border-radius:7px;font-size:13px;margin:12px 0}
 .account-choice{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:25px}
 .choice{padding:22px;border:1px solid #d8e5d9;border-radius:10px;background:#f9fff9;text-align:center}
-.choice h3{margin:0 0 12px;color:#1d3527}
-.choice p{font-size:13px;color:#65776a;line-height:1.5}
+.choice h3{margin:0 0 12px;color:#1d3527}.choice p{font-size:13px;color:#65776a;line-height:1.5}
 .choice button{width:100%;background:linear-gradient(90deg,#7abe58,#0b9e4b);color:white;border:0;border-radius:7px;padding:12px;font-weight:bold}
 .terminal{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 72px)}
 .sidebar{background:#0b1829;border-right:1px solid var(--line);padding:15px}
@@ -71,24 +60,19 @@ a{text-decoration:none;color:inherit}
 .notice{padding:13px 16px;background:#182c40;border:1px solid #2b465e;border-radius:8px;color:#a7bdd2;font-size:12px;line-height:1.6;margin-bottom:18px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px}
-.stat small{display:block;color:var(--muted);margin-bottom:10px}
-.stat strong{font-size:22px}
+.stat small{display:block;color:var(--muted);margin-bottom:10px}.stat strong{font-size:22px}
 .content-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.7fr);gap:16px}
-.panel{margin-bottom:16px;min-width:0}
-.panel h3{margin-top:0}
+.panel{margin-bottom:16px;min-width:0}.panel h3{margin-top:0}
 .chart-box{height:480px;border-radius:8px;overflow:hidden;background:#081321}
 .chart-box iframe{width:100%;height:100%;border:0}
 .order-input{width:100%;padding:12px;background:#071321;border:1px solid #30445c;border-radius:7px;color:white;margin:8px 0 15px}
 .trade-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .buy{background:#19b78c;color:#07151c;border:0;padding:13px;border-radius:7px;font-weight:bold}
 .sell{background:#e34e64;color:white;border:0;padding:13px;border-radius:7px;font-weight:bold}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:500px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:500px}
 td,th{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line);font-size:13px}
-th{color:var(--muted)}
-.badge{background:#21384e;color:#bcd3e8;padding:5px 9px;border-radius:20px;font-size:11px}
-.badge.green-badge{background:#143d30;color:#7be0b7}
-.badge.pending{background:#463922;color:#f5d38b}
+th{color:var(--muted)}.badge{background:#21384e;color:#bcd3e8;padding:5px 9px;border-radius:20px;font-size:11px}
+.badge.green-badge{background:#143d30;color:#7be0b7}.badge.pending{background:#463922;color:#f5d38b}
 .empty{text-align:center;color:var(--muted);padding:28px}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
 .profile-item{background:#091626;padding:15px;border:1px solid var(--line);border-radius:8px}
@@ -125,14 +109,9 @@ th{color:var(--muted)}
 <p style="font-size:12px">Demo trading and real account services are separate. Real trading requires a connected broker and backend.</p>
 </div>
 <div class="market-card">
-<h3>Market Watch</h3>
-<div class="market-row"><span>EUR/USD</span><b class="green">1.08425</b></div>
-<div class="market-row"><span>GBP/USD</span><b class="red">1.27140</b></div>
-<div class="market-row"><span>USD/JPY</span><b class="green">149.825</b></div>
-<div class="market-row"><span>USD/INR</span><b class="green">83.1200</b></div>
-<div class="market-row"><span>EUR/INR</span><b class="red">90.2250</b></div>
-<div class="market-row"><span>Gold XAU/USD</span><b class="green">2328.50</b></div>
-<p style="font-size:11px;color:var(--muted)">Sample quotes for website preview</p>
+<h3>Market Watch <span id="homeFeedStatus" class="badge">Connecting…</span></h3>
+<div id="homeMarketRows"></div>
+<p style="font-size:11px;color:var(--muted)" id="homeMarketTime">Fetching market quotes…</p>
 </div>
 </div>
 <div class="section">
@@ -154,6 +133,7 @@ th{color:var(--muted)}
 <div class="choice"><h3>Real Account</h3><p>Login to your real trading account. Account balance comes from the secure backend.</p><button onclick="chooseAccount('real')">REAL LOGIN</button></div>
 </div>
 <div class="signup">Already have an account? <a href="#" onclick="showView('login');return false">Log in</a></div>
+<div class="signup"><a href="#" onclick="showView('register');return false">Create a new account</a></div>
 </div></div>
 </section>
 
@@ -194,27 +174,67 @@ th{color:var(--muted)}
 <div class="terminal">
 <aside class="sidebar">
 <div class="sidebar-title">TRADING WORKSPACE</div>
-<button class="active" onclick="terminalPage('trade',this)">Trading</button><button onclick="terminalPage('markets',this)">Markets</button><button onclick="terminalPage('positions',this)">Open Positions</button><button onclick="terminalPage('history',this)">Trade History</button>
+<button class="active" onclick="terminalPage('trade',this)">Trading</button>
+<button onclick="terminalPage('markets',this)">Markets</button>
+<button onclick="terminalPage('positions',this)">Open Positions</button>
+<button onclick="terminalPage('history',this)">Trade History</button>
 <div class="sidebar-title">MY ACCOUNT</div>
-<button onclick="terminalPage('dashboard',this)">Dashboard</button><button onclick="terminalPage('funds',this)">Account Funds</button><button onclick="terminalPage('kyc',this)">KYC Verification</button><button onclick="terminalPage('support',this)">Support</button><button onclick="logout()">Log Out</button>
+<button onclick="terminalPage('dashboard',this)">Dashboard</button>
+<button onclick="terminalPage('funds',this)">Account Funds</button>
+<button onclick="terminalPage('kyc',this)">KYC Verification</button>
+<button onclick="terminalPage('support',this)">Support</button>
+<button onclick="logout()">Log Out</button>
 </aside>
 <div class="terminal-main">
 <div class="page-head"><h1>Welcome, <span id="welcomeName">Trader</span></h1><span id="accountBadge" class="badge">Demo Account</span></div>
 <div class="notice" id="accountNotice">Demo funds are virtual. Real balances come from the backend.</div>
-<div class="stats"><div class="stat"><small>Account Balance</small><strong id="balance">$10,000.00</strong></div><div class="stat"><small>Equity</small><strong id="equity">$10,000.00</strong></div><div class="stat"><small>Open Positions</small><strong id="openCount">0</strong></div><div class="stat"><small>Account Type</small><strong id="accountTypeText">Demo</strong></div></div>
+<div class="stats">
+<div class="stat"><small>Account Balance</small><strong id="balance">$10,000.00</strong></div>
+<div class="stat"><small>Equity</small><strong id="equity">$10,000.00</strong></div>
+<div class="stat"><small>Open Positions</small><strong id="openCount">0</strong></div>
+<div class="stat"><small>Account Type</small><strong id="accountTypeText">Demo</strong></div>
+</div>
 
-<div id="trade" class="terminal-page"><div class="content-grid">
-<div class="panel"><h3>Live Market Chart</h3><select id="chartPair" class="order-input" onchange="drawChart()"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>USD/INR</option><option>EUR/INR</option><option>GBP/INR</option><option>Gold XAU/USD</option><option>Silver XAG/USD</option></select><div id="tvChart" class="chart-box"></div></div>
-<div class="panel"><h3>Order Ticket</h3><label>Instrument</label><select id="orderPair" class="order-input" onchange="chartPair.value=this.value;drawChart()"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>USD/INR</option><option>EUR/INR</option><option>GBP/INR</option><option>Gold XAU/USD</option><option>Silver XAG/USD</option></select>
-<label>Volume (Lots)</label><input id="orderLots" class="order-input" type="number" value="0.10" min="0.01" step="0.01"><div class="trade-buttons"><button class="buy" onclick="placeOrder('BUY')">BUY</button><button class="sell" onclick="placeOrder('SELL')">SELL</button></div><p style="font-size:11px;color:var(--muted);line-height:1.6">Preview trades are local and do not execute with a broker.</p></div></div>
+<div id="trade" class="terminal-page">
+<div class="content-grid">
+<div class="panel"><h3>Market Chart</h3>
+<select id="chartPair" class="order-input" onchange="drawChart()">
+<option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>USD/INR</option><option>EUR/INR</option><option>GBP/INR</option><option>Gold XAU/USD</option><option>Silver XAG/USD</option>
+</select>
+<div id="tvChart" class="chart-box"></div>
+</div>
+<div class="panel"><h3>Order Ticket</h3>
+<label>Instrument</label><select id="orderPair" class="order-input" onchange="chartPair.value=this.value;drawChart()">
+<option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>USD/INR</option><option>EUR/INR</option><option>GBP/INR</option><option>Gold XAU/USD</option><option>Silver XAG/USD</option>
+</select>
+<label>Volume (Lots)</label><input id="orderLots" class="order-input" type="number" value="0.10" min="0.01" step="0.01">
+<div class="trade-buttons"><button class="buy" onclick="placeOrder('BUY')">BUY</button><button class="sell" onclick="placeOrder('SELL')">SELL</button></div>
+<p style="font-size:11px;color:var(--muted);line-height:1.6">Demo orders are simulated locally and do not execute with a broker.</p>
+</div>
+</div>
 <div class="panel"><h3>Open Positions</h3><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Status</th><th>Action</th></tr></thead><tbody id="positionRows"></tbody></table></div><div id="positionEmpty" class="empty">No open positions</div></div>
 </div>
 
-<div id="markets" class="terminal-page hidden"><div class="panel"><h3>Market Watch</h3><div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Bid</th><th>Ask</th><th>Change</th><th>Action</th></tr></thead><tbody id="marketRows"></tbody></table></div><p style="font-size:11px;color:var(--muted)">Sample market data. Live quotes require a provider.</p></div></div>
+<div id="markets" class="terminal-page hidden"><div class="panel"><h3>Market Watch <span id="feedStatus" class="badge">Connecting…</span></h3><div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Bid</th><th>Ask</th><th>Change</th><th>Market</th><th>Action</th></tr></thead><tbody id="marketRows"></tbody></table></div><p id="marketTime" style="font-size:11px;color:var(--muted)">Loading live market feed…</p><p style="font-size:11px;color:var(--muted)">Indicative third-party quotes. Not broker execution prices.</p></div></div>
+
 <div id="positions" class="terminal-page hidden"><div class="panel"><h3>Open Positions</h3><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Status</th><th>Action</th></tr></thead><tbody id="positionRows2"></tbody></table></div></div></div>
+
 <div id="history" class="terminal-page hidden"><div class="panel"><h3>Trade History</h3><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Result</th><th>Closed</th></tr></thead><tbody id="historyRows"></tbody></table></div><div id="historyEmpty" class="empty">No closed trades yet</div></div></div>
-<div id="dashboard" class="terminal-page hidden"><div class="panel"><h3>My Account</h3><div class="profile-grid"><div class="profile-item"><small>Name</small><strong id="profileName">—</strong></div><div class="profile-item"><small>Email</small><strong id="profileEmail">—</strong></div><div class="profile-item"><small>Phone</small><strong id="profilePhone">—</strong></div><div class="profile-item"><small>Country</small><strong id="profileCountry">—</strong></div><div class="profile-item"><small>Account Type</small><strong id="profileType">—</strong></div><div class="profile-item"><small>Account Status</small><strong id="profileStatus">—</strong></div></div></div></div>
-<div id="funds" class="terminal-page hidden"><div class="panel"><h3>Demo Account Funds</h3><p id="demoFundsText" style="color:var(--muted)">Virtual funds only.</p><div id="demoFundsForm" class="funds-form"><input id="addFundsAmount" type="number" min="1" max="10000000" step="1" placeholder="Amount to add in USD"><button onclick="addDemoFunds()">Add Virtual Funds</button></div><div id="realFundsInfo" class="notice hidden">Real account funds cannot be added from this page. Balance comes from backend/broker records.</div></div><div class="panel"><h3>Real Account Deposits</h3><p style="color:var(--muted);line-height:1.7">Real deposits and withdrawals require a broker and secure payment integration. This website does not change real balances.</p></div></div>
+
+<div id="dashboard" class="terminal-page hidden"><div class="panel"><h3>My Account</h3><div class="profile-grid">
+<div class="profile-item"><small>Name</small><strong id="profileName">—</strong></div>
+<div class="profile-item"><small>Email</small><strong id="profileEmail">—</strong></div>
+<div class="profile-item"><small>Phone</small><strong id="profilePhone">—</strong></div>
+<div class="profile-item"><small>Country</small><strong id="profileCountry">—</strong></div>
+<div class="profile-item"><small>Account Type</small><strong id="profileType">—</strong></div>
+<div class="profile-item"><small>Account Status</small><strong id="profileStatus">—</strong></div>
+</div></div></div>
+
+<div id="funds" class="terminal-page hidden"><div class="panel"><h3>Demo Account Funds</h3><p style="color:var(--muted)">Virtual funds only.</p>
+<div id="demoFundsForm" class="funds-form"><input id="addFundsAmount" type="number" min="1" max="10000000" step="1" placeholder="Amount to add in USD"><button onclick="addDemoFunds()">Add Virtual Funds</button></div>
+<div id="realFundsInfo" class="notice hidden">Real account funds cannot be added from this page. Balance comes from backend/broker records.</div>
+</div><div class="panel"><h3>Real Account Deposits</h3><p style="color:var(--muted);line-height:1.7">Real deposits and withdrawals require a broker and secure payment integration. This website does not change real balances.</p></div></div>
+
 <div id="kyc" class="terminal-page hidden"><div class="panel"><h3>KYC Verification</h3><p style="color:var(--muted)">Identity verification service is not connected yet.</p><span class="badge pending">Pending Verification</span></div></div>
 <div id="support" class="terminal-page hidden"><div class="panel"><h3>Support</h3><p style="color:var(--muted)">Support service is not connected yet.</p><label>Message</label><input class="order-input" id="supportMsg" placeholder="Enter your support request"><button class="btn" onclick="sendSupport()">Send Request</button></div></div>
 </div></div>
@@ -222,23 +242,27 @@ th{color:var(--muted)}
 
 <script>
 const BACKEND_URL="https://vantage-fx-backend.netlify.app/api";
+const MARKET_API="https://biquote.io/api/latest";
+
 let currentUser=null,accountType="demo",demoBalance=10000,demoOrders=[],demoHistory=[],nextTicket=500001;
 let authToken=null;
 
-const pairs=[
-{pair:"EUR/USD",bid:"1.08425",ask:"1.08442",change:"+0.18%"},
-{pair:"GBP/USD",bid:"1.27140",ask:"1.27158",change:"-0.12%"},
-{pair:"USD/JPY",bid:"149.825",ask:"149.842",change:"+0.21%"},
-{pair:"AUD/USD",bid:"0.65920",ask:"0.65937",change:"+0.09%"},
-{pair:"USD/CHF",bid:"0.89120",ask:"0.89139",change:"-0.07%"},
-{pair:"USD/CAD",bid:"1.36240",ask:"1.36258",change:"+0.05%"},
-{pair:"NZD/USD",bid:"0.61230",ask:"0.61248",change:"-0.04%"},
-{pair:"USD/INR",bid:"83.1200",ask:"83.1450",change:"+0.11%"},
-{pair:"EUR/INR",bid:"90.2250",ask:"90.2600",change:"-0.08%"},
-{pair:"GBP/INR",bid:"105.6300",ask:"105.6800",change:"+0.16%"},
-{pair:"Gold XAU/USD",bid:"2328.50",ask:"2329.20",change:"+0.35%"},
-{pair:"Silver XAG/USD",bid:"29.180",ask:"29.220",change:"+0.22%"}
+const marketSymbols=[
+{pair:"EUR/USD",symbol:"EURUSD"},
+{pair:"GBP/USD",symbol:"GBPUSD"},
+{pair:"USD/JPY",symbol:"USDJPY"},
+{pair:"AUD/USD",symbol:"AUDUSD"},
+{pair:"USD/CHF",symbol:"USDCHF"},
+{pair:"USD/CAD",symbol:"USDCAD"},
+{pair:"NZD/USD",symbol:"NZDUSD"},
+{pair:"USD/INR",symbol:"USDINR"},
+{pair:"EUR/INR",symbol:"EURINR"},
+{pair:"GBP/INR",symbol:"GBPINR"},
+{pair:"Gold XAU/USD",symbol:"XAUUSD"},
+{pair:"Silver XAG/USD",symbol:"XAGUSD"}
 ];
+
+let pairs=[];
 
 function showView(id){
  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
@@ -247,10 +271,26 @@ function showView(id){
  window.scrollTo(0,0);
  if(id==="terminal")setupTerminal();
 }
-window.addEventListener("popstate",()=>{let id=location.hash.substring(1)||"home";document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));if(document.getElementById(id))document.getElementById(id).classList.add("active");if(id==="terminal")setupTerminal();});
-function chooseAccount(type){accountType=type;document.getElementById("loginHeading").textContent=type==="demo"?"DEMO ACCOUNT LOG IN":"REAL ACCOUNT LOG IN";showView("login");}
-function message(id,text){let el=document.getElementById(id);el.textContent=text;el.style.display="block";}
-function hideMessage(id){let el=document.getElementById(id);el.textContent="";el.style.display="none";}
+window.addEventListener("popstate",()=>{
+ let id=location.hash.substring(1)||"home";
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ if(document.getElementById(id))document.getElementById(id).classList.add("active");
+ if(id==="terminal")setupTerminal();
+});
+
+function chooseAccount(type){
+ accountType=type;
+ document.getElementById("loginHeading").textContent=type==="demo"?"DEMO ACCOUNT LOG IN":"REAL ACCOUNT LOG IN";
+ showView("login");
+}
+function message(id,text){
+ let el=document.getElementById(id);
+ el.textContent=text;el.style.display="block";
+}
+function hideMessage(id){
+ let el=document.getElementById(id);
+ el.textContent="";el.style.display="none";
+}
 
 async function registerUser(e){
  e.preventDefault();hideMessage("registerMessage");
@@ -266,12 +306,17 @@ async function registerUser(e){
    body:JSON.stringify({name,email,password,accountType:type,phone,country})
   });
   const data=await response.json().catch(()=>({}));
-  if(!response.ok){message("registerMessage",data.message||data.error||"Registration failed. Please check your details.");return;}
+  if(!response.ok){
+   message("registerMessage",data.message||data.error||"Registration failed. Please check your details.");
+   return;
+  }
   accountType=type;
-  message("registerMessage",type==="demo"?"Demo account created successfully. Please log in.":"Real account registration submitted. Your account may require verification before login.");
+  message("registerMessage","Account created successfully. Please log in.");
   document.getElementById("loginEmail").value=email;
   setTimeout(()=>showView("login"),1400);
- }catch(err){message("registerMessage","Could not connect to backend. Please try again.");}
+ }catch(err){
+  message("registerMessage","Could not connect to backend. Please try again.");
+ }
 }
 
 async function loginUser(e){
@@ -284,8 +329,14 @@ async function loginUser(e){
    body:JSON.stringify({email,password,accountType})
   });
   const data=await response.json().catch(()=>({}));
-  if(!response.ok){message("loginMessage",data.message||data.error||"Login failed. Check your email and password.");return;}
-  if(!data.token){message("loginMessage","Backend login succeeded but did not return an authentication token. Check API response format.");return;}
+  if(!response.ok){
+   message("loginMessage",data.message||data.error||"Login failed. Check your email and password.");
+   return;
+  }
+  if(!data.token){
+   message("loginMessage","Login succeeded but no authentication token was returned.");
+   return;
+  }
   authToken=data.token;
   currentUser=data.user||data.account||{name:email.split("@")[0],email};
   sessionStorage.setItem("vfxToken",authToken);
@@ -293,17 +344,25 @@ async function loginUser(e){
   sessionStorage.setItem("vfxUser",JSON.stringify(currentUser));
   await loadRealBalance();
   showView("terminal");
- }catch(err){message("loginMessage","Backend connection failed. Please check your connection and try again.");}
+ }catch(err){
+  message("loginMessage","Backend connection failed. Please check your connection and try again.");
+ }
 }
 
-function forgotPassword(){message("loginMessage","Password reset is not configured yet. Please contact support.");}
-function googleLogin(){alert("Google login requires OAuth setup on your backend.");}
+function forgotPassword(){
+ message("loginMessage","Password reset is not configured yet. Please contact support.");
+}
+function googleLogin(){
+ alert("Google login requires OAuth setup on your backend.");
+}
 
 async function loadRealBalance(){
  if(!authToken)authToken=sessionStorage.getItem("vfxToken");
  if(!authToken)return;
  try{
-  const response=await fetch(BACKEND_URL+"/account/balance",{headers:{"Authorization":"Bearer "+authToken}});
+  const response=await fetch(BACKEND_URL+"/account/balance",{
+   headers:{"Authorization":"Bearer "+authToken}
+  });
   const data=await response.json().catch(()=>({}));
   if(response.ok){
    demoBalance=Number(data.balance??data.account?.balance??0);
@@ -313,25 +372,38 @@ async function loadRealBalance(){
 }
 
 async function addDemoFunds(){
- if(accountType!=="demo"){alert("Virtual top-ups are only available for Demo Accounts.");return;}
+ if(accountType!=="demo"){
+  alert("Virtual top-ups are only available for Demo Accounts.");return;
+ }
  const amount=Number(document.getElementById("addFundsAmount").value);
- if(!amount||amount<1||amount>10000000){alert("Enter a valid amount between $1 and $10,000,000.");return;}
+ if(!amount||amount<1||amount>10000000){
+  alert("Enter a valid amount between $1 and $10,000,000.");return;
+ }
  try{
   const response=await fetch(BACKEND_URL+"/account/demo/add-funds",{
-   method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+authToken},
+   method:"POST",
+   headers:{"Content-Type":"application/json","Authorization":"Bearer "+authToken},
    body:JSON.stringify({amount})
   });
   const data=await response.json().catch(()=>({}));
-  if(!response.ok){alert(data.message||data.error||"Could not add demo funds.");return;}
+  if(!response.ok){
+   alert(data.message||data.error||"Could not add demo funds.");return;
+  }
   demoBalance=Number(data.balance??data.newBalance??demoBalance+amount);
   document.getElementById("addFundsAmount").value="";
   updateStats();
   alert("$"+amount.toLocaleString()+" virtual funds added.");
- }catch(e){alert("Could not connect to backend to add virtual funds.");}
+ }catch(e){
+  alert("Could not connect to backend to add virtual funds.");
+ }
 }
 
 function setupTerminal(){
- if(!currentUser){currentUser=JSON.parse(sessionStorage.getItem("vfxUser")||"null");accountType=sessionStorage.getItem("vfxAccountType")||"demo";authToken=sessionStorage.getItem("vfxToken");}
+ if(!currentUser){
+  currentUser=JSON.parse(sessionStorage.getItem("vfxUser")||"null");
+  accountType=sessionStorage.getItem("vfxAccountType")||"demo";
+  authToken=sessionStorage.getItem("vfxToken");
+ }
  if(currentUser){
   document.getElementById("welcomeName").textContent=currentUser.name||"Trader";
   document.getElementById("profileName").textContent=currentUser.name||"—";
@@ -345,24 +417,187 @@ function setupTerminal(){
  document.getElementById("accountTypeText").textContent=accountType==="demo"?"Demo":"Real";
  document.getElementById("demoFundsForm").classList.toggle("hidden",accountType!=="demo");
  document.getElementById("realFundsInfo").classList.toggle("hidden",accountType!=="real");
- document.getElementById("accountNotice").textContent=accountType==="demo"?"Demo funds are virtual. Top-ups are handled by the backend. Demo orders are simulated.":"Real account balance comes from the backend. This website cannot manually change real balances.";
+ document.getElementById("accountNotice").textContent=accountType==="demo"?
+ "Demo funds are virtual. Top-ups are handled by the backend. Demo orders are simulated.":
+ "Real account balance comes from the backend. This website cannot manually change real balances.";
  updateStats();renderOrders();renderMarkets();renderHistory();drawChart();
  if(accountType==="real")loadRealBalance();
 }
-function terminalPage(id,btn){document.querySelectorAll(".terminal-page").forEach(p=>p.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");}
 
-const tvSymbols={"EUR/USD":"FX:EURUSD","GBP/USD":"FX:GBPUSD","USD/JPY":"FX:USDJPY","AUD/USD":"FX:AUDUSD","USD/CHF":"FX:USDCHF","USD/CAD":"FX:USDCAD","NZD/USD":"FX:NZDUSD","USD/INR":"FX_IDC:USDINR","EUR/INR":"FX_IDC:EURINR","GBP/INR":"FX_IDC:GBPINR","Gold XAU/USD":"OANDA:XAUUSD","Silver XAG/USD":"OANDA:XAGUSD"};
-function drawChart(){const pair=document.getElementById("chartPair").value;const host=document.getElementById("tvChart");if(!host)return;host.innerHTML="";const iframe=document.createElement("iframe");iframe.title="VANTAGE FX Interactive Market Chart";iframe.src="https://www.tradingview.com/widgetembed/?symbol="+encodeURIComponent(tvSymbols[pair]||"FX:EURUSD")+"&interval=15&theme=dark&style=1&toolbarbg=07111f&withdateranges=1&hideideas=1&symboledit=1&saveimage=1&locale=en";iframe.allowFullscreen=true;iframe.loading="lazy";host.appendChild(iframe);}
-function renderMarkets(){document.getElementById("marketRows").innerHTML=pairs.map(p=>`<tr><td><b>${p.pair}</b></td><td>${p.bid}</td><td>${p.ask}</td><td class="${p.change.startsWith('+')?'green':'red'}">${p.change}</td><td><button class="btn2" onclick="selectPair('${p.pair}')">Trade</button></td></tr>`).join("");}
-function selectPair(pair){document.getElementById("orderPair").value=pair;document.getElementById("chartPair").value=pair;drawChart();terminalPage("trade",document.querySelector(".sidebar button"));}
-function placeOrder(side){if(accountType==="real"){alert("Real order execution requires a connected broker trading API.");return;}const lots=Number(document.getElementById("orderLots").value);if(!lots||lots<0.01||lots>100){alert("Enter lot size between 0.01 and 100.");return;}demoOrders.push({ticket:nextTicket++,pair:document.getElementById("orderPair").value,side,lots,status:"OPEN"});renderOrders();updateStats();alert("Demo order placed. No real trade was executed.");}
-function closeOrder(id){if(accountType==="real"){alert("Real position closing requires broker API execution.");return;}const i=demoOrders.findIndex(o=>o.ticket===id);if(i<0)return;const order=demoOrders.splice(i,1)[0];const result=(Math.random()*200-100)*order.lots;demoBalance+=result;demoHistory.push({...order,result,closedAt:new Date().toLocaleString()});renderOrders();renderHistory();updateStats();}
-function renderOrders(){const html=demoOrders.map(o=>`<tr><td>${o.ticket}</td><td>${o.pair}</td><td>${o.side}</td><td>${o.lots.toFixed(2)}</td><td><span class="badge green-badge">Open</span></td><td><button class="sell" onclick="closeOrder(${o.ticket})">Close</button></td></tr>`).join("");document.getElementById("positionRows").innerHTML=html;document.getElementById("positionRows2").innerHTML=html;document.getElementById("positionEmpty").style.display=demoOrders.length?"none":"block";}
-function renderHistory(){document.getElementById("historyRows").innerHTML=demoHistory.map(o=>`<tr><td>${o.ticket}</td><td>${o.pair}</td><td>${o.side}</td><td>${o.lots.toFixed(2)}</td><td class="${o.result>=0?'green':'red'}">${o.result.toFixed(2)} USD</td><td>${o.closedAt}</td></tr>`).join("");document.getElementById("historyEmpty").style.display=demoHistory.length?"none":"block";}
-function updateStats(){document.getElementById("balance").textContent="$"+Number(demoBalance).toLocaleString("en-US",{minimumFractionDigits:2});document.getElementById("equity").textContent="$"+Number(demoBalance).toLocaleString("en-US",{minimumFractionDigits:2});document.getElementById("openCount").textContent=demoOrders.length;}
-function sendSupport(){alert("Support ticket submission requires a connected backend or helpdesk.");}
-function logout(){currentUser=null;authToken=null;sessionStorage.removeItem("vfxToken");sessionStorage.removeItem("vfxAccountType");sessionStorage.removeItem("vfxUser");showView("home");}
-window.addEventListener("DOMContentLoaded",()=>{if(location.hash&&document.getElementById(location.hash.substring(1))){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(location.hash.substring(1)).classList.add("active");}});
+function terminalPage(id,btn){
+ document.querySelectorAll(".terminal-page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+}
+
+const tvSymbols={
+"EUR/USD":"FX:EURUSD","GBP/USD":"FX:GBPUSD","USD/JPY":"FX:USDJPY",
+"AUD/USD":"FX:AUDUSD","USD/CHF":"FX:USDCHF","USD/CAD":"FX:USDCAD",
+"NZD/USD":"FX:NZDUSD","USD/INR":"FX_IDC:USDINR","EUR/INR":"FX_IDC:EURINR",
+"GBP/INR":"FX_IDC:GBPINR","Gold XAU/USD":"OANDA:XAUUSD","Silver XAG/USD":"OANDA:XAGUSD"
+};
+
+function drawChart(){
+ const pair=document.getElementById("chartPair").value;
+ const host=document.getElementById("tvChart");
+ if(!host)return;
+ host.innerHTML="";
+ const iframe=document.createElement("iframe");
+ iframe.title="VANTAGE FX Interactive Market Chart";
+ iframe.src="https://www.tradingview.com/widgetembed/?symbol="+
+ encodeURIComponent(tvSymbols[pair]||"FX:EURUSD")+
+ "&interval=15&theme=dark&style=1&toolbarbg=07111f&withdateranges=1&hideideas=1&symboledit=1&saveimage=1&locale=en";
+ iframe.allowFullscreen=true;iframe.loading="lazy";host.appendChild(iframe);
+}
+
+async function loadLiveMarkets(){
+ const status=document.getElementById("feedStatus");
+ const homeStatus=document.getElementById("homeFeedStatus");
+ if(status)status.textContent="Loading…";
+ if(homeStatus)homeStatus.textContent="Loading…";
+ try{
+  const url=MARKET_API+"?"+marketSymbols.map(x=>"symbols="+encodeURIComponent(x.symbol)).join("&");
+  const response=await fetch(url);
+  if(!response.ok)throw new Error("Market API returned "+response.status);
+  const data=await response.json();
+
+  pairs=marketSymbols.map(item=>{
+   const q=data[item.symbol]||{};
+   return {
+    pair:item.pair,
+    symbol:item.symbol,
+    bid:q.bid,
+    ask:q.ask,
+    change:q.dayDiffPercent,
+    marketState:q.marketState||"unknown",
+    stale:q.stale||false,
+    quoteAgeSeconds:q.quoteAgeSeconds
+   };
+  }).filter(p=>p.bid!=null&&p.ask!=null);
+
+  renderMarkets();
+  renderHomeMarkets();
+
+  const time=new Date().toLocaleTimeString();
+  const label=pairs.length?"Feed updated "+time:"No quotes available";
+  if(status)status.textContent=pairs.length?"Live Feed":"Unavailable";
+  if(homeStatus)homeStatus.textContent=pairs.length?"Market Feed":"Unavailable";
+  const mt=document.getElementById("marketTime");
+  const ht=document.getElementById("homeMarketTime");
+  if(mt)mt.textContent=label+" • Indicative data";
+  if(ht)ht.textContent=label+" • Indicative data";
+ }catch(error){
+  console.error("Live market feed error:",error);
+  if(status)status.textContent="Feed Error";
+  if(homeStatus)homeStatus.textContent="Feed Error";
+  const mt=document.getElementById("marketTime");
+  const ht=document.getElementById("homeMarketTime");
+  if(mt)mt.textContent="Could not load live quotes. Please retry later.";
+  if(ht)ht.textContent="Could not load market quotes.";
+ }
+}
+
+function renderHomeMarkets(){
+ const host=document.getElementById("homeMarketRows");
+ if(!host)return;
+ host.innerHTML=pairs.slice(0,6).map(p=>
+ `<div class="market-row"><span>${p.pair}</span><b class="${Number(p.change)>=0?'green':'red'}">${Number(p.bid).toFixed(p.pair.includes('JPY')||p.pair.includes('INR')?3:5)}</b></div>`
+ ).join("");
+}
+
+function renderMarkets(){
+ const host=document.getElementById("marketRows");
+ if(!host)return;
+ host.innerHTML=pairs.map(p=>
+ `<tr>
+ <td><b>${p.pair}</b></td>
+ <td>${Number(p.bid).toFixed(p.pair.includes('JPY')||p.pair.includes('INR')?3:5)}</td>
+ <td>${Number(p.ask).toFixed(p.pair.includes('JPY')||p.pair.includes('INR')?3:5)}</td>
+ <td class="${Number(p.change)>=0?'green':'red'}">${p.change==null?'—':Number(p.change).toFixed(2)+'%'}</td>
+ <td>${p.marketState==="closed"?"Closed":p.stale?"Last Quote":"Open"}</td>
+ <td><button class="btn2" onclick="selectPair('${p.pair}')">Trade</button></td>
+ </tr>`).join("");
+}
+
+function selectPair(pair){
+ document.getElementById("orderPair").value=pair;
+ document.getElementById("chartPair").value=pair;
+ drawChart();
+ terminalPage("trade",document.querySelector(".sidebar button"));
+}
+
+function placeOrder(side){
+ if(accountType==="real"){
+  alert("Real order execution requires a connected broker trading API.");return;
+ }
+ const lots=Number(document.getElementById("orderLots").value);
+ if(!lots||lots<0.01||lots>100){
+  alert("Enter lot size between 0.01 and 100.");return;
+ }
+ demoOrders.push({
+  ticket:nextTicket++,
+  pair:document.getElementById("orderPair").value,
+  side,lots,status:"OPEN"
+ });
+ renderOrders();updateStats();
+ alert("Demo order placed. No real trade was executed.");
+}
+
+function closeOrder(id){
+ if(accountType==="real"){
+  alert("Real position closing requires broker API execution.");return;
+ }
+ const i=demoOrders.findIndex(o=>o.ticket===id);
+ if(i<0)return;
+ const order=demoOrders.splice(i,1)[0];
+ const result=(Math.random()*200-100)*order.lots;
+ demoBalance+=result;
+ demoHistory.push({...order,result,closedAt:new Date().toLocaleString()});
+ renderOrders();renderHistory();updateStats();
+}
+
+function renderOrders(){
+ const html=demoOrders.map(o=>
+ `<tr><td>${o.ticket}</td><td>${o.pair}</td><td>${o.side}</td><td>${o.lots.toFixed(2)}</td><td><span class="badge green-badge">Open</span></td><td><button class="sell" onclick="closeOrder(${o.ticket})">Close</button></td></tr>`
+ ).join("");
+ document.getElementById("positionRows").innerHTML=html;
+ document.getElementById("positionRows2").innerHTML=html;
+ document.getElementById("positionEmpty").style.display=demoOrders.length?"none":"block";
+}
+
+function renderHistory(){
+ document.getElementById("historyRows").innerHTML=demoHistory.map(o=>
+ `<tr><td>${o.ticket}</td><td>${o.pair}</td><td>${o.side}</td><td>${o.lots.toFixed(2)}</td><td class="${o.result>=0?'green':'red'}">${o.result.toFixed(2)} USD</td><td>${o.closedAt}</td></tr>`
+ ).join("");
+ document.getElementById("historyEmpty").style.display=demoHistory.length?"none":"block";
+}
+
+function updateStats(){
+ document.getElementById("balance").textContent="$"+Number(demoBalance).toLocaleString("en-US",{minimumFractionDigits:2});
+ document.getElementById("equity").textContent="$"+Number(demoBalance).toLocaleString("en-US",{minimumFractionDigits:2});
+ document.getElementById("openCount").textContent=demoOrders.length;
+}
+
+function sendSupport(){
+ alert("Support ticket submission requires a connected backend or helpdesk.");
+}
+function logout(){
+ currentUser=null;authToken=null;
+ sessionStorage.removeItem("vfxToken");
+ sessionStorage.removeItem("vfxAccountType");
+ sessionStorage.removeItem("vfxUser");
+ showView("home");
+}
+
+window.addEventListener("DOMContentLoaded",()=>{
+ if(location.hash&&document.getElementById(location.hash.substring(1))){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById(location.hash.substring(1)).classList.add("active");
+ }
+ loadLiveMarkets();
+ setInterval(loadLiveMarkets,30000);
+});
 </script>
 </body>
 </html>
