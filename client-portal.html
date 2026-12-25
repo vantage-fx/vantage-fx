@@ -4,198 +4,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTAGE FX | Client Portal</title>
+<title>VANTAGE FX | Client Trading Portal</title>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTAGE FX | Trading Terminal</title>
-
-<style>
-:root{
---bg:#0b1220;
---panel:#111c2e;
---panel2:#17243a;
---border:#26354c;
---text:#e8eef7;
---muted:#8fa2bb;
---green:#19c784;
---red:#ff5263;
---blue:#3478f6;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-input,select{background:#0b1627;color:white;border:1px solid var(--border);padding:11px;border-radius:6px;width:100%}
-button{border:0;border-radius:6px;padding:11px;font-weight:bold}
-.green{background:var(--green);color:#061b12}
-.blue{background:var(--blue);color:white}
-.red{background:var(--red);color:white}
-.secondary{background:#25354d;color:white}
-.muted{color:var(--muted)}
-.small{font-size:12px;color:var(--muted)}
-.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#07111f,#152a48)}
-.authbox{width:100%;max-width:430px;background:#111c2e;padding:30px;border:1px solid var(--border);border-radius:14px}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--green)}
-.authbox h2{margin:25px 0 10px}
-.authbox p{color:var(--muted);line-height:1.6}
-.field{margin:16px 0}
-.field label{display:block;margin-bottom:7px;font-size:13px;color:var(--muted)}
-.authbox button{width:100%;margin-top:10px}
-.app{display:flex;min-height:100vh}
-.sidebar{width:220px;background:#0a1423;border-right:1px solid var(--border);padding:22px 14px;flex-shrink:0}
-.sidebar .logo{margin:0 10px 28px}
-.sidebar button{display:block;width:100%;text-align:left;background:transparent;color:#9fb0c8;margin:5px 0;padding:13px}
-.sidebar button.active,.sidebar button:hover{background:#1b2c43;color:white}
-.sidebar .logout{color:var(--red)}
-.main{flex:1;min-width:0}
-.topbar{height:68px;background:#101b2c;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:15px 25px;gap:10px}
-.topbar .right{display:flex;gap:10px;align-items:center}
-.content{padding:20px;max-width:1700px;margin:auto}
+body{margin:0;background:#07111f;color:#e8eef7;font-family:Arial,sans-serif}
+header{height:68px;background:#0c192b;border-bottom:1px solid #24344a;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.logo{font-size:23px;font-weight:bold;color:#25c9a0}
+.logo span{color:white}
+button{cursor:pointer;border:0;border-radius:6px;padding:11px 15px;font-weight:bold}
+.primary{background:#21c69a;color:#06141c}
+.secondary{background:#20334b;color:white}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 68px)}
+.sidebar{background:#0c192b;padding:20px 12px;border-right:1px solid #24344a}
+.sidebar button{width:100%;text-align:left;margin-bottom:8px;background:transparent;color:#a9bbd0;padding:14px}
+.sidebar button:hover,.sidebar button.active{background:#1b3047;color:#28d4a5}
+main{padding:24px;min-width:0}
+.notice{background:#15263a;border:1px solid #29415b;border-radius:8px;padding:12px;color:#9eb3ca;font-size:13px;margin-bottom:20px}
+h1{font-size:27px;margin:0 0 8px}
+.subtitle{color:#8fa5bd;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
+.card{background:#102036;border:1px solid #263a53;border-radius:10px;padding:18px}
+.card label{display:block;color:#91a6bd;font-size:13px;margin-bottom:12px}
+.card strong{font-size:24px}
+.green{color:#22d3a3}
+.red{color:#ff7777}
+.panel{background:#102036;border:1px solid #263a53;border-radius:10px;padding:20px;margin-bottom:20px}
+.panel h2{margin-top:0;font-size:18px}
+.chart{height:500px;width:100%}
+.formrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+input,select{background:#081526;border:1px solid #30445c;color:white;padding:12px;border-radius:6px;min-width:130px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #263a53}
+th{color:#8fa5bd}
+.profile{line-height:2}
 .page{display:none}
 .page.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px}
-.card h3{font-size:15px;margin-bottom:14px}
-.stat{font-size:25px;font-weight:bold;margin-top:9px}
-.greenText{color:var(--green)}
-.redText{color:var(--red)}
-.trade-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:15px}
-.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.chart-head select{width:auto;min-width:130px}
-.chart-frame{height:510px;background:#fff;border-radius:7px;overflow:hidden}
-.chart-frame iframe{width:100%;height:100%;border:0}
-.market-list{display:flex;flex-direction:column;gap:7px}
-.market-item{background:#17243a;padding:12px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;color:white;border:1px solid transparent}
-.market-item:hover,.market-item.active{border-color:var(--green)}
-.trade-box label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}
-.trade-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.trade-buttons button{padding:14px}
-.notice{background:#17243a;color:#a9bad0;border-radius:7px;padding:12px;font-size:12px;line-height:1.6;margin-top:14px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:13px;border-bottom:1px solid var(--border);font-size:13px}
-th{color:var(--muted);font-weight:normal}
-.tablewrap{overflow-x:auto}
-.empty{text-align:center;color:var(--muted);padding:30px}
-.profilegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.profilegrid label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
-@media(max-width:1050px){
-.sidebar{width:175px}
+.status{color:#22d3a3}
+footer{color:#637990;text-align:center;padding:20px;font-size:12px}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+.sidebar{display:flex;overflow:auto;padding:10px}
+.sidebar button{white-space:nowrap;width:auto}
 .cards{grid-template-columns:repeat(2,1fr)}
-.trade-layout{grid-template-columns:1fr}
+main{padding:14px}
+.chart{height:400px}
 }
-@media(max-width:700px){
-.app{display:block}
-.sidebar{width:100%;padding:12px}
-.sidebar .logo{margin:0 8px 10px}
-.sidebar nav{display:flex;flex-wrap:wrap}
-.sidebar button{width:auto;padding:9px;margin:3px}
-.content{padding:10px}
-.topbar{padding:12px;height:auto;flex-wrap:wrap}
+@media(max-width:500px){
 .cards{grid-template-columns:1fr 1fr}
-.chart-frame{height:390px}
-.profilegrid{grid-template-columns:1fr}
+.card strong{font-size:18px}
+header{padding:0 12px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- ACCOUNT REGISTRATION -->
-<div class="auth" id="authScreen">
-<div class="authbox">
+<header>
 <div class="logo">VANTAGE <span>FX</span></div>
-<h2>Open Demo Trading Account</h2>
-<p>Create a demo profile to access the trading terminal and practice with simulated funds.</p>
+<div>
+<span id="clientName">Demo Trader</span>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+</header>
 
-<form id="registerForm">
-<div class="field">
-<label>Full Name</label>
-<input id="regName" required placeholder="Enter your full name">
-</div>
-<div class="field">
-<label>Email Address</label>
-<input id="regEmail" type="email" required placeholder="name@example.com">
-</div>
-<div class="field">
-<label>Country</label>
-<select id="regCountry">
-<option>India</option>
-<option>Nepal</option>
-<option>United Kingdom</option>
-<option>United Arab Emirates</option>
-<option>Other</option>
-</select>
-</div>
-<div class="field">
-<label>Demo Account Type</label>
-<select id="regType">
-<option>Forex Demo</option>
-<option>Gold & Commodities Demo</option>
-<option>Professional Demo</option>
-</select>
-</div>
-<button class="green" type="submit">Create Demo Account</button>
-</form>
+<div class="layout">
+
+<nav class="sidebar">
+<button class="active" onclick="showPage('dashboard',this)">Trading Terminal</button>
+<button onclick="showPage('markets',this)">Market Watch</button>
+<button onclick="showPage('orders',this)">Open Orders</button>
+<button onclick="showPage('history',this)">Trade History</button>
+<button onclick="showPage('profile',this)">My Profile</button>
+<button onclick="showPage('settings',this)">Account Settings</button>
+</nav>
+
+<main>
 
 <div class="notice">
-Prototype demo only. This website does not provide brokerage services or execute real trades. Do not submit sensitive identity information.
-</div>
-</div>
+DEMO ACCOUNT ONLY — Virtual funds and simulated orders. This dashboard is not connected to a live broker and does not execute real trades or accept deposits.
 </div>
 
-<!-- TRADING TERMINAL -->
-<div class="app hidden" id="app">
+<section id="dashboard" class="page active">
+<h1>Trading Terminal</h1>
+<div class="subtitle">Welcome to your VANTAGE FX demo trading dashboard</div>
 
-<aside class="sidebar">
-<div class="logo">VANTAGE <span>FX</span></div>
-<nav>
-<button class="active" onclick="showPage('dashboard',this)">▦ Trading Terminal</button>
-<button onclick="showPage('markets',this)">◈ Market Watch</button>
-<button onclick="showPage('orders',this)">▤ Open Orders</button>
-<button onclick="showPage('history',this)">◷ Trade History</button>
-<button onclick="showPage('profile',this)">♙ My Profile</button>
-<button onclick="showPage('settings',this)">⚙ Account Settings</button>
-<button class="logout" onclick="logout()">⇥ Logout</button>
-</nav>
-</aside>
-
-<div class="main">
-<div class="topbar">
-<strong>VANTAGE FX Trading Terminal</strong>
-<div class="right">
-<span class="small">DEMO ACCOUNT</span>
-<strong id="topClientId">VF-DEMO</strong>
-</div>
-</div>
-
-<div class="content">
-
-<!-- DASHBOARD -->
-<section class="page active" id="dashboard">
 <div class="cards">
-<div class="card"><div class="small">Demo Balance</div><div class="stat" id="balance">$100,000.00</div></div>
-<div class="card"><div class="small">Equity</div><div class="stat" id="equity">$100,000.00</div></div>
-<div class="card"><div class="small">Open Positions</div><div class="stat" id="positionCount">0</div></div>
-<div class="card"><div class="small">Account Status</div><div class="stat greenText">DEMO</div></div>
+<div class="card"><label>Demo Balance</label><strong id="balance">$100,000.00</strong></div>
+<div class="card"><label>Equity</label><strong id="equity">$100,000.00</strong></div>
+<div class="card"><label>Open Positions</label><strong id="positionCount">0</strong></div>
+<div class="card"><label>Demo Account Status</label><strong class="green">Active</strong></div>
 </div>
 
-<div class="trade-layout">
-<div class="card">
-<div class="chart-head">
-<div>
-<h3 id="chartTitle">EUR/USD Market Chart</h3>
-<span class="small">TradingView market widget · Live market feed availability depends on provider</span>
-</div>
-<select id="chartSymbol" onchange="changeSymbol()">
+<div class="panel">
+<h2>Market Chart</h2>
+<div class="formrow">
+<select id="symbol" onchange="changeChart()">
 <option value="FX:EURUSD">EUR/USD</option>
 <option value="FX:GBPUSD">GBP/USD</option>
 <option value="FX:USDJPY">USD/JPY</option>
@@ -203,19 +109,15 @@ Prototype demo only. This website does not provide brokerage services or execute
 <option value="FX:USDCHF">USD/CHF</option>
 <option value="OANDA:XAUUSD">Gold XAU/USD</option>
 <option value="OANDA:XAGUSD">Silver XAG/USD</option>
-<option value="BINANCE:BTCUSDT">BTC/USD</option>
+<option value="BITSTAMP:BTCUSD">Bitcoin BTC/USD</option>
 </select>
 </div>
-<div class="chart-frame">
-<iframe id="tradingChart" title="TradingView live chart" src="https://www.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=FX%3AEURUSD&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=%5B%5D&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&allow_symbol_change=1&details=1&hotlist=1&calendar=1" allowfullscreen></iframe>
-</div>
-<div class="notice">Market charts are supplied by TradingView. This demo does not provide a trading connection to the chart or broker.</div>
+<div id="tradingview_chart" class="chart"></div>
 </div>
 
-<div>
-<div class="card trade-box">
-<h3>Place Demo Order</h3>
-<label>Instrument</label>
+<div class="panel">
+<h2>Demo Order Ticket</h2>
+<div class="formrow">
 <select id="tradeSymbol">
 <option>EUR/USD</option>
 <option>GBP/USD</option>
@@ -226,871 +128,243 @@ Prototype demo only. This website does not provide brokerage services or execute
 <option>XAG/USD</option>
 <option>BTC/USD</option>
 </select>
-<label>Order Type</label>
-<select id="orderType"><option>Market Order</option><option>Limit Order (Simulated)</option></select>
-<label>Volume (Lots)</label>
-<input type="number" id="volume" min="0.01" max="100" step="0.01" value="0.10">
-<label>Demo Entry Price</label>
-<input type="number" id="entryPrice" min="0.00001" step="0.00001" value="1.08500">
-<div class="trade-buttons">
-<button class="green" onclick="placeOrder('BUY')">BUY</button>
-<button class="red" onclick="placeOrder('SELL')">SELL</button>
+<select id="tradeSide">
+<option value="BUY">BUY</option>
+<option value="SELL">SELL</option>
+</select>
+<input id="tradeLots" type="number" min="0.01" step="0.01" value="0.10" placeholder="Volume">
 </div>
-<div class="notice">Orders are simulated locally. Prices and P/L are illustrative and do not represent executed market trades.</div>
-</div>
-
-<div class="card">
-<h3>Market Watch</h3>
-<div class="market-list">
-<button class="market-item" onclick="selectMarket('FX:EURUSD','EUR/USD')"><span>EUR/USD</span><span>Forex</span></button>
-<button class="market-item" onclick="selectMarket('FX:GBPUSD','GBP/USD')"><span>GBP/USD</span><span>Forex</span></button>
-<button class="market-item" onclick="selectMarket('FX:USDJPY','USD/JPY')"><span>USD/JPY</span><span>Forex</span></button>
-<button class="market-item" onclick="selectMarket('OANDA:XAUUSD','XAU/USD')"><span>XAU/USD</span><span>Gold</span></button>
-<button class="market-item" onclick="selectMarket('OANDA:XAGUSD','XAG/USD')"><span>XAG/USD</span><span>Silver</span></button>
-<button class="market-item" onclick="selectMarket('BINANCE:BTCUSDT','BTC/USD')"><span>BTC/USD</span><span>Crypto</span></button>
-</div>
-</div>
-</div>
-</div>
-
-<div class="card">
-<h3>Open Positions</h3>
-<div class="tablewrap" id="dashboardOrders"></div>
+<button class="primary" onclick="placeTrade()">Place Demo Order</button>
 </div>
 </section>
 
-<!-- MARKET WATCH -->
-<section class="page" id="markets">
-<div class="card">
-<h2>Market Watch</h2>
-<p class="small">Select an instrument to view its chart in the trading terminal.</p>
-<div class="market-list" style="margin-top:20px">
-<button class="market-item" onclick="selectMarket('FX:EURUSD','EUR/USD')">EUR/USD <span>Forex</span></button>
-<button class="market-item" onclick="selectMarket('FX:GBPUSD','GBP/USD')">GBP/USD <span>Forex</span></button>
-<button class="market-item" onclick="selectMarket('FX:USDJPY','USD/JPY')">USD/JPY <span>Forex</span></button>
-<button class="market-item" onclick="selectMarket('FX:AUDUSD','AUD/USD')">AUD/USD <span>Forex</span></button>
-<button class="market-item" onclick="selectMarket('OANDA:XAUUSD','XAU/USD')">XAU/USD <span>Gold</span></button>
-<button class="market-item" onclick="selectMarket('OANDA:XAGUSD','XAG/USD')">XAG/USD <span>Silver</span></button>
-<button class="market-item" onclick="selectMarket('BINANCE:BTCUSDT','BTC/USD')">BTC/USD <span>Crypto</span></button>
-</div>
-</div>
-</section>
-
-<!-- OPEN ORDERS -->
-<section class="page" id="orders">
-<div class="card">
-<h2>Open Orders</h2>
-<p class="small">Simulated demo positions</p>
-<div class="tablewrap" id="ordersTable"></div>
+<section id="markets" class="page">
+<h1>Market Watch</h1>
+<div class="subtitle">Select a market to view its chart</div>
+<div class="panel">
+<table>
+<thead><tr><th>Instrument</th><th>Market</th><th>Chart</th></tr></thead>
+<tbody>
+<tr><td>EUR/USD</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:EURUSD')">View</button></td></tr>
+<tr><td>GBP/USD</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:GBPUSD')">View</button></td></tr>
+<tr><td>USD/JPY</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:USDJPY')">View</button></td></tr>
+<tr><td>AUD/USD</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:AUDUSD')">View</button></td></tr>
+<tr><td>USD/CHF</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:USDCHF')">View</button></td></tr>
+<tr><td>Gold XAU/USD</td><td>Metal</td><td><button class="secondary" onclick="openSymbol('OANDA:XAUUSD')">View</button></td></tr>
+<tr><td>Silver XAG/USD</td><td>Metal</td><td><button class="secondary" onclick="openSymbol('OANDA:XAGUSD')">View</button></td></tr>
+<tr><td>BTC/USD</td><td>Crypto</td><td><button class="secondary" onclick="openSymbol('BITSTAMP:BTCUSD')">View</button></td></tr>
+</tbody>
+</table>
 </div>
 </section>
 
-<!-- HISTORY -->
-<section class="page" id="history">
-<div class="card">
-<h2>Trade History</h2>
-<p class="small">Closed demo positions</p>
-<div class="tablewrap" id="historyTable"></div>
+<section id="orders" class="page">
+<h1>Open Orders</h1>
+<div class="subtitle">Your simulated demo positions</div>
+<div class="panel">
+<table>
+<thead><tr><th>Ticket</th><th>Market</th><th>Side</th><th>Volume</th><th>Status</th><th>Action</th></tr></thead>
+<tbody id="ordersTable"></tbody>
+</table>
 </div>
 </section>
 
-<!-- PROFILE -->
-<section class="page" id="profile">
-<div class="card">
-<h2>My Profile</h2>
-<div class="profilegrid">
-<div><label>Full Name</label><input id="profileName" readonly></div>
-<div><label>Email</label><input id="profileEmail" readonly></div>
-<div><label>Country</label><input id="profileCountry" readonly></div>
-<div><label>Client ID</label><input id="profileId" readonly></div>
-<div><label>Account Type</label><input id="profileType" readonly></div>
-<div><label>Account Status</label><input value="Demo Account" readonly></div>
-</div>
-<div class="notice">This is a browser-based demo profile. It is not verified identity information or a real brokerage account.</div>
+<section id="history" class="page">
+<h1>Trade History</h1>
+<div class="subtitle">Closed demo trades</div>
+<div class="panel">
+<table>
+<thead><tr><th>Ticket</th><th>Market</th><th>Side</th><th>Volume</th><th>Result</th></tr></thead>
+<tbody id="historyTable"></tbody>
+</table>
 </div>
 </section>
 
-<!-- SETTINGS -->
-<section class="page" id="settings">
-<div class="card">
-<h2>Account Settings</h2>
-<p>VANTAGE FX Demo Terminal</p>
-<div class="notice">Demo account balance: $100,000 simulated funds<br>Trading mode: Simulation only<br>Broker connection: Not connected<br>Payment services: Not connected</div>
-<button class="secondary" style="margin-top:20px" onclick="resetDemo()">Reset Demo Balance & Trades</button>
+<section id="profile" class="page">
+<h1>My Profile</h1>
+<div class="subtitle">Demo account information</div>
+<div class="panel profile">
+<p><b>Full Name:</b> <span id="profileName">Demo Trader</span></p>
+<p><b>Email:</b> <span id="profileEmail">demo@example.com</span></p>
+<p><b>Country:</b> <span id="profileCountry">Not provided</span></p>
+<p><b>Client ID:</b> <span id="clientId"></span></p>
+<p><b>Account Type:</b> Demo</p>
+<p><b>Account Currency:</b> USD</p>
+<p><b>Account Status:</b> <span class="status">Demo Active</span></p>
 </div>
 </section>
 
+<section id="settings" class="page">
+<h1>Account Settings</h1>
+<div class="subtitle">Demo portal preferences</div>
+<div class="panel">
+<p>Account type: Demo Trading Account</p>
+<p>Virtual balance: $100,000 USD</p>
+<p>Trading execution: Simulated only</p>
+<p>Authentication: Browser demo session</p>
+<p>Real account registration, password security, identity verification and trading execution require a secure backend service.</p>
+<button class="secondary" onclick="resetDemo()">Reset Demo Account</button>
 </div>
-</div>
+</section>
+
+<footer>VANTAGE FX Demo Portal | Virtual trading environment</footer>
+</main>
 </div>
 
 <script>
-let user=null;
 let balance=100000;
-let orders=[];
+let trades=[];
 let history=[];
-
-function makeId(){
-return "VF-"+Math.floor(100000+Math.random()*900000);
-}
+let ticket=10001;
 
 function loadDemo(){
-try{
-user=JSON.parse(sessionStorage.getItem("vantage_demo_user"));
-balance=Number(sessionStorage.getItem("vantage_demo_balance")||100000);
-orders=JSON.parse(sessionStorage.getItem("vantage_demo_orders")||"[]");
-history=JSON.parse(sessionStorage.getItem("vantage_demo_history")||"[]");
-}catch(e){}
+const params=new URLSearchParams(window.location.search);
+const name=params.get("name")||sessionStorage.getItem("demoName")||"Demo Trader";
+const email=params.get("email")||sessionStorage.getItem("demoEmail")||"demo@example.com";
+const country=params.get("country")||sessionStorage.getItem("demoCountry")||"Not provided";
+
+sessionStorage.setItem("demoName",name);
+sessionStorage.setItem("demoEmail",email);
+sessionStorage.setItem("demoCountry",country);
+
+document.getElementById("clientName").textContent=name;
+document.getElementById("profileName").textContent=name;
+document.getElementById("profileEmail").textContent=email;
+document.getElementById("profileCountry").textContent=country;
+document.getElementById("clientId").textContent="VFX-DEMO-"+Math.floor(100000+Math.random()*900000);
+
+if(sessionStorage.getItem("demoBalance")){
+balance=Number(sessionStorage.getItem("demoBalance"));
+}
+render();
+changeChart();
 }
 
-function saveDemo(){
-sessionStorage.setItem("vantage_demo_user",JSON.stringify(user));
-sessionStorage.setItem("vantage_demo_balance",balance);
-sessionStorage.setItem("vantage_demo_orders",JSON.stringify(orders));
-sessionStorage.setItem("vantage_demo_history",JSON.stringify(history));
-}
-
-function showTerminal(){
-document.getElementById("authScreen").classList.add("hidden");
-document.getElementById("app").classList.remove("hidden");
-document.getElementById("topClientId").textContent=user.id;
-document.getElementById("profileName").value=user.name;
-document.getElementById("profileEmail").value=user.email;
-document.getElementById("profileCountry").value=user.country;
-document.getElementById("profileId").value=user.id;
-document.getElementById("profileType").value=user.type;
-refresh();
-}
-
-document.getElementById("registerForm").addEventListener("submit",function(e){
-e.preventDefault();
-user={
-name:document.getElementById("regName").value.trim(),
-email:document.getElementById("regEmail").value.trim(),
-country:document.getElementById("regCountry").value,
-type:document.getElementById("regType").value,
-id:makeId()
-};
-balance=100000;
-orders=[];
-history=[];
-saveDemo();
-showTerminal();
-});
-
-function showPage(id,btn){
+function showPage(page,button){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll(".sidebar nav button").forEach(b=>b.classList.remove("active"));
-if(btn)btn.classList.add("active");
+document.getElementById(page).classList.add("active");
+document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
 }
 
-function changeSymbol(){
-let symbol=document.getElementById("chartSymbol").value;
-document.getElementById("tradingChart").src=
-"https://www.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol="+encodeURIComponent(symbol)+"&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&allow_symbol_change=1&details=1&hotlist=1&calendar=1";
-document.getElementById("chartTitle").textContent=symbol+" Market Chart";
-document.getElementById("tradeSymbol").value=symbol.replace("FX:","").replace("OANDA:","").replace("BINANCE:BTCUSDT","BTC/USD").replace("EURUSD","EUR/USD").replace("GBPUSD","GBP/USD").replace("USDJPY","USD/JPY").replace("AUDUSD","AUD/USD").replace("USDCHF","USD/CHF").replace("XAUUSD","XAU/USD").replace("XAGUSD","XAG/USD");
+function changeChart(){
+const symbol=document.getElementById("symbol").value;
+document.getElementById("tradingview_chart").innerHTML="";
+new TradingView.widget({
+"autosize":true,
+"symbol":symbol,
+"interval":"15",
+"timezone":"Etc/UTC",
+"theme":"dark",
+"style":"1",
+"locale":"en",
+"toolbar_bg":"#102036",
+"enable_publishing":false,
+"hide_top_toolbar":false,
+"hide_legend":false,
+"container_id":"tradingview_chart"
+});
 }
 
-function selectMarket(symbol,name){
-document.getElementById("chartSymbol").value=symbol;
-changeSymbol();
-document.getElementById("tradeSymbol").value=name;
-showPage("dashboard",document.querySelector(".sidebar nav button"));
+function openSymbol(symbol){
+document.getElementById("symbol").value=symbol;
+showPage("dashboard",document.querySelector(".sidebar button"));
+changeChart();
 }
 
-function placeOrder(side){
-let symbol=document.getElementById("tradeSymbol").value;
-let volume=Number(document.getElementById("volume").value);
-let price=Number(document.getElementById("entryPrice").value);
-if(volume<=0||price<=0||!isFinite(volume)||!isFinite(price)){
-alert("Please enter a valid volume and price");
+function placeTrade(){
+const market=document.getElementById("tradeSymbol").value;
+const side=document.getElementById("tradeSide").value;
+const lots=Number(document.getElementById("tradeLots").value);
+
+if(!lots||lots<=0){
+alert("Please enter a valid demo volume");
 return;
 }
-let order={
-id:"ORD-"+Math.floor(Math.random()*900000+100000),
-symbol:symbol,
+
+if(lots>100){
+alert("Demo volume limit is 100 lots");
+return;
+}
+
+trades.push({
+ticket:ticket++,
+market:market,
 side:side,
-volume:volume,
-price:price,
-time:new Date().toLocaleString(),
-pnl:0
-};
-orders.unshift(order);
-saveDemo();
-refresh();
-alert("Demo "+side+" order opened successfully. No real trade was executed.");
+lots:lots,
+status:"OPEN"
+});
+
+alert("Demo order placed successfully. This is a simulated order only.");
+render();
 }
 
-function closeOrder(id){
-let order=orders.find(o=>o.id===id);
-if(!order)return;
-order.pnl=0;
-history.unshift({...order,closeTime:new Date().toLocaleString()});
-orders=orders.filter(o=>o.id!==id);
-saveDemo();
-refresh();
+function closeTrade(id){
+const index=trades.findIndex(t=>t.ticket===id);
+if(index<0)return;
+
+const trade=trades[index];
+const result=(Math.random()*200-100)*trade.lots;
+balance+=result;
+
+history.push({
+ticket:trade.ticket,
+market:trade.market,
+side:trade.side,
+lots:trade.lots,
+result:result
+});
+
+trades.splice(index,1);
+sessionStorage.setItem("demoBalance",balance);
+render();
 }
 
-function tableHTML(list,closed){
-if(!list.length)return '<div class="empty">No '+(closed?'closed trades':'open positions')+' yet</div>';
-return '<table><tr><th>Order ID</th><th>Instrument</th><th>Side</th><th>Volume</th><th>Entry Price</th><th>Status</th><th>Action</th></tr>'+
-list.map(o=>'<tr><td>'+o.id+'</td><td>'+o.symbol+'</td><td class="'+(o.side==='BUY'?'greenText':'redText')+'">'+o.side+'</td><td>'+o.volume+'</td><td>'+o.price+'</td><td>'+(closed?'Closed':'Demo Open')+'</td><td>'+(closed?'—':'<button class="red" onclick="closeOrder(\''+o.id+'\')">Close</button>')+'</td></tr>').join('')+'</table>';
-}
-
-function refresh(){
+function render(){
 document.getElementById("balance").textContent="$"+balance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 document.getElementById("equity").textContent="$"+balance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-document.getElementById("positionCount").textContent=orders.length;
-document.getElementById("ordersTable").innerHTML=tableHTML(orders,false);
-document.getElementById("historyTable").innerHTML=tableHTML(history,true);
-document.getElementById("dashboardOrders").innerHTML=tableHTML(orders,false);
+document.getElementById("positionCount").textContent=trades.length;
+
+document.getElementById("ordersTable").innerHTML=trades.map(t=>
+`<tr>
+<td>${t.ticket}</td>
+<td>${t.market}</td>
+<td>${t.side}</td>
+<td>${t.lots}</td>
+<td class="status">${t.status}</td>
+<td><button class="secondary" onclick="closeTrade(${t.ticket})">Close</button></td>
+</tr>`).join("");
+
+document.getElementById("historyTable").innerHTML=history.map(t=>
+`<tr>
+<td>${t.ticket}</td>
+<td>${t.market}</td>
+<td>${t.side}</td>
+<td>${t.lots}</td>
+<td class="${t.result>=0?'green':'red'}">${t.result.toFixed(2)} USD</td>
+</tr>`).join("");
 }
 
 function resetDemo(){
-if(!confirm("Reset demo balance and clear all trades?"))return;
+if(!confirm("Reset your demo account and clear demo trades?"))return;
 balance=100000;
-orders=[];
+trades=[];
 history=[];
-saveDemo();
-refresh();
+ticket=10001;
+sessionStorage.removeItem("demoBalance");
+render();
+alert("Demo account reset");
 }
 
 function logout(){
-sessionStorage.clear();
-user=null;
-balance=100000;
-orders=[];
-history=[];
-document.getElementById("app").classList.add("hidden");
-document.getElementById("authScreen").classList.remove("hidden");
+sessionStorage.removeItem("demoName");
+sessionStorage.removeItem("demoEmail");
+sessionStorage.removeItem("demoCountry");
+window.location.href="index.html";
 }
 
 loadDemo();
-if(user)showTerminal();
 </script>
-
-</body>
-</html>
-f6fb;color:#17243b}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-
-.login-screen{
-min-height:100vh;display:flex;align-items:center;justify-content:center;
-background:linear-gradient(135deg,#071a35,#123c68);padding:20px
-}
-.login-card{
-width:100%;max-width:440px;background:white;padding:35px;
-border-radius:14px;box-shadow:0 15px 40px #0003
-}
-.brand{font-size:28px;font-weight:bold;color:#123c68;letter-spacing:2px}
-.brand span{color:#d5a843}
-.login-card h2{margin-top:28px}
-.login-card p{color:#64748b;line-height:1.5}
-.field{margin:15px 0}
-.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:bold}
-.field input,.field select,.field textarea{
-width:100%;padding:12px;border:1px solid #ccd5e1;border-radius:7px;background:#fff
-}
-.primary{
-background:#123c68;color:white;border:0;padding:13px 18px;
-border-radius:7px;font-weight:bold;width:100%
-}
-.primary:hover{background:#0a2a4c}
-.secondary{
-background:#edf2f8;color:#123c68;border:0;padding:12px;
-border-radius:7px;width:100%;font-weight:bold
-}
-.tabs{display:flex;gap:8px;margin:20px 0}
-.tabs button{flex:1;padding:11px;border:0;border-radius:7px;background:#edf2f8}
-.tabs button.active{background:#123c68;color:white}
-.error{color:#b91c1c;background:#fff0f0;padding:10px;border-radius:6px;margin:12px 0}
-.success{color:#166534;background:#edfff2;padding:10px;border-radius:6px;margin:12px 0}
-.notice{font-size:12px;color:#64748b;margin-top:18px;line-height:1.5}
-
-.app{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#0b1d34;color:white;padding:25px 15px}
-.sidebar .brand{color:white;font-size:22px;margin:0 10px 30px}
-.sidebar nav button{
-display:block;width:100%;text-align:left;padding:13px;
-margin:5px 0;border:0;background:transparent;color:#d5deeb;border-radius:7px
-}
-.sidebar nav button:hover,.sidebar nav button.active{background:#1c3d62;color:white}
-.main{flex:1;min-width:0}
-.topbar{background:white;padding:18px 25px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e1e7ef}
-.content{padding:25px;max-width:1200px;margin:auto}
-.card{background:white;padding:23px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 14px #142c4510}
-.card h2,.card h3{margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.stat{font-size:27px;font-weight:bold;color:#123c68}
-.small{font-size:13px;color:#64748b}
-.action{padding:14px;background:#f3f6fb;border-radius:8px;margin:8px 0;cursor:pointer}
-.action:hover{background:#e5edf7}
-.form-button{width:auto;margin-top:10px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #e5eaf0;font-size:14px}
-.chatbox{height:300px;overflow-y:auto;background:#f4f7fb;padding:15px;border-radius:8px;margin-bottom:15px}
-.message{padding:10px 13px;border-radius:10px;margin:10px 0;max-width:85%;line-height:1.4}
-.bot{background:white;border:1px solid #e1e7ef}
-.user{background:#123c68;color:white;margin-left:auto}
-.chatrow{display:flex;gap:8px}
-.chatrow input{flex:1;min-width:0;padding:12px;border:1px solid #ccd5e1;border-radius:7px}
-.chatrow button{width:auto}
-@media(max-width:750px){
-.app{display:block}
-.sidebar{width:100%;padding:15px}
-.sidebar nav{display:flex;flex-wrap:wrap}
-.sidebar nav button{width:auto;padding:9px}
-.content{padding:15px}
-.topbar{padding:15px}
-}
-</style>
-</head>
-
-<body>
-
-<!-- LOGIN / REGISTRATION -->
-<div id="authScreen" class="login-screen">
-<div class="login-card">
-
-<div class="brand">VANTAGE <span>FX</span></div>
-<h2>Client Portal</h2>
-<p>Sign in or create a demo account to access your client dashboard</p>
-
-<div class="tabs">
-<button id="loginTab" class="active" type="button" onclick="showAuth('login')">Login</button>
-<button id="registerTab" type="button" onclick="showAuth('register')">Create Account</button>
-</div>
-
-<form id="authForm">
-<div id="nameField" class="field hidden">
-<label>Full Name</label>
-<input id="fullName" type="text" placeholder="Enter your full name">
-</div>
-
-<div class="field">
-<label>Email Address</label>
-<input id="email" type="email" placeholder="name@example.com" required>
-</div>
-
-<div class="field">
-<label>Password</label>
-<input id="password" type="password" placeholder="Enter password" minlength="6" required>
-</div>
-
-<div id="authMessage"></div>
-
-<button id="authButton" class="primary" type="submit">Login</button>
-</form>
-
-<p class="notice">
-Demo portal only. Account information is stored in this browser and is not secure authentication.
-Do not use a real password or submit real financial or identity information.
-</p>
-
-</div>
-</div>
-
-<!-- CLIENT PORTAL -->
-<div id="portal" class="app hidden">
-
-<aside class="sidebar">
-<div class="brand">VANTAGE <span>FX</span></div>
-<nav>
-<button onclick="showPage('dashboard')">▦ Dashboard</button>
-<button onclick="showPage('profile')">♙ Profile & KYC</button>
-<button onclick="showPage('deposit')">＋ Deposit Request</button>
-<button onclick="showPage('withdraw')">↗ Withdrawal Request</button>
-<button onclick="showPage('history')">▤ Request History</button>
-<button id="chatNav" class="hidden" onclick="showPage('chat')">✦ AI Client Assistant</button>
-<button onclick="showPage('support')">✉ Support</button>
-<button onclick="openTelegram()">➤ Telegram Support</button>
-<button onclick="logout()">⇥ Logout</button>
-</nav>
-</aside>
-
-<div class="main">
-<div class="topbar">
-<strong>Client Portal</strong>
-<span id="welcomeUser">Welcome</span>
-</div>
-
-<div class="content">
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="page">
-<div class="card">
-<h2 id="welcomeTitle">Welcome to VANTAGE FX</h2>
-<p>Your client portal overview</p>
-<p class="small">Demo account · No real trading or payments connected</p>
-</div>
-
-<div class="grid">
-<div class="card">
-<div class="small">Client ID</div>
-<div id="clientIdDisplay" class="stat">VF-DEMO</div>
-</div>
-<div class="card">
-<div class="small">Account Status</div>
-<div class="stat">Demo</div>
-</div>
-<div class="card">
-<div class="small">KYC Status</div>
-<div class="stat">Pending</div>
-</div>
-<div class="card">
-<div class="small">Demo Requests</div>
-<div id="requestCount" class="stat">0</div>
-</div>
-</div>
-
-<div class="card">
-<h3>Quick Actions</h3>
-<div class="action" onclick="showPage('profile')">Complete Profile & KYC →</div>
-<div class="action" onclick="showPage('deposit')">Submit Deposit Request →</div>
-<div class="action" onclick="showPage('withdraw')">Submit Withdrawal Request →</div>
-<div class="action" onclick="showPage('chat')">Open AI Client Assistant →</div>
-</div>
-
-<div class="card">
-<h3>Recent Requests</h3>
-<div id="recentRequests">No requests submitted yet</div>
-</div>
-</section>
-
-<!-- PROFILE -->
-<section id="profile" class="page hidden">
-<div class="card">
-<h2>Profile & KYC</h2>
-<p>Complete your demo profile information</p>
-<div class="notice">This form does not verify identity or collect identity documents. Do not enter sensitive real-world details.</div>
-<form id="profileForm">
-<div class="field"><label>First Name</label><input id="firstName"></div>
-<div class="field"><label>Last Name</label><input id="lastName"></div>
-<div class="field"><label>Country</label><input id="country" value="India"></div>
-<div class="field"><label>Mobile Number</label><input id="mobile" type="tel"></div>
-<div class="field"><label>Residential Address</label><textarea id="address"></textarea></div>
-<button class="primary form-button" type="submit">Save Demo Profile</button>
-<div id="profileMessage"></div>
-</form>
-</div>
-</section>
-
-<!-- DEPOSIT -->
-<section id="deposit" class="page hidden">
-<div class="card">
-<h2>Deposit Request</h2>
-<p>Submit a demo funding enquiry</p>
-<div class="notice">This form does not accept money or provide payment instructions. Never transfer funds based on an unverified website or personal account.</div>
-<form id="depositForm">
-<div class="field"><label>Client ID</label><input id="depositClientId" readonly></div>
-<div class="field"><label>Currency</label>
-<select id="depositCurrency"><option>USD</option><option>INR</option></select></div>
-<div class="field"><label>Amount</label><input id="depositAmount" type="number" min="1" required></div>
-<div class="field"><label>Payment Method</label>
-<select id="depositMethod"><option>Bank Transfer</option><option>Payment Provider</option><option>Other</option></select></div>
-<div class="field"><label>Note</label><textarea id="depositNote"></textarea></div>
-<button class="primary form-button" type="submit">Submit Demo Deposit Request</button>
-<div id="depositMessage"></div>
-</form>
-</div>
-</section>
-
-<!-- WITHDRAWAL -->
-<section id="withdraw" class="page hidden">
-<div class="card">
-<h2>Withdrawal Request</h2>
-<p>Submit a demo withdrawal enquiry</p>
-<div class="notice">No withdrawals or payments are processed by this demo. Do not enter real bank account details.</div>
-<form id="withdrawForm">
-<div class="field"><label>Client ID</label><input id="withdrawClientId" readonly></div>
-<div class="field"><label>Currency</label><select id="withdrawCurrency"><option>USD</option><option>INR</option></select></div>
-<div class="field"><label>Amount</label><input id="withdrawAmount" type="number" min="1" required></div>
-<div class="field"><label>Withdrawal Method</label><select id="withdrawMethod"><option>Bank Transfer</option><option>Other</option></select></div>
-<div class="field"><label>Beneficiary Name</label><input id="beneficiary"></div>
-<div class="field"><label>Note</label><textarea id="withdrawNote"></textarea></div>
-<button class="primary form-button" type="submit">Submit Demo Withdrawal Request</button>
-<div id="withdrawMessage"></div>
-</form>
-</div>
-</section>
-
-<!-- HISTORY -->
-<section id="history" class="page hidden">
-<div class="card">
-<h2>Request History</h2>
-<p>Demo requests created in this browser</p>
-<div id="historyTable">No requests yet</div>
-</div>
-</section>
-
-<!-- AI CHAT -->
-<section id="chat" class="page hidden">
-<div class="card">
-<h2>VANTAGE FX AI Client Assistant</h2>
-<p>Ask general questions about client IDs, KYC, deposits and withdrawals</p>
-<div class="notice">Demo assistant with scripted replies. It cannot access real accounts, balances, KYC or payment status. Never share passwords, OTPs or sensitive documents.</div>
-
-<div id="chatBox" class="chatbox">
-<div class="message bot">Hello! I'm the VANTAGE FX Client Assistant. I can help with general account and payment guidance.</div>
-</div>
-
-<div class="chatrow">
-<input id="chatInput" placeholder="Type your question here">
-<button class="primary" onclick="sendChat()">Send</button>
-</div>
-
-<div style="margin-top:12px">
-<button class="secondary" onclick="quickChat('How do I verify my Client ID?')">Verify Client ID</button>
-<button class="secondary" onclick="quickChat('How can I make an INR deposit?')">INR Deposit</button>
-<button class="secondary" onclick="quickChat('How do I complete KYC?')">KYC Help</button>
-<button class="secondary" onclick="quickChat('How do withdrawals work?')">Withdrawal Help</button>
-</div>
-</div>
-</section>
-
-<!-- SUPPORT -->
-<section id="support" class="page hidden">
-<div class="card">
-<h2>Support Centre</h2>
-<p>For assistance with the demo portal, use the Telegram contact link below.</p>
-<a href="https://t.me/VantageFXSupport1" target="_blank" rel="noopener">Contact VANTAGE FX Support on Telegram</a>
-<p class="notice">This static demo does not send support tickets to a server or support team.</p>
-</div>
-</section>
-
-</div>
-</div>
-</div>
-
-<script>
-"use strict";
-
-let authMode = "login";
-let currentUser = null;
-
-const USERS_KEY = "vantage_fx_demo_users_v2";
-const SESSION_KEY = "vantage_fx_demo_session_v2";
-const REQUESTS_KEY = "vantage_fx_demo_requests_v2";
-
-function getUsers(){
-try{
-const data = localStorage.getItem(USERS_KEY);
-return data ? JSON.parse(data) : [];
-}catch(e){
-return [];
-}
-}
-
-function saveUsers(users){
-try{
-localStorage.setItem(USERS_KEY,JSON.stringify(users));
-return true;
-}catch(e){
-return false;
-}
-}
-
-function getRequests(){
-try{
-return JSON.parse(localStorage.getItem(REQUESTS_KEY)||"[]");
-}catch(e){
-return [];
-}
-}
-
-function saveRequests(requests){
-try{
-localStorage.setItem(REQUESTS_KEY,JSON.stringify(requests));
-}catch(e){
-alert("Your browser cannot save demo requests. Please check browser storage settings.");
-}
-}
-
-function showAuth(mode){
-authMode = mode;
-
-document.getElementById("loginTab").classList.toggle("active",mode==="login");
-document.getElementById("registerTab").classList.toggle("active",mode==="register");
-
-document.getElementById("nameField").classList.toggle("hidden",mode==="login");
-document.getElementById("authButton").textContent = mode==="login" ? "Login" : "Create Demo Account";
-document.getElementById("authMessage").innerHTML = "";
-document.getElementById("fullName").required = mode==="register";
-}
-
-function showMessage(id,message,type){
-const el=document.getElementById(id);
-if(el)el.innerHTML='<div class="'+type+'">'+message+'</div>';
-}
-
-function createClientId(){
-return "VF-"+Math.floor(100000+Math.random()*900000);
-}
-
-document.getElementById("authForm").addEventListener("submit",function(e){
-e.preventDefault();
-
-const name=document.getElementById("fullName").value.trim();
-const email=document.getElementById("email").value.trim().toLowerCase();
-const password=document.getElementById("password").value;
-
-if(!email || !password){
-showMessage("authMessage","Please enter your email and password","error");
-return;
-}
-
-if(authMode==="register"){
-
-if(name.length<2){
-showMessage("authMessage","Please enter your full name","error");
-return;
-}
-
-if(password.length<6){
-showMessage("authMessage","Password must be at least 6 characters","error");
-return;
-}
-
-let users=getUsers();
-
-if(users.some(user=>user.email===email)){
-showMessage("authMessage","This email already has a demo account. Please login instead.","error");
-return;
-}
-
-const newUser={
-name:name,
-email:email,
-password:password,
-clientId:createClientId(),
-createdAt:new Date().toISOString()
-};
-
-users.push(newUser);
-
-if(!saveUsers(users)){
-showMessage("authMessage","Browser storage is blocked. Please allow site storage in Chrome settings and reload the portal.","error");
-return;
-}
-
-currentUser=newUser;
-
-try{
-localStorage.setItem(SESSION_KEY,email);
-}catch(e){}
-
-openPortal();
-return;
-
-}else{
-
-const users=getUsers();
-const found=users.find(user=>user.email===email && user.password===password);
-
-if(!found){
-showMessage("authMessage","Email or password is incorrect. If you are new, select Create Account.","error");
-return;
-}
-
-currentUser=found;
-
-try{
-localStorage.setItem(SESSION_KEY,email);
-}catch(e){}
-
-openPortal();
-}
-});
-
-function openPortal(){
-document.getElementById("authScreen").classList.add("hidden");
-document.getElementById("portal").classList.remove("hidden");
-document.getElementById("chatNav").classList.remove("hidden");
-
-document.getElementById("welcomeUser").textContent=currentUser.name;
-document.getElementById("welcomeTitle").textContent="Welcome back, "+currentUser.name;
-document.getElementById("clientIdDisplay").textContent=currentUser.clientId;
-document.getElementById("depositClientId").value=currentUser.clientId;
-document.getElementById("withdrawClientId").value=currentUser.clientId;
-
-showPage("dashboard");
-updateRequests();
-}
-
-function logout(){
-currentUser=null;
-try{
-localStorage.removeItem(SESSION_KEY);
-}catch(e){}
-
-document.getElementById("portal").classList.add("hidden");
-document.getElementById("authScreen").classList.remove("hidden");
-document.getElementById("chatNav").classList.add("hidden");
-document.getElementById("authForm").reset();
-showAuth("login");
-}
-
-function showPage(page){
-if(!currentUser && page!=="login"){
-document.getElementById("authScreen").classList.remove("hidden");
-document.getElementById("portal").classList.add("hidden");
-return;
-}
-
-document.querySelectorAll(".page").forEach(section=>section.classList.add("hidden"));
-const selected=document.getElementById(page);
-if(selected)selected.classList.remove("hidden");
-
-document.querySelectorAll(".sidebar nav button").forEach(btn=>btn.classList.remove("active"));
-}
-
-document.getElementById("profileForm").addEventListener("submit",function(e){
-e.preventDefault();
-showMessage("profileMessage","Demo profile saved for this session","success");
-});
-
-function addRequest(type,details){
-const requests=getRequests();
-requests.unshift({
-type:type,
-details:details,
-clientId:currentUser.clientId,
-date:new Date().toLocaleString(),
-status:"Demo submitted"
-});
-saveRequests(requests);
-updateRequests();
-}
-
-document.getElementById("depositForm").addEventListener("submit",function(e){
-e.preventDefault();
-const amount=document.getElementById("depositAmount").value;
-if(Number(amount)<=0){
-showMessage("depositMessage","Enter a valid amount","error");
-return;
-}
-addRequest("Deposit",document.getElementById("depositCurrency").value+" "+amount);
-showMessage("depositMessage","Demo deposit enquiry recorded in this browser. No funds were accepted.","success");
-this.reset();
-document.getElementById("depositClientId").value=currentUser.clientId;
-});
-
-document.getElementById("withdrawForm").addEventListener("submit",function(e){
-e.preventDefault();
-const amount=document.getElementById("withdrawAmount").value;
-if(Number(amount)<=0){
-showMessage("withdrawMessage","Enter a valid amount","error");
-return;
-}
-addRequest("Withdrawal",document.getElementById("withdrawCurrency").value+" "+amount);
-showMessage("withdrawMessage","Demo withdrawal enquiry recorded in this browser. No payment was processed.","success");
-this.reset();
-document.getElementById("withdrawClientId").value=currentUser.clientId;
-});
-
-function updateRequests(){
-if(!currentUser)return;
-
-const requests=getRequests().filter(req=>req.clientId===currentUser.clientId);
-document.getElementById("requestCount").textContent=requests.length;
-
-if(!requests.length){
-document.getElementById("recentRequests").textContent="No requests submitted yet";
-document.getElementById("historyTable").textContent="No requests yet";
-return;
-}
-
-document.getElementById("recentRequests").innerHTML=requests.slice(0,3).map(req=>
-"<p>"+req.type+" · "+req.details+" · "+req.status+"</p>"
-).join("");
-
-document.getElementById("historyTable").innerHTML=
-"<table><tr><th>Type</th><th>Details</th><th>Date</th><th>Status</th></tr>"+
-requests.map(req=>"<tr><td>"+req.type+"</td><td>"+req.details+"</td><td>"+req.date+"</td><td>"+req.status+"</td></tr>").join("")+
-"</table>";
-}
-
-function assistantReply(message){
-const text=message.toLowerCase();
-
-if(text.includes("inr") || text.includes("rupee")){
-return "For INR deposit enquiries, please contact INR Deposit Customer Support to confirm the currently approved methods and instructions. Verify all payment details through official support before transferring funds.";
-}
-if(text.includes("deposit") || text.includes("fund")){
-return "You can submit a deposit enquiry from the Deposit Request section. This demo does not accept funds or confirm real payment status.";
-}
-if(text.includes("withdraw")){
-return "You can submit a withdrawal enquiry from the Withdrawal Request section. This demo does not process payments or withdrawals.";
-}
-if(text.includes("kyc") || text.includes("verify")){
-return "Open Profile & KYC to review the demo profile form. This prototype cannot verify your identity or documents.";
-}
-if(text.includes("client id") || text.includes("account id")){
-return "Your demo Client ID is displayed on your Dashboard. This demo ID is not linked to a real brokerage account.";
-}
-if(text.includes("hello") || text.includes("hi")){
-return "Hello! How can I help you with your demo client portal today?";
-}
-return "I can provide general guidance about Client IDs, KYC, deposits and withdrawals. Please avoid sharing passwords, OTPs or sensitive personal information.";
-}
-
-function addChatMessage(text,type){
-const box=document.getElementById("chatBox");
-const div=document.createElement("div");
-div.className="message "+type;
-div.textContent=text;
-box.appendChild(div);
-box.scrollTop=box.scrollHeight;
-}
-
-function sendChat(){
-if(!currentUser)return;
-
-const input=document.getElementById("chatInput");
-const text=input.value.trim();
-if(!text)return;
-
-addChatMessage(text,"user");
-input.value="";
-
-setTimeout(()=>{
-addChatMessage(assistantReply(text),"bot");
-},250);
-}
-
-function quickChat(text){
-document.getElementById("chatInput").value=text;
-sendChat();
-}
-
-document.getElementById("chatInput").addEventListener("keydown",function(e){
-if(e.key==="Enter")sendChat();
-});
-
-function openTelegram(){
-window.open("https://t.me/VantageFXSupport1","_blank","noopener");
-}
-
-/* Restore demo session if user previously logged in */
-(function restoreSession(){
-try{
-const email=localStorage.getItem(SESSION_KEY);
-if(email){
-const user=getUsers().find(item=>item.email===email);
-if(user){
-currentUser=user;
-openPortal();
-}
-}
-}catch(e){}
-})();
-
-showAuth("login");
-</script>
-
 </body>
 </html>
