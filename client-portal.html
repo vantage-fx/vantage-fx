@@ -8,7 +8,472 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243b}
+body{margin:0;font-family:Arial,sans-serif;background:#f3
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VANTAGE FX | Trading Terminal</title>
+
+<style>
+:root{
+--bg:#0b1220;
+--panel:#111c2e;
+--panel2:#17243a;
+--border:#26354c;
+--text:#e8eef7;
+--muted:#8fa2bb;
+--green:#19c784;
+--red:#ff5263;
+--blue:#3478f6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+input,select{background:#0b1627;color:white;border:1px solid var(--border);padding:11px;border-radius:6px;width:100%}
+button{border:0;border-radius:6px;padding:11px;font-weight:bold}
+.green{background:var(--green);color:#061b12}
+.blue{background:var(--blue);color:white}
+.red{background:var(--red);color:white}
+.secondary{background:#25354d;color:white}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#07111f,#152a48)}
+.authbox{width:100%;max-width:430px;background:#111c2e;padding:30px;border:1px solid var(--border);border-radius:14px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+.authbox h2{margin:25px 0 10px}
+.authbox p{color:var(--muted);line-height:1.6}
+.field{margin:16px 0}
+.field label{display:block;margin-bottom:7px;font-size:13px;color:var(--muted)}
+.authbox button{width:100%;margin-top:10px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:220px;background:#0a1423;border-right:1px solid var(--border);padding:22px 14px;flex-shrink:0}
+.sidebar .logo{margin:0 10px 28px}
+.sidebar button{display:block;width:100%;text-align:left;background:transparent;color:#9fb0c8;margin:5px 0;padding:13px}
+.sidebar button.active,.sidebar button:hover{background:#1b2c43;color:white}
+.sidebar .logout{color:var(--red)}
+.main{flex:1;min-width:0}
+.topbar{height:68px;background:#101b2c;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:15px 25px;gap:10px}
+.topbar .right{display:flex;gap:10px;align-items:center}
+.content{padding:20px;max-width:1700px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px}
+.card h3{font-size:15px;margin-bottom:14px}
+.stat{font-size:25px;font-weight:bold;margin-top:9px}
+.greenText{color:var(--green)}
+.redText{color:var(--red)}
+.trade-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:15px}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.chart-head select{width:auto;min-width:130px}
+.chart-frame{height:510px;background:#fff;border-radius:7px;overflow:hidden}
+.chart-frame iframe{width:100%;height:100%;border:0}
+.market-list{display:flex;flex-direction:column;gap:7px}
+.market-item{background:#17243a;padding:12px;border-radius:6px;display:flex;justify-content:space-between;align-items:center;color:white;border:1px solid transparent}
+.market-item:hover,.market-item.active{border-color:var(--green)}
+.trade-box label{display:block;color:var(--muted);font-size:12px;margin:13px 0 6px}
+.trade-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.trade-buttons button{padding:14px}
+.notice{background:#17243a;color:#a9bad0;border-radius:7px;padding:12px;font-size:12px;line-height:1.6;margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:13px;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--muted);font-weight:normal}
+.tablewrap{overflow-x:auto}
+.empty{text-align:center;color:var(--muted);padding:30px}
+.profilegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.profilegrid label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}
+@media(max-width:1050px){
+.sidebar{width:175px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.trade-layout{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.app{display:block}
+.sidebar{width:100%;padding:12px}
+.sidebar .logo{margin:0 8px 10px}
+.sidebar nav{display:flex;flex-wrap:wrap}
+.sidebar button{width:auto;padding:9px;margin:3px}
+.content{padding:10px}
+.topbar{padding:12px;height:auto;flex-wrap:wrap}
+.cards{grid-template-columns:1fr 1fr}
+.chart-frame{height:390px}
+.profilegrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ACCOUNT REGISTRATION -->
+<div class="auth" id="authScreen">
+<div class="authbox">
+<div class="logo">VANTAGE <span>FX</span></div>
+<h2>Open Demo Trading Account</h2>
+<p>Create a demo profile to access the trading terminal and practice with simulated funds.</p>
+
+<form id="registerForm">
+<div class="field">
+<label>Full Name</label>
+<input id="regName" required placeholder="Enter your full name">
+</div>
+<div class="field">
+<label>Email Address</label>
+<input id="regEmail" type="email" required placeholder="name@example.com">
+</div>
+<div class="field">
+<label>Country</label>
+<select id="regCountry">
+<option>India</option>
+<option>Nepal</option>
+<option>United Kingdom</option>
+<option>United Arab Emirates</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Demo Account Type</label>
+<select id="regType">
+<option>Forex Demo</option>
+<option>Gold & Commodities Demo</option>
+<option>Professional Demo</option>
+</select>
+</div>
+<button class="green" type="submit">Create Demo Account</button>
+</form>
+
+<div class="notice">
+Prototype demo only. This website does not provide brokerage services or execute real trades. Do not submit sensitive identity information.
+</div>
+</div>
+</div>
+
+<!-- TRADING TERMINAL -->
+<div class="app hidden" id="app">
+
+<aside class="sidebar">
+<div class="logo">VANTAGE <span>FX</span></div>
+<nav>
+<button class="active" onclick="showPage('dashboard',this)">▦ Trading Terminal</button>
+<button onclick="showPage('markets',this)">◈ Market Watch</button>
+<button onclick="showPage('orders',this)">▤ Open Orders</button>
+<button onclick="showPage('history',this)">◷ Trade History</button>
+<button onclick="showPage('profile',this)">♙ My Profile</button>
+<button onclick="showPage('settings',this)">⚙ Account Settings</button>
+<button class="logout" onclick="logout()">⇥ Logout</button>
+</nav>
+</aside>
+
+<div class="main">
+<div class="topbar">
+<strong>VANTAGE FX Trading Terminal</strong>
+<div class="right">
+<span class="small">DEMO ACCOUNT</span>
+<strong id="topClientId">VF-DEMO</strong>
+</div>
+</div>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+<div class="cards">
+<div class="card"><div class="small">Demo Balance</div><div class="stat" id="balance">$100,000.00</div></div>
+<div class="card"><div class="small">Equity</div><div class="stat" id="equity">$100,000.00</div></div>
+<div class="card"><div class="small">Open Positions</div><div class="stat" id="positionCount">0</div></div>
+<div class="card"><div class="small">Account Status</div><div class="stat greenText">DEMO</div></div>
+</div>
+
+<div class="trade-layout">
+<div class="card">
+<div class="chart-head">
+<div>
+<h3 id="chartTitle">EUR/USD Market Chart</h3>
+<span class="small">TradingView market widget · Live market feed availability depends on provider</span>
+</div>
+<select id="chartSymbol" onchange="changeSymbol()">
+<option value="FX:EURUSD">EUR/USD</option>
+<option value="FX:GBPUSD">GBP/USD</option>
+<option value="FX:USDJPY">USD/JPY</option>
+<option value="FX:AUDUSD">AUD/USD</option>
+<option value="FX:USDCHF">USD/CHF</option>
+<option value="OANDA:XAUUSD">Gold XAU/USD</option>
+<option value="OANDA:XAGUSD">Silver XAG/USD</option>
+<option value="BINANCE:BTCUSDT">BTC/USD</option>
+</select>
+</div>
+<div class="chart-frame">
+<iframe id="tradingChart" title="TradingView live chart" src="https://www.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=FX%3AEURUSD&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&studies=%5B%5D&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&allow_symbol_change=1&details=1&hotlist=1&calendar=1" allowfullscreen></iframe>
+</div>
+<div class="notice">Market charts are supplied by TradingView. This demo does not provide a trading connection to the chart or broker.</div>
+</div>
+
+<div>
+<div class="card trade-box">
+<h3>Place Demo Order</h3>
+<label>Instrument</label>
+<select id="tradeSymbol">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>AUD/USD</option>
+<option>USD/CHF</option>
+<option>XAU/USD</option>
+<option>XAG/USD</option>
+<option>BTC/USD</option>
+</select>
+<label>Order Type</label>
+<select id="orderType"><option>Market Order</option><option>Limit Order (Simulated)</option></select>
+<label>Volume (Lots)</label>
+<input type="number" id="volume" min="0.01" max="100" step="0.01" value="0.10">
+<label>Demo Entry Price</label>
+<input type="number" id="entryPrice" min="0.00001" step="0.00001" value="1.08500">
+<div class="trade-buttons">
+<button class="green" onclick="placeOrder('BUY')">BUY</button>
+<button class="red" onclick="placeOrder('SELL')">SELL</button>
+</div>
+<div class="notice">Orders are simulated locally. Prices and P/L are illustrative and do not represent executed market trades.</div>
+</div>
+
+<div class="card">
+<h3>Market Watch</h3>
+<div class="market-list">
+<button class="market-item" onclick="selectMarket('FX:EURUSD','EUR/USD')"><span>EUR/USD</span><span>Forex</span></button>
+<button class="market-item" onclick="selectMarket('FX:GBPUSD','GBP/USD')"><span>GBP/USD</span><span>Forex</span></button>
+<button class="market-item" onclick="selectMarket('FX:USDJPY','USD/JPY')"><span>USD/JPY</span><span>Forex</span></button>
+<button class="market-item" onclick="selectMarket('OANDA:XAUUSD','XAU/USD')"><span>XAU/USD</span><span>Gold</span></button>
+<button class="market-item" onclick="selectMarket('OANDA:XAGUSD','XAG/USD')"><span>XAG/USD</span><span>Silver</span></button>
+<button class="market-item" onclick="selectMarket('BINANCE:BTCUSDT','BTC/USD')"><span>BTC/USD</span><span>Crypto</span></button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Open Positions</h3>
+<div class="tablewrap" id="dashboardOrders"></div>
+</div>
+</section>
+
+<!-- MARKET WATCH -->
+<section class="page" id="markets">
+<div class="card">
+<h2>Market Watch</h2>
+<p class="small">Select an instrument to view its chart in the trading terminal.</p>
+<div class="market-list" style="margin-top:20px">
+<button class="market-item" onclick="selectMarket('FX:EURUSD','EUR/USD')">EUR/USD <span>Forex</span></button>
+<button class="market-item" onclick="selectMarket('FX:GBPUSD','GBP/USD')">GBP/USD <span>Forex</span></button>
+<button class="market-item" onclick="selectMarket('FX:USDJPY','USD/JPY')">USD/JPY <span>Forex</span></button>
+<button class="market-item" onclick="selectMarket('FX:AUDUSD','AUD/USD')">AUD/USD <span>Forex</span></button>
+<button class="market-item" onclick="selectMarket('OANDA:XAUUSD','XAU/USD')">XAU/USD <span>Gold</span></button>
+<button class="market-item" onclick="selectMarket('OANDA:XAGUSD','XAG/USD')">XAG/USD <span>Silver</span></button>
+<button class="market-item" onclick="selectMarket('BINANCE:BTCUSDT','BTC/USD')">BTC/USD <span>Crypto</span></button>
+</div>
+</div>
+</section>
+
+<!-- OPEN ORDERS -->
+<section class="page" id="orders">
+<div class="card">
+<h2>Open Orders</h2>
+<p class="small">Simulated demo positions</p>
+<div class="tablewrap" id="ordersTable"></div>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section class="page" id="history">
+<div class="card">
+<h2>Trade History</h2>
+<p class="small">Closed demo positions</p>
+<div class="tablewrap" id="historyTable"></div>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profile">
+<div class="card">
+<h2>My Profile</h2>
+<div class="profilegrid">
+<div><label>Full Name</label><input id="profileName" readonly></div>
+<div><label>Email</label><input id="profileEmail" readonly></div>
+<div><label>Country</label><input id="profileCountry" readonly></div>
+<div><label>Client ID</label><input id="profileId" readonly></div>
+<div><label>Account Type</label><input id="profileType" readonly></div>
+<div><label>Account Status</label><input value="Demo Account" readonly></div>
+</div>
+<div class="notice">This is a browser-based demo profile. It is not verified identity information or a real brokerage account.</div>
+</div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+<div class="card">
+<h2>Account Settings</h2>
+<p>VANTAGE FX Demo Terminal</p>
+<div class="notice">Demo account balance: $100,000 simulated funds<br>Trading mode: Simulation only<br>Broker connection: Not connected<br>Payment services: Not connected</div>
+<button class="secondary" style="margin-top:20px" onclick="resetDemo()">Reset Demo Balance & Trades</button>
+</div>
+</section>
+
+</div>
+</div>
+</div>
+
+<script>
+let user=null;
+let balance=100000;
+let orders=[];
+let history=[];
+
+function makeId(){
+return "VF-"+Math.floor(100000+Math.random()*900000);
+}
+
+function loadDemo(){
+try{
+user=JSON.parse(sessionStorage.getItem("vantage_demo_user"));
+balance=Number(sessionStorage.getItem("vantage_demo_balance")||100000);
+orders=JSON.parse(sessionStorage.getItem("vantage_demo_orders")||"[]");
+history=JSON.parse(sessionStorage.getItem("vantage_demo_history")||"[]");
+}catch(e){}
+}
+
+function saveDemo(){
+sessionStorage.setItem("vantage_demo_user",JSON.stringify(user));
+sessionStorage.setItem("vantage_demo_balance",balance);
+sessionStorage.setItem("vantage_demo_orders",JSON.stringify(orders));
+sessionStorage.setItem("vantage_demo_history",JSON.stringify(history));
+}
+
+function showTerminal(){
+document.getElementById("authScreen").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+document.getElementById("topClientId").textContent=user.id;
+document.getElementById("profileName").value=user.name;
+document.getElementById("profileEmail").value=user.email;
+document.getElementById("profileCountry").value=user.country;
+document.getElementById("profileId").value=user.id;
+document.getElementById("profileType").value=user.type;
+refresh();
+}
+
+document.getElementById("registerForm").addEventListener("submit",function(e){
+e.preventDefault();
+user={
+name:document.getElementById("regName").value.trim(),
+email:document.getElementById("regEmail").value.trim(),
+country:document.getElementById("regCountry").value,
+type:document.getElementById("regType").value,
+id:makeId()
+};
+balance=100000;
+orders=[];
+history=[];
+saveDemo();
+showTerminal();
+});
+
+function showPage(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll(".sidebar nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+}
+
+function changeSymbol(){
+let symbol=document.getElementById("chartSymbol").value;
+document.getElementById("tradingChart").src=
+"https://www.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol="+encodeURIComponent(symbol)+"&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=f1f3f6&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&allow_symbol_change=1&details=1&hotlist=1&calendar=1";
+document.getElementById("chartTitle").textContent=symbol+" Market Chart";
+document.getElementById("tradeSymbol").value=symbol.replace("FX:","").replace("OANDA:","").replace("BINANCE:BTCUSDT","BTC/USD").replace("EURUSD","EUR/USD").replace("GBPUSD","GBP/USD").replace("USDJPY","USD/JPY").replace("AUDUSD","AUD/USD").replace("USDCHF","USD/CHF").replace("XAUUSD","XAU/USD").replace("XAGUSD","XAG/USD");
+}
+
+function selectMarket(symbol,name){
+document.getElementById("chartSymbol").value=symbol;
+changeSymbol();
+document.getElementById("tradeSymbol").value=name;
+showPage("dashboard",document.querySelector(".sidebar nav button"));
+}
+
+function placeOrder(side){
+let symbol=document.getElementById("tradeSymbol").value;
+let volume=Number(document.getElementById("volume").value);
+let price=Number(document.getElementById("entryPrice").value);
+if(volume<=0||price<=0||!isFinite(volume)||!isFinite(price)){
+alert("Please enter a valid volume and price");
+return;
+}
+let order={
+id:"ORD-"+Math.floor(Math.random()*900000+100000),
+symbol:symbol,
+side:side,
+volume:volume,
+price:price,
+time:new Date().toLocaleString(),
+pnl:0
+};
+orders.unshift(order);
+saveDemo();
+refresh();
+alert("Demo "+side+" order opened successfully. No real trade was executed.");
+}
+
+function closeOrder(id){
+let order=orders.find(o=>o.id===id);
+if(!order)return;
+order.pnl=0;
+history.unshift({...order,closeTime:new Date().toLocaleString()});
+orders=orders.filter(o=>o.id!==id);
+saveDemo();
+refresh();
+}
+
+function tableHTML(list,closed){
+if(!list.length)return '<div class="empty">No '+(closed?'closed trades':'open positions')+' yet</div>';
+return '<table><tr><th>Order ID</th><th>Instrument</th><th>Side</th><th>Volume</th><th>Entry Price</th><th>Status</th><th>Action</th></tr>'+
+list.map(o=>'<tr><td>'+o.id+'</td><td>'+o.symbol+'</td><td class="'+(o.side==='BUY'?'greenText':'redText')+'">'+o.side+'</td><td>'+o.volume+'</td><td>'+o.price+'</td><td>'+(closed?'Closed':'Demo Open')+'</td><td>'+(closed?'—':'<button class="red" onclick="closeOrder(\''+o.id+'\')">Close</button>')+'</td></tr>').join('')+'</table>';
+}
+
+function refresh(){
+document.getElementById("balance").textContent="$"+balance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById("equity").textContent="$"+balance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+document.getElementById("positionCount").textContent=orders.length;
+document.getElementById("ordersTable").innerHTML=tableHTML(orders,false);
+document.getElementById("historyTable").innerHTML=tableHTML(history,true);
+document.getElementById("dashboardOrders").innerHTML=tableHTML(orders,false);
+}
+
+function resetDemo(){
+if(!confirm("Reset demo balance and clear all trades?"))return;
+balance=100000;
+orders=[];
+history=[];
+saveDemo();
+refresh();
+}
+
+function logout(){
+sessionStorage.clear();
+user=null;
+balance=100000;
+orders=[];
+history=[];
+document.getElementById("app").classList.add("hidden");
+document.getElementById("authScreen").classList.remove("hidden");
+}
+
+loadDemo();
+if(user)showTerminal();
+</script>
+
+</body>
+</html>
+f6fb;color:#17243b}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
