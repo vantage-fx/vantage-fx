@@ -4,195 +4,1400 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTAGE FX | Global Trading</title>
+<title>VANTAGE FX | Global Trading Platform</title>
+
 <style>
-:root{--bg:#ffffff;--panel:#ffffff;--panel2:#f4f7f5;--line:#e0e7e3;--text:#202a27;--muted:#697771;--green:#159b67;--red:#d94c5c;--blue:#3778c2}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:7px;padding:12px 16px;font-weight:700}.btn{background:var(--green);color:#fff}.btn2{background:#26352f;color:#fff}.danger{background:#fff0f1;color:#b52d3c}.muted{color:var(--muted)}a{color:inherit;text-decoration:none}
-.topbar{height:78px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 14px rgba(20,40,30,.04);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}.brand{font-size:25px;font-weight:800;letter-spacing:1px;color:var(--green)}.brand span{color:#26352f}.nav{display:flex;gap:24px;align-items:center}.nav a{color:#3d4a44}.nav a:hover{color:var(--green)}.hero{padding:85px 7%;display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center;background:linear-gradient(110deg,#fff 55%,#f0f8f3 100%);position:relative}.eyebrow{color:var(--green);letter-spacing:2px;font-weight:bold;font-size:12px}.hero h1{font-size:56px;line-height:1.08;margin:18px 0}.hero h1 span{color:var(--green)}.hero p{color:#65736c;line-height:1.8;font-size:17px;max-width:600px}.hero-actions{display:flex;gap:12px;margin-top:28px}.hero-card,.box,.panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 24px rgba(24,48,35,.04)}.hero-card{padding:25px}.hero-card h3{margin-top:0}.marketline{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}.marketline:last-child{border:0}.up{color:var(--green)}.down{color:var(--red)}.section{padding:60px 7%}.section h2{font-size:32px;text-align:center}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.feature{background:#fff;border:1px solid var(--line);padding:25px;border-radius:12px;box-shadow:0 6px 24px rgba(24,48,35,.04)}.feature p{color:var(--muted);line-height:1.6}.footer{padding:30px 7%;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}
-.view{display:none;min-height:calc(100vh - 72px)}.view.active{display:block}.auth-wrap{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;padding:35px}.auth{width:100%;max-width:480px;padding:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 35px rgba(24,48,35,.07)}.auth h1{margin:0 0 8px}.field{margin:15px 0}.field label{display:block;margin-bottom:8px;color:#596760;font-size:13px}.field input,.field select,.field textarea{width:100%;padding:13px;background:#fff;color:#202a27;border:1px solid #d5dfd9;border-radius:7px;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}.auth .btn{width:100%;margin-top:10px}.auth-foot{text-align:center;color:var(--muted);margin-top:20px}.auth-foot a{color:var(--green)}.message{display:none;background:#142e2a;border:1px solid #22624e;padding:12px;border-radius:7px;color:#9de8cb;margin:12px 0}
-.terminal{display:grid;grid-template-columns:225px minmax(0,1fr);min-height:calc(100vh - 72px)}.side{background:#f6f9f7;border-right:1px solid var(--line);padding:18px 12px}.side .side-title{font-size:11px;color:#7b8a82;padding:10px 12px;letter-spacing:1px}.side button{display:block;width:100%;text-align:left;background:transparent;color:#596760;margin:3px 0;padding:13px}.side button.active,.side button:hover{background:#e2f4e9;color:#117b50}.terminal-main{padding:22px;min-width:0}.page-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}.page-head h1{margin:0;font-size:26px}.demo-alert{background:#f0f8f3;border:1px solid #d5e9dc;color:#557163;border-radius:8px;padding:12px 15px;font-size:12px;margin-bottom:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat{padding:18px}.stat label{display:block;color:var(--muted);font-size:12px;margin-bottom:12px}.stat strong{font-size:23px}.content-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr);gap:16px}.panel{padding:18px;margin-bottom:16px;min-width:0}.panel h3{margin:0 0 16px;font-size:17px}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.chart-placeholder{height:280px;background:linear-gradient(180deg,#f4faf6,#edf5f0);border-radius:8px;position:relative;overflow:hidden;margin-top:12px}.chart-placeholder svg{width:100%;height:100%}.chart-label{position:absolute;top:15px;left:15px;color:#64756b;font-size:12px}.order-form select,.order-form input{width:100%;padding:12px;background:#fff;border:1px solid #d5dfd9;border-radius:7px;color:#202a27;margin:7px 0 13px}.order-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}.buy{background:#1ebf91;color:#06151d}.sell{background:#e6536c;color:white}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:550px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.profile-item{background:#f7faf8;border:1px solid var(--line);padding:15px;border-radius:8px}.profile-item small{display:block;color:var(--muted);margin-bottom:8px}.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#203650;color:#b9d1e8;font-size:11px}.badge.pending{background:#443720;color:#ffd68b}.support-box{line-height:1.7;color:var(--muted)}.empty{text-align:center;padding:30px;color:var(--muted)}.mobile-menu{display:none}
-@media(max-width:950px){.hero{grid-template-columns:1fr;padding:55px 6%}.hero h1{font-size:43px}.feature-grid{grid-template-columns:1fr}.terminal{grid-template-columns:1fr}.side{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);gap:5px}.side .side-title{display:none}.side button{width:auto;white-space:nowrap}.stats{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.nav{gap:12px}}
-@media(max-width:600px){.topbar{padding:0 15px}.nav a:not(.nav-cta){display:none}.hero h1{font-size:36px}.section{padding:45px 6%}.terminal-main{padding:12px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.page-head h1{font-size:21px}.profile-grid{grid-template-columns:1fr}}
+:root {
+    --green:#159b67;
+    --green-light:#e5f5ec;
+    --red:#dc4c5c;
+    --bg:#ffffff;
+    --panel:#ffffff;
+    --light:#f4f8f5;
+    --border:#dfe7e1;
+    --text:#202a27;
+    --muted:#6b7972;
+}
+
+* { box-sizing:border-box; }
+
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+button,input,select,textarea { font:inherit; }
+button { cursor:pointer; border:0; border-radius:6px; padding:11px 15px; font-weight:bold; }
+a { text-decoration:none; color:inherit; }
+
+.btn { background:var(--green); color:white; }
+.btn2 { background:#26352f; color:white; }
+.buy { background:#18b982; color:white; }
+.sell { background:#dc4c5c; color:white; }
+.danger { background:#fff0f1; color:#b52d3c; }
+
+.topbar {
+    height:75px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    background:white;
+    z-index:20;
+}
+
+.brand {
+    font-size:25px;
+    font-weight:800;
+    color:var(--green);
+    letter-spacing:1px;
+}
+
+.brand span { color:#26352f; }
+
+.nav {
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.nav a:hover { color:var(--green); }
+
+.view { display:none; min-height:calc(100vh - 75px); }
+.view.active { display:block; }
+
+.hero {
+    padding:85px 7%;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:45px;
+    align-items:center;
+    background:linear-gradient(110deg,#fff,#eff8f2);
+}
+
+.eyebrow {
+    color:var(--green);
+    font-weight:bold;
+    letter-spacing:2px;
+    font-size:12px;
+}
+
+.hero h1 {
+    font-size:54px;
+    line-height:1.1;
+    margin:18px 0;
+}
+
+.hero h1 span { color:var(--green); }
+
+.hero p {
+    color:var(--muted);
+    line-height:1.8;
+    font-size:17px;
+}
+
+.hero-actions {
+    display:flex;
+    gap:12px;
+    margin-top:25px;
+}
+
+.card,.panel,.stat,.auth {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:0 5px 22px #193b2510;
+}
+
+.card { padding:25px; }
+
+.marketline {
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.marketline:last-child { border:0; }
+
+.up { color:var(--green); }
+.down { color:var(--red); }
+
+.section { padding:60px 7%; }
+.section h2 { text-align:center; font-size:32px; }
+
+.features {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:30px;
+}
+
+.feature {
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.feature p {
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.footer {
+    text-align:center;
+    padding:30px;
+    color:var(--muted);
+    border-top:1px solid var(--border);
+    font-size:12px;
+}
+
+.auth-wrap {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:35px;
+    min-height:80vh;
+}
+
+.auth {
+    width:100%;
+    max-width:460px;
+    padding:30px;
+}
+
+.auth h1 { margin:10px 0; }
+
+.field { margin:15px 0; }
+
+.field label {
+    display:block;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:7px;
+}
+
+.field input,.field select,.field textarea {
+    width:100%;
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:white;
+    color:var(--text);
+}
+
+.auth .btn { width:100%; margin-top:10px; }
+
+.auth-foot {
+    text-align:center;
+    color:var(--muted);
+    margin-top:20px;
+}
+
+.auth-foot a { color:var(--green); }
+
+.terminal {
+    display:grid;
+    grid-template-columns:220px 1fr;
+    min-height:calc(100vh - 75px);
+}
+
+.side {
+    background:#f6f9f7;
+    border-right:1px solid var(--border);
+    padding:18px 12px;
+}
+
+.side .title {
+    font-size:11px;
+    color:#839087;
+    padding:12px;
+    letter-spacing:1px;
+}
+
+.side button {
+    display:block;
+    width:100%;
+    text-align:left;
+    background:transparent;
+    color:#56635b;
+    margin:3px 0;
+}
+
+.side button.active,.side button:hover {
+    background:#e1f3e8;
+    color:#147a50;
+}
+
+.main { padding:22px; min-width:0; }
+
+.alert {
+    padding:12px;
+    background:#eff8f2;
+    border:1px solid #d5e9dc;
+    color:#547263;
+    border-radius:8px;
+    font-size:12px;
+    margin-bottom:18px;
+}
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:18px;
+}
+
+.stat { padding:18px; }
+
+.stat label {
+    display:block;
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:10px;
+}
+
+.stat strong { font-size:22px; }
+
+.grid {
+    display:grid;
+    grid-template-columns:minmax(0,1.5fr) minmax(280px,.7fr);
+    gap:16px;
+}
+
+.panel {
+    padding:18px;
+    margin-bottom:16px;
+    min-width:0;
+}
+
+.panel h3 { margin:0 0 15px; }
+
+.chart-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.chart-top h3 { margin:0; }
+
+.chart-controls {
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-top:13px;
+}
+
+.chart-controls button {
+    padding:8px 10px;
+    background:#edf3ef;
+    color:#46564b;
+    font-size:12px;
+}
+
+.chart-controls button.active {
+    background:var(--green);
+    color:white;
+}
+
+.chart-select {
+    padding:9px;
+    border:1px solid var(--border);
+    border-radius:6px;
+    background:white;
+    max-width:100%;
+}
+
+.chart-area {
+    height:440px;
+    position:relative;
+    margin-top:14px;
+    background:#f7faf8;
+    border:1px solid #e5ece7;
+    border-radius:8px;
+    overflow:hidden;
+}
+
+#candleCanvas {
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+.chart-footer {
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:11px;
+    margin-top:10px;
+    flex-wrap:wrap;
+    gap:8px;
+}
+
+.order-form select,.order-form input {
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    background:white;
+    margin:7px 0 13px;
+}
+
+.order-buttons {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:550px;
+}
+
+th,td {
+    text-align:left;
+    padding:12px 10px;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+
+th { color:var(--muted); }
+.table-wrap { overflow-x:auto; }
+
+.terminal-page { display:none; }
+
+.profile-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.profile-item {
+    padding:15px;
+    background:#f7faf8;
+    border:1px solid var(--border);
+    border-radius:8px;
+}
+
+.profile-item small {
+    display:block;
+    color:var(--muted);
+    margin-bottom:8px;
+}
+
+.badge {
+    font-size:11px;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#e5f4ea;
+    color:#167b51;
+}
+
+.empty {
+    text-align:center;
+    padding:25px;
+    color:var(--muted);
+}
+
+@media(max-width:950px) {
+    .hero { grid-template-columns:1fr; padding:55px 6%; }
+    .hero h1 { font-size:42px; }
+    .features { grid-template-columns:1fr; }
+    .terminal { grid-template-columns:1fr; }
+    .side { display:flex; overflow-x:auto; border-bottom:1px solid var(--border); }
+    .side .title { display:none; }
+    .side button { white-space:nowrap; width:auto; }
+    .stats { grid-template-columns:repeat(2,1fr); }
+    .grid { grid-template-columns:1fr; }
+}
+
+@media(max-width:600px) {
+    .topbar { padding:0 15px; }
+    .nav a:not(.cta) { display:none; }
+    .hero h1 { font-size:35px; }
+    .main { padding:12px; }
+    .chart-area { height:340px; }
+    .stats { gap:8px; }
+    .stat { padding:12px; }
+    .stat strong { font-size:18px; }
+    .profile-grid { grid-template-columns:1fr; }
+}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
 <a class="brand" href="#" onclick="showView('home');return false">VANTAGE <span>FX</span></a>
-<nav class="nav" id="mainNav">
-<a href="#markets" onclick="showView('home')">Markets</a>
-<a href="#platform" onclick="showView('home')">Platform</a>
+<nav class="nav">
+<a href="#" onclick="showView('home');return false">Home</a>
+<a href="#markets">Markets</a>
 <a href="#" onclick="showView('login');return false">Login</a>
-<a class="btn nav-cta" href="#" onclick="showView('register');return false">Open Account</a>
+<a class="btn cta" href="#" onclick="showView('register');return false">Open Account</a>
 </nav>
 </header>
 
-<!-- HOME -->
+<!-- HOMEPAGE -->
+
 <section id="home" class="view active">
 <div class="hero">
 <div>
-<div class="eyebrow">GLOBAL MARKETS • INNOVATIVE TRADING EXPERIENCE</div>
+<div class="eyebrow">GLOBAL MARKETS • TRADING TECHNOLOGY</div>
 <h1>Trade global markets with <span>confidence</span></h1>
-<p>Discover global market opportunities through a modern trading experience. Explore Forex, metals, indices and more with intuitive tools, a custom trading interface and convenient account services.</p>
+<p>Discover Forex, metals, crypto and global market opportunities through a modern trading experience. Explore intuitive tools, custom charts and convenient client account services.</p>
 <div class="hero-actions">
 <button class="btn" onclick="showView('register')">Open Account</button>
 <button class="btn2" onclick="showView('login')">Client Login</button>
 </div>
-<p class="muted" style="font-size:12px">VANTAGE FX website preview • Market data and trading activity in this prototype are simulated.</p>
+<p style="font-size:12px">VANTAGE FX demo platform preview</p>
 </div>
-<div class="hero-card">
-<h3>Market Watch <span class="muted" style="float:right;font-size:12px">Indicative demo feed</span></h3>
+
+<div class="card">
+<h3>Market Watch <small style="float:right;color:var(--muted)">Demo feed</small></h3>
 <div class="marketline"><span>EUR/USD</span><b class="up">1.08425 ▲</b></div>
 <div class="marketline"><span>GBP/USD</span><b class="down">1.27140 ▼</b></div>
 <div class="marketline"><span>USD/JPY</span><b class="up">149.825 ▲</b></div>
 <div class="marketline"><span>USD/INR</span><b class="up">83.1200 ▲</b></div>
-<div class="marketline"><span>EUR/INR</span><b class="down">90.2250 ▼</b></div>
-<div class="marketline"><span>GBP/INR</span><b class="up">105.6300 ▲</b></div>
+<div class="marketline"><span>Gold XAU/USD</span><b class="up">2328.50 ▲</b></div>
+<div class="marketline"><span>Bitcoin BTC/USD</span><b class="up">65000.00 ▲</b></div>
 </div>
 </div>
-<div class="section" id="platform">
+
+<div class="section" id="markets">
 <h2>A trading experience built around you</h2>
-<div class="feature-grid">
-<div class="feature"><h3>Market Access</h3><p>Browse currency pairs, majors, minors and selected INR cross pairs from one market watch.</p></div>
-<div class="feature"><h3>Trading Workspace</h3><p>Review a custom chart panel, order ticket, open positions and trade history in one terminal.</p></div>
-<div class="feature"><h3>Client Services</h3><p>Manage your profile, KYC checklist, documents and customer support requests through your client area.</p></div>
+<div class="features">
+<div class="feature"><h3>Global Markets</h3><p>Explore Forex majors, minors, cross pairs, metals, indices and digital assets.</p></div>
+<div class="feature"><h3>Professional Charting</h3><p>Use custom candlestick charts, price action and multiple timeframes.</p></div>
+<div class="feature"><h3>Client Services</h3><p>Manage your profile, account settings, KYC checklist and support requests.</p></div>
 </div>
 </div>
-<div class="footer">VANTAGE FX — Website and trading terminal prototype. Not a licensed brokerage service.</div>
+
+<div class="footer">VANTAGE FX • Demo platform • No real-money trading connected</div>
 </section>
 
-<!-- REGISTER -->
+<!-- REGISTRATION -->
+
 <section id="register" class="view">
-<div class="auth-wrap"><div class="auth">
-<div class="eyebrow">CREATE YOUR CLIENT PROFILE</div><h1>Open an Account</h1><p class="muted">Create your demo profile to explore the VANTAGE FX client portal.</p>
-<div id="registerMsg" class="message"></div>
-<form onsubmit="registerClient(event)">
-<div class="field"><label>Full Name</label><input id="regName" required autocomplete="name" placeholder="Your full name"></div>
-<div class="field"><label>Email Address</label><input id="regEmail" type="email" required autocomplete="email" placeholder="name@example.com"></div>
-<div class="field"><label>Phone Number</label><input id="regPhone" type="tel" required autocomplete="tel" placeholder="Country code and phone number"></div>
-<div class="field"><label>Country</label><select id="regCountry" required><option value="">Choose country</option><option>India</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Singapore</option><option>Other</option></select></div>
-<div class="field"><label>Password</label><input id="regPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
-<div class="field"><label><input type="checkbox" required style="width:auto"> I understand this is a demo platform</label></div>
-<button class="btn" type="submit">Create Demo Profile</button>
+<div class="auth-wrap">
+<div class="auth">
+<div class="eyebrow">CREATE CLIENT PROFILE</div>
+<h1>Open an Account</h1>
+
+<form onsubmit="register(event)">
+<div class="field"><label>Full Name</label><input id="regName" required></div>
+<div class="field"><label>Email Address</label><input id="regEmail" type="email" required></div>
+<div class="field"><label>Phone Number</label><input id="regPhone" required></div>
+<div class="field"><label>Country</label>
+<select id="regCountry" required>
+<option value="">Select Country</option>
+<option>India</option>
+<option>United Arab Emirates</option>
+<option>United Kingdom</option>
+<option>United States</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>Singapore</option>
+<option>Other</option>
+</select></div>
+<div class="field"><label>Password</label><input id="regPassword" type="password" minlength="8" required></div>
+<button class="btn">Create Demo Account</button>
 </form>
-<div class="auth-foot">Already have a profile? <a href="#" onclick="showView('login');return false">Login</a></div>
-<p class="muted" style="font-size:11px">Prototype only: this form does not securely create or store a real account. Do not use a real password.</p>
-</div></div>
+
+<div class="auth-foot">Already registered? <a href="#" onclick="showView('login');return false">Login</a></div>
+<p style="font-size:11px;color:var(--muted)">Demo only. This is not secure real account registration.</p>
+</div>
+</div>
 </section>
 
 <!-- LOGIN -->
+
 <section id="login" class="view">
-<div class="auth-wrap"><div class="auth">
-<div class="eyebrow">CLIENT ACCESS</div><h1>Welcome Back</h1><p class="muted">Log in to your VANTAGE FX demo profile.</p>
-<div id="loginMsg" class="message"></div>
-<form onsubmit="loginClient(event)">
-<div class="field"><label>Email Address</label><input id="loginEmail" type="email" required autocomplete="email"></div>
-<div class="field"><label>Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
-<button class="btn" type="submit">Login to Client Portal</button>
+<div class="auth-wrap">
+<div class="auth">
+<h1>Client Login</h1>
+<form onsubmit="login(event)">
+<div class="field"><label>Email</label><input id="loginEmail" type="email" required></div>
+<div class="field"><label>Password</label><input id="loginPassword" type="password" required></div>
+<button class="btn">Login</button>
 </form>
-<div class="auth-foot">New client? <a href="#" onclick="showView('register');return false">Create a demo profile</a></div>
-<p class="muted" style="font-size:11px">Prototype login uses browser session data only. Real authentication requires a secure backend.</p>
-</div></div>
+<div class="auth-foot">New client? <a href="#" onclick="showView('register');return false">Register here</a></div>
+<p style="font-size:11px;color:var(--muted)">Demo login uses browser storage only.</p>
+</div>
+</div>
 </section>
 
-<!-- TERMINAL -->
+<!-- CLIENT TERMINAL -->
+
 <section id="terminal" class="view">
 <div class="terminal">
+
 <aside class="side">
-<div class="side-title">TRADING</div>
+<div class="title">TRADING</div>
 <button class="active" onclick="terminalPage('trade',this)">Trading Terminal</button>
 <button onclick="terminalPage('marketsPage',this)">Market Watch</button>
 <button onclick="terminalPage('positions',this)">Open Positions</button>
 <button onclick="terminalPage('historyPage',this)">Trade History</button>
-<div class="side-title">CLIENT AREA</div>
-<button onclick="terminalPage('clientDashboard',this)">Client Dashboard</button>
+<div class="title">CLIENT AREA</div>
+<button onclick="terminalPage('dashboard',this)">Client Dashboard</button>
 <button onclick="terminalPage('kyc',this)">KYC Verification</button>
 <button onclick="terminalPage('support',this)">Customer Support</button>
 <button onclick="terminalPage('account',this)">Account Settings</button>
 <button onclick="logout()">Logout</button>
 </aside>
-<div class="terminal-main">
-<div class="demo-alert">DEMO ENVIRONMENT — All prices, balances and orders are illustrative simulations. No live trading or real money transactions are connected.</div>
 
-<div id="trade" class="terminal-page">
-<div class="page-head"><div><h1>Trading Terminal</h1><div class="muted">Welcome, <span id="welcomeName">Demo Client</span></div></div><button class="btn2" onclick="terminalPage('clientDashboard',document.querySelectorAll('.side button')[4])">My Profile ↗</button></div>
+<div class="main">
+<div class="alert">DEMO PLATFORM — All prices, chart candles and trades are simulated. No real-money trading is connected.</div>
+
+<div id="trade" class="terminal-page" style="display:block">
+
 <div class="stats">
 <div class="stat"><label>Demo Balance</label><strong id="balance">$100,000.00</strong></div>
 <div class="stat"><label>Equity</label><strong id="equity">$100,000.00</strong></div>
 <div class="stat"><label>Open Positions</label><strong id="openCount">0</strong></div>
 <div class="stat"><label>Account Status</label><strong class="up">Demo Active</strong></div>
 </div>
-<div class="content-grid">
+
+<div class="grid">
 <div>
+
+<!-- CUSTOM CHART -->
+
 <div class="panel">
-<div class="chart-head"><h3>Market Chart</h3><select id="chartPair" onchange="drawChart()" style="background:#ffffff;color:white;border:1px solid var(--line);padding:9px;border-radius:6px"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>USD/INR</option><option>EUR/INR</option><option>GBP/INR</option><option>AUD/INR</option><option>JPY/INR</option><option>EUR/GBP</option><option>EUR/JPY</option><option>GBP/JPY</option><option>Gold XAU/USD</option><option>Silver XAG/USD</option></select></div>
-<div class="chart-placeholder"><span class="chart-label" id="chartLabel">EUR/USD • Demo chart</span><svg viewBox="0 0 900 320" preserveAspectRatio="none" aria-label="Illustrative simulated chart"><defs><pattern id="grid" width="90" height="64" patternUnits="userSpaceOnUse"><path d="M90 0H0V64" fill="none" stroke="#243951" stroke-width="1"/></pattern></defs><rect width="900" height="320" fill="url(#grid)"/><polyline id="chartLine" fill="none" stroke="#20c997" stroke-width="3" points="0,240 60,220 120,245 180,180 240,195 300,140 360,160 420,120 480,155 540,100 600,130 660,80 720,115 780,65 840,85 900,45"/></svg></div>
-<div class="muted" style="font-size:11px;margin-top:10px">Illustrative chart display — not live market data</div>
+<div class="chart-top">
+<h3>VANTAGE FX • Advanced Chart</h3>
+
+<select id="chartPair" class="chart-select" onchange="changePair()"></select>
 </div>
-<div class="panel"><h3>Market Watch</h3><div class="table-wrap"><table><thead><tr><th>Pair</th><th>Demo Bid</th><th>Demo Ask</th><th>Change</th></tr></thead><tbody id="marketRows"></tbody></table></div></div>
+
+<div class="chart-controls">
+<button class="active" onclick="setTimeframe('1m',this)">1m</button>
+<button onclick="setTimeframe('5m',this)">5m</button>
+<button onclick="setTimeframe('15m',this)">15m</button>
+<button onclick="setTimeframe('30m',this)">30m</button>
+<button onclick="setTimeframe('1H',this)">1H</button>
+<button onclick="setTimeframe('4H',this)">4H</button>
+<button onclick="setTimeframe('1D',this)">1D</button>
+<button onclick="setChartType('candles',this)">Candles</button>
+<button onclick="setChartType('line',this)">Line</button>
+<button onclick="resetChart()">Reset</button>
 </div>
+
+<div class="chart-area">
+<canvas id="candleCanvas"></canvas>
+</div>
+
+<div class="chart-footer">
+<span id="chartStatus">Demo chart • Simulated OHLC candles</span>
+<span id="chartPrice">Demo price</span>
+<span>VANTAGE FX</span>
+</div>
+</div>
+
+<!-- MARKET WATCH -->
+
+<div class="panel">
+<h3>Market Watch</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Instrument</th><th>Bid</th><th>Ask</th><th>Change</th></tr></thead>
+<tbody id="marketRows"></tbody>
+</table>
+</div>
+</div>
+
+</div>
+
+<!-- ORDER TICKET -->
+
 <div>
-<div class="panel order-form"><h3>Order Ticket</h3><label class="muted">Instrument</label><select id="orderPair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>USD/INR</option><option>EUR/INR</option><option>GBP/INR</option><option>AUD/INR</option><option>JPY/INR</option><option>EUR/GBP</option><option>EUR/JPY</option><option>GBP/JPY</option><option>Gold XAU/USD</option><option>Silver XAG/USD</option></select><label class="muted">Order Type</label><select id="orderType"><option>Market Order (Demo)</option><option>Limit Order (Demo)</option></select><label class="muted">Volume (Lots)</label><input id="orderLots" type="number" min="0.01" max="100" step="0.01" value="0.10"><label class="muted">Stop Loss (optional)</label><input id="stopLoss" placeholder="Demo price"><label class="muted">Take Profit (optional)</label><input id="takeProfit" placeholder="Demo price"><div class="order-buttons"><button class="buy" onclick="placeOrder('BUY')">BUY</button><button class="sell" onclick="placeOrder('SELL')">SELL</button></div><p class="muted" style="font-size:11px">Demo order only. No broker execution.</p></div>
-<div class="panel"><h3>Account Snapshot</h3><div class="marketline"><span class="muted">Account currency</span><b>USD</b></div><div class="marketline"><span class="muted">Leverage display</span><b>1:100 Demo</b></div><div class="marketline"><span class="muted">Margin</span><b>Simulated</b></div></div>
+<div class="panel order-form">
+<h3>Order Ticket</h3>
+<label>Instrument</label>
+<select id="orderPair"></select>
+
+<label>Order Type</label>
+<select><option>Market Order (Demo)</option><option>Limit Order (Demo)</option></select>
+
+<label>Volume (Lots)</label>
+<input id="orderLots" type="number" min=".01" max="100" step=".01" value=".10">
+
+<label>Stop Loss (optional)</label>
+<input placeholder="Demo price">
+
+<label>Take Profit (optional)</label>
+<input placeholder="Demo price">
+
+<div class="order-buttons">
+<button class="buy" onclick="placeOrder('BUY')">BUY</button>
+<button class="sell" onclick="placeOrder('SELL')">SELL</button>
+</div>
+
+<p style="font-size:11px;color:var(--muted)">Simulated order only.</p>
+</div>
+
+<div class="panel">
+<h3>Account Snapshot</h3>
+<div class="marketline"><span>Account currency</span><b>USD</b></div>
+<div class="marketline"><span>Leverage</span><b>1:100 Demo</b></div>
+<div class="marketline"><span>Account Type</span><b>Demo</b></div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MARKETS PAGE -->
+
+<div id="marketsPage" class="terminal-page">
+<div class="panel">
+<h2>Market Watch</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Pair</th><th>Category</th><th>Bid</th><th>Ask</th><th>Change</th></tr></thead>
+<tbody id="allMarketRows"></tbody>
+</table>
 </div>
 </div>
 </div>
 
-<div id="marketsPage" class="terminal-page" style="display:none"><div class="page-head"><h1>Market Watch</h1><span class="badge">Simulated prices</span></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Category</th><th>Bid</th><th>Ask</th><th>Daily Change</th><th>Action</th></tr></thead><tbody id="allMarketRows"></tbody></table></div></div></div>
+<!-- OPEN POSITIONS -->
 
-<div id="positions" class="terminal-page" style="display:none"><div class="page-head"><h1>Open Positions</h1></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Demo Status</th><th>Action</th></tr></thead><tbody id="positionRows"></tbody></table></div><div id="positionEmpty" class="empty">No open demo positions yet</div></div></div>
+<div id="positions" class="terminal-page">
+<div class="panel">
+<h2>Open Positions</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Action</th></tr></thead>
+<tbody id="positionRows"></tbody>
+</table>
+</div>
+<div id="positionEmpty" class="empty">No open positions</div>
+</div>
+</div>
 
-<div id="historyPage" class="terminal-page" style="display:none"><div class="page-head"><h1>Trade History</h1></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Demo Result</th><th>Closed</th></tr></thead><tbody id="historyRows"></tbody></table></div><div id="historyEmpty" class="empty">No closed demo trades yet</div></div></div>
+<!-- HISTORY -->
 
-<div id="clientDashboard" class="terminal-page" style="display:none"><div class="page-head"><div><h1>Client Dashboard</h1><div class="muted">Your profile and account services</div></div><span class="badge pending">KYC Not Submitted</span></div><div class="stats"><div class="stat"><label>Client Profile</label><strong>Active Demo</strong></div><div class="stat"><label>Trading Account</label><strong>Demo USD</strong></div><div class="stat"><label>Documents</label><strong>0</strong></div><div class="stat"><label>Verification</label><strong class="down">Pending</strong></div></div><div class="panel"><h3>Personal Information</h3><div class="profile-grid"><div class="profile-item"><small>Full Name</small><b id="clientName">Demo Client</b></div><div class="profile-item"><small>Email Address</small><b id="clientEmail">client@example.com</b></div><div class="profile-item"><small>Phone</small><b id="clientPhone">Not provided</b></div><div class="profile-item"><small>Country</small><b id="clientCountry">Not provided</b></div><div class="profile-item"><small>Client Reference</small><b id="clientRef">VFX-DEMO-0001</b></div><div class="profile-item"><small>Account Status</small><b class="up">Demo Profile</b></div></div></div><div class="feature-grid"><div class="feature"><h3>KYC Verification</h3><p>Identity and address verification workflow preview.</p><button class="btn2" onclick="terminalPage('kyc',document.querySelectorAll('.side button')[5])">Open KYC</button></div><div class="feature"><h3>Customer Support</h3><p>Access the support request form and contact information.</p><button class="btn2" onclick="terminalPage('support',document.querySelectorAll('.side button')[6])">Contact Support</button></div><div class="feature"><h3>Account Settings</h3><p>Review your demo profile and browser session.</p><button class="btn2" onclick="terminalPage('account',document.querySelectorAll('.side button')[7])">Settings</button></div></div></div>
+<div id="historyPage" class="terminal-page">
+<div class="panel">
+<h2>Trade History</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Result</th></tr></thead>
+<tbody id="historyRows"></tbody>
+</table>
+</div>
+</div>
+</div>
 
-<div id="kyc" class="terminal-page" style="display:none"><div class="page-head"><h1>KYC Verification</h1><span class="badge pending">Not Submitted</span></div><div class="panel"><h3>Identity Verification Checklist</h3><p class="muted">This is a frontend preview only. Documents are not uploaded or securely stored.</p><div class="marketline"><span>Proof of Identity</span><span class="badge pending">Pending</span></div><div class="marketline"><span>Proof of Address</span><span class="badge pending">Pending</span></div><div class="marketline"><span>Client Details</span><span class="badge pending">Pending</span></div><div class="field"><label>Document Type (preview)</label><select><option>Passport</option><option>National ID</option><option>Driving Licence</option><option>Proof of Address</option></select></div><div class="field"><label>Upload control preview (disabled)</label><input type="file" disabled></div><button class="btn2" onclick="alert('KYC submission needs a secure backend and document storage. This demo does not collect documents.')">KYC Upload Unavailable in Demo</button></div></div>
+<!-- DASHBOARD -->
 
-<div id="support" class="terminal-page" style="display:none"><div class="page-head"><h1>Customer Support</h1></div><div class="panel"><h3>Send a Support Request</h3><p class="muted">This preview does not send requests to a support team.</p><form onsubmit="event.preventDefault();alert('Demo only: support request not sent. A backend or connected helpdesk is required.');"><div class="field"><label>Topic</label><select><option>Account Access</option><option>Trading Platform</option><option>KYC Assistance</option><option>General Inquiry</option></select></div><div class="field"><label>Message</label><textarea rows="5" style="width:100%;padding:13px;background:#ffffff;color:white;border:1px solid var(--line);border-radius:7px" required placeholder="How can we help?"></textarea></div><button class="btn" type="submit">Submit Demo Request</button></form></div><div class="panel support-box"><h3>Support Information</h3><p>For this prototype, support is not connected to email, CRM or live chat. Add your verified company contact details after setting up the real service.</p></div></div>
+<div id="dashboard" class="terminal-page">
+<div class="panel">
+<h2>Client Dashboard</h2>
+<div class="profile-grid">
+<div class="profile-item"><small>Name</small><b id="clientName"></b></div>
+<div class="profile-item"><small>Email</small><b id="clientEmail"></b></div>
+<div class="profile-item"><small>Phone</small><b id="clientPhone"></b></div>
+<div class="profile-item"><small>Country</small><b id="clientCountry"></b></div>
+</div>
+</div>
+</div>
 
-<div id="account" class="terminal-page" style="display:none"><div class="page-head"><h1>Account Settings</h1></div><div class="panel"><h3>Demo Session</h3><p class="muted">This prototype keeps your demo profile in the current browser session. It is not secure account storage.</p><button class="danger" onclick="logout()">Log Out</button><button class="btn2" onclick="resetDemo()" style="margin-left:8px">Reset Demo Trades</button></div></div>
+<div id="kyc" class="terminal-page">
+<div class="panel">
+<h2>KYC Verification</h2>
+<p>Identity verification will be connected to secure backend document storage.</p>
+<span class="badge">Pending</span>
+</div>
+</div>
+
+<div id="support" class="terminal-page">
+<div class="panel">
+<h2>Customer Support</h2>
+<p>Support service preview. A real support backend is not connected.</p>
+<label>Message</label>
+<textarea id="supportMessage" style="width:100%;padding:12px;margin:12px 0" placeholder="Type your support request"></textarea>
+<button class="btn" onclick="alert('Support backend is not connected yet')">Submit</button>
+</div>
+</div>
+
+<div id="account" class="terminal-page">
+<div class="panel">
+<h2>Account Settings</h2>
+<button class="btn2" onclick="logout()">Logout</button>
+</div>
+</div>
 
 </div>
 </div>
 </section>
 
 <script>
-const demoPairs=[
-{pair:"EUR/USD",bid:"1.08425",ask:"1.08442",change:"+0.18%",type:"Forex"},
-{pair:"GBP/USD",bid:"1.27140",ask:"1.27158",change:"-0.12%",type:"Forex"},
-{pair:"USD/JPY",bid:"149.825",ask:"149.842",change:"+0.21%",type:"Forex"},
-{pair:"AUD/USD",bid:"0.65920",ask:"0.65937",change:"+0.09%",type:"Forex"},
-{pair:"USD/CHF",bid:"0.89120",ask:"0.89139",change:"-0.07%",type:"Forex"},
-{pair:"USD/CAD",bid:"1.36240",ask:"1.36258",change:"+0.05%",type:"Forex"},
-{pair:"NZD/USD",bid:"0.61230",ask:"0.61248",change:"-0.04%",type:"Forex"},
-{pair:"USD/INR",bid:"83.1200",ask:"83.1450",change:"+0.11%",type:"INR Forex"},
-{pair:"EUR/INR",bid:"90.2250",ask:"90.2600",change:"-0.08%",type:"INR Forex"},
-{pair:"GBP/INR",bid:"105.6300",ask:"105.6800",change:"+0.16%",type:"INR Forex"},
-{pair:"AUD/INR",bid:"54.7700",ask:"54.8100",change:"+0.03%",type:"INR Forex"},
-{pair:"JPY/INR",bid:"0.5545",ask:"0.5550",change:"-0.10%",type:"INR Forex"},
-{pair:"EUR/GBP",bid:"0.85290",ask:"0.85308",change:"+0.02%",type:"Forex"},
-{pair:"EUR/JPY",bid:"162.480",ask:"162.505",change:"+0.14%",type:"Forex"},
-{pair:"GBP/JPY",bid:"190.560",ask:"190.590",change:"-0.06%",type:"Forex"},
-{pair:"Gold XAU/USD",bid:"2328.50",ask:"2329.20",change:"+0.35%",type:"Metal"},
-{pair:"Silver XAG/USD",bid:"29.180",ask:"29.220",change:"+0.22%",type:"Metal"}
+
+/* INSTRUMENT CATALOG */
+
+const instruments = [
+
+/* MAJOR FOREX */
+{p:"EUR/USD",v:1.08425,t:"Forex"},
+{p:"GBP/USD",v:1.27140,t:"Forex"},
+{p:"USD/JPY",v:149.825,t:"Forex"},
+{p:"USD/CHF",v:0.89120,t:"Forex"},
+{p:"AUD/USD",v:0.65920,t:"Forex"},
+{p:"USD/CAD",v:1.36240,t:"Forex"},
+{p:"NZD/USD",v:0.61230,t:"Forex"},
+
+/* EURO CROSS PAIRS */
+{p:"EUR/GBP",v:0.85290,t:"Forex Cross"},
+{p:"EUR/JPY",v:162.480,t:"Forex Cross"},
+{p:"EUR/CHF",v:0.96620,t:"Forex Cross"},
+{p:"EUR/AUD",v:1.64550,t:"Forex Cross"},
+{p:"EUR/CAD",v:1.47780,t:"Forex Cross"},
+{p:"EUR/NZD",v:1.77120,t:"Forex Cross"},
+
+/* GBP CROSS PAIRS */
+{p:"GBP/JPY",v:190.560,t:"Forex Cross"},
+{p:"GBP/CHF",v:1.13380,t:"Forex Cross"},
+{p:"GBP/AUD",v:1.92840,t:"Forex Cross"},
+{p:"GBP/CAD",v:1.73220,t:"Forex Cross"},
+{p:"GBP/NZD",v:2.07840,t:"Forex Cross"},
+
+/* AUD CROSS PAIRS */
+{p:"AUD/JPY",v:98.720,t:"Forex Cross"},
+{p:"AUD/NZD",v:1.07680,t:"Forex Cross"},
+{p:"AUD/CHF",v:0.58760,t:"Forex Cross"},
+{p:"AUD/CAD",v:0.89720,t:"Forex Cross"},
+
+/* CAD CROSS PAIRS */
+{p:"CAD/JPY",v:109.980,t:"Forex Cross"},
+{p:"CAD/CHF",v:0.65420,t:"Forex Cross"},
+
+/* CHF CROSS PAIRS */
+{p:"CHF/JPY",v:168.120,t:"Forex Cross"},
+
+/* NZD CROSS PAIRS */
+{p:"NZD/JPY",v:91.720,t:"Forex Cross"},
+{p:"NZD/CHF",v:0.54620,t:"Forex Cross"},
+{p:"NZD/CAD",v:0.83450,t:"Forex Cross"},
+
+/* ADDITIONAL CROSS */
+{p:"GBP/SGD",v:1.70240,t:"Forex Cross"},
+{p:"EUR/SGD",v:1.45620,t:"Forex Cross"},
+{p:"USD/SGD",v:1.34250,t:"Forex"},
+{p:"USD/HKD",v:7.81220,t:"Forex"},
+{p:"USD/CNH",v:7.24520,t:"Forex"},
+{p:"USD/THB",v:36.420,t:"Forex"},
+{p:"USD/MXN",v:17.1200,t:"Forex"},
+{p:"USD/ZAR",v:18.2400,t:"Forex"},
+{p:"USD/TRY",v:32.1200,t:"Forex"},
+{p:"USD/PLN",v:3.9820,t:"Forex"},
+{p:"USD/SEK",v:10.4200,t:"Forex"},
+{p:"USD/NOK",v:10.5600,t:"Forex"},
+
+/* INR PAIRS */
+{p:"USD/INR",v:83.1200,t:"INR Forex"},
+{p:"EUR/INR",v:90.2250,t:"INR Forex"},
+{p:"GBP/INR",v:105.6300,t:"INR Forex"},
+{p:"AUD/INR",v:54.7700,t:"INR Forex"},
+{p:"JPY/INR",v:0.5545,t:"INR Forex"},
+{p:"CAD/INR",v:61.0200,t:"INR Forex"},
+{p:"CHF/INR",v:93.2500,t:"INR Forex"},
+{p:"SGD/INR",v:62.1000,t:"INR Forex"},
+
+/* METALS */
+{p:"Gold XAU/USD",v:2328.50,t:"Metal"},
+{p:"Silver XAG/USD",v:29.180,t:"Metal"},
+{p:"Platinum XPT/USD",v:980.50,t:"Metal"},
+{p:"Palladium XPD/USD",v:1025.20,t:"Metal"},
+
+/* CRYPTO DEMO SYMBOLS */
+{p:"Bitcoin BTC/USD",v:65000,t:"Crypto"},
+{p:"Ethereum ETH/USD",v:3500,t:"Crypto"},
+{p:"Litecoin LTC/USD",v:82.50,t:"Crypto"},
+{p:"Ripple XRP/USD",v:0.5250,t:"Crypto"},
+
+/* INDEX DEMO SYMBOLS */
+{p:"US500",v:5450,t:"Index"},
+{p:"US30",v:39000,t:"Index"},
+{p:"NAS100",v:19500,t:"Index"},
+{p:"GER40",v:18500,t:"Index"},
+{p:"UK100",v:8200,t:"Index"},
+{p:"JP225",v:38500,t:"Index"}
 ];
-let profile=null,balance=100000,orders=[],closed=[],ticket=700001;
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
-function registerClient(e){e.preventDefault();profile={name:regName.value.trim(),email:regEmail.value.trim().toLowerCase(),phone:regPhone.value.trim(),country:regCountry.value};sessionStorage.setItem('vfxDemoProfile',JSON.stringify(profile));sessionStorage.setItem('vfxDemoPass',regPassword.value);showMessage('registerMsg','Demo profile created in this browser. You can now log in.');setTimeout(()=>showView('login'),900);}
-function loginClient(e){e.preventDefault();let saved=sessionStorage.getItem('vfxDemoProfile');let pass=sessionStorage.getItem('vfxDemoPass');if(!saved){showMessage('loginMsg','No demo profile found in this browser. Please create one first.');return;}profile=JSON.parse(saved);if(loginEmail.value.trim().toLowerCase()!==profile.email||loginPassword.value!==pass){showMessage('loginMsg','Email or password does not match this browser demo profile.');return;}sessionStorage.setItem('vfxDemoLoggedIn','yes');showView('terminal');setupTerminal();}
-function showMessage(id,msg){let el=document.getElementById(id);el.textContent=msg;el.style.display='block';}
-function setupTerminal(){if(!profile){let p=sessionStorage.getItem('vfxDemoProfile');if(p)profile=JSON.parse(p);}if(profile){welcomeName.textContent=profile.name;clientName.textContent=profile.name;clientEmail.textContent=profile.email;clientPhone.textContent=profile.phone;clientCountry.textContent=profile.country;}drawChart();renderMarkets();renderOrders();renderHistory();updateStats();}
-function terminalPage(id,btn){document.querySelectorAll('.terminal-page').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.side button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
-function drawChart(){chartLabel.textContent=chartPair.value+' • Demo chart';let pts=[];let y=160;for(let x=0;x<=900;x+=45){y+=Math.random()*45-22;y=Math.max(35,Math.min(285,y));pts.push(x+','+y);}chartLine.setAttribute('points',pts.join(' '));}
-function renderMarkets(){let rows=demoPairs.map(p=>`<tr><td><b>${p.pair}</b></td><td>${p.bid}</td><td>${p.ask}</td><td class="${p.change.startsWith('+')?'up':'down'}">${p.change}</td></tr>`).join('');marketRows.innerHTML=rows;allMarketRows.innerHTML=demoPairs.map(p=>`<tr><td><b>${p.pair}</b></td><td>${p.type}</td><td>${p.bid}</td><td>${p.ask}</td><td class="${p.change.startsWith('+')?'up':'down'}">${p.change}</td><td><button class="btn2" onclick="selectPair('${p.pair}')">Trade</button></td></tr>`).join('');}
-function selectPair(pair){orderPair.value=pair;chartPair.value=pair;drawChart();terminalPage('trade',document.querySelector('.side button')); }
-function placeOrder(side){let pair=orderPair.value,lots=Number(orderLots.value);if(!lots||lots<0.01||lots>100){alert('Enter demo lot size from 0.01 to 100');return;}orders.push({ticket:ticket++,pair,side,lots,status:'OPEN'});renderOrders();updateStats();alert('Demo order opened. No real market execution occurred.');}
-function closeOrder(id){let i=orders.findIndex(o=>o.ticket===id);if(i<0)return;let o=orders.splice(i,1)[0];let result=(Math.random()*200-100)*o.lots;balance+=result;closed.push({...o,result,closedAt:new Date().toLocaleString()});renderOrders();renderHistory();updateStats();}
-function renderOrders(){positionRows.innerHTML=orders.map(o=>`<tr><td>${o.ticket}</td><td>${o.pair}</td><td class="${o.side==='BUY'?'up':'down'}">${o.side}</td><td>${o.lots.toFixed(2)}</td><td><span class="badge">Demo Open</span></td><td><button class="danger" onclick="closeOrder(${o.ticket})">Close</button></td></tr>`).join('');positionEmpty.style.display=orders.length?'none':'block';}
-function renderHistory(){historyRows.innerHTML=closed.map(o=>`<tr><td>${o.ticket}</td><td>${o.pair}</td><td>${o.side}</td><td>${o.lots.toFixed(2)}</td><td class="${o.result>=0?'up':'down'}">${o.result.toFixed(2)} USD</td><td>${o.closedAt}</td></tr>`).join('');historyEmpty.style.display=closed.length?'none':'block';}
-function updateStats(){balanceEl=document.getElementById('balance');balanceEl.textContent='$'+balance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});equity.textContent=balanceEl.textContent;openCount.textContent=orders.length;}
-function resetDemo(){balance=100000;orders=[];closed=[];renderOrders();renderHistory();updateStats();alert('Demo positions and history reset.');}
-function logout(){sessionStorage.removeItem('vfxDemoLoggedIn');showView('home');}
+
+/* APPLICATION STATE */
+
+let profile=null;
+let orders=[];
+let history=[];
+let balance=100000;
+let ticket=700001;
+let timeframe="1m";
+let chartType="candles";
+let candles=[];
+let currentPrice=1.08425;
+let activePair="EUR/USD";
+
+/* NAVIGATION */
+
+function showView(id){
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+    window.scrollTo(0,0);
+
+    if(id==="terminal"){
+        setup();
+    }
+}
+
+/* REGISTER */
+
+function register(e){
+    e.preventDefault();
+
+    profile={
+        name:document.getElementById("regName").value,
+        email:document.getElementById("regEmail").value.toLowerCase(),
+        phone:document.getElementById("regPhone").value,
+        country:document.getElementById("regCountry").value
+    };
+
+    sessionStorage.setItem("vfxprofile",JSON.stringify(profile));
+    sessionStorage.setItem("vfxpass",document.getElementById("regPassword").value);
+
+    alert("Demo profile created. You can now log in.");
+    showView("login");
+}
+
+/* LOGIN */
+
+function login(e){
+    e.preventDefault();
+
+    let saved=sessionStorage.getItem("vfxprofile");
+
+    if(!saved){
+        alert("Please register a demo account first.");
+        return;
+    }
+
+    profile=JSON.parse(saved);
+
+    if(
+        document.getElementById("loginEmail").value.toLowerCase()!==profile.email ||
+        document.getElementById("loginPassword").value!==sessionStorage.getItem("vfxpass")
+    ){
+        alert("Email or password incorrect.");
+        return;
+    }
+
+    showView("terminal");
+}
+
+/* LOGOUT */
+
+function logout(){
+    showView("home");
+}
+
+/* TERMINAL NAVIGATION */
+
+function terminalPage(id,btn){
+    document.querySelectorAll(".terminal-page").forEach(p=>p.style.display="none");
+    document.getElementById(id).style.display="block";
+
+    document.querySelectorAll(".side button").forEach(b=>b.classList.remove("active"));
+
+    if(btn)btn.classList.add("active");
+
+    if(id==="trade")drawChart();
+}
+
+/* POPULATE SYMBOL SELECTORS */
+
+function populateSymbols(){
+
+    let chartSelect=document.getElementById("chartPair");
+    let orderSelect=document.getElementById("orderPair");
+
+    chartSelect.innerHTML="";
+    orderSelect.innerHTML="";
+
+    instruments.forEach(item=>{
+
+        let a=document.createElement("option");
+        a.value=item.p;
+        a.textContent=item.p;
+        chartSelect.appendChild(a);
+
+        let b=document.createElement("option");
+        b.value=item.p;
+        b.textContent=item.p;
+        orderSelect.appendChild(b);
+
+    });
+
+    chartSelect.value="EUR/USD";
+    orderSelect.value="EUR/USD";
+}
+
+/* SIMULATED QUOTES */
+
+function getQuote(item){
+
+    let digits=item.v<1?5:item.v<10?4:item.v<100?4:item.v<1000?3:2;
+
+    let variation=item.v*0.00015;
+    let price=item.v+(Math.random()-0.5)*variation;
+
+    let spread=item.v*0.00012;
+
+    return {
+        bid:price,
+        ask:price+spread,
+        digits:digits,
+        change:(Math.random()-0.5)*0.5
+    };
+}
+
+/* MARKET WATCH */
+
+function renderMarkets(){
+
+    let rows="";
+    let allRows="";
+
+    instruments.forEach(item=>{
+
+        let q=getQuote(item);
+
+        let bid=q.bid.toFixed(q.digits);
+        let ask=q.ask.toFixed(q.digits);
+        let change=q.change;
+
+        let color=change>=0?"up":"down";
+
+        rows+=`
+        <tr>
+        <td><b>${item.p}</b></td>
+        <td>${bid}</td>
+        <td>${ask}</td>
+        <td class="${color}">${change.toFixed(2)}%</td>
+        </tr>`;
+
+        allRows+=`
+        <tr>
+        <td><b>${item.p}</b></td>
+        <td>${item.t}</td>
+        <td>${bid}</td>
+        <td>${ask}</td>
+        <td class="${color}">${change.toFixed(2)}%</td>
+        </tr>`;
+
+    });
+
+    document.getElementById("marketRows").innerHTML=rows;
+    document.getElementById("allMarketRows").innerHTML=allRows;
+}
+
+/* CHART */
+
+function generateCandles(){
+
+    candles=[];
+
+    let price=currentPrice;
+
+    for(let i=0;i<130;i++){
+
+        let open=price;
+        let movement=(Math.random()-0.48)*(price*0.0012);
+        let close=open+movement;
+
+        let high=Math.max(open,close)+Math.random()*price*0.0005;
+        let low=Math.min(open,close)-Math.random()*price*0.0005;
+
+        candles.push({
+            open:open,
+            close:close,
+            high:high,
+            low:low
+        });
+
+        price=close;
+    }
+
+    currentPrice=price;
+}
+
+function changePair(){
+
+    activePair=document.getElementById("chartPair").value;
+
+    let item=instruments.find(x=>x.p===activePair);
+
+    if(item){
+        currentPrice=item.v;
+    }
+
+    document.getElementById("orderPair").value=activePair;
+
+    generateCandles();
+    drawChart();
+}
+
+function setTimeframe(tf,btn){
+
+    timeframe=tf;
+
+    document.querySelectorAll(".chart-controls button").forEach(b=>b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    generateCandles();
+    drawChart();
+}
+
+function setChartType(type,btn){
+
+    chartType=type;
+
+    document.querySelectorAll(".chart-controls button").forEach(b=>b.classList.remove("active"));
+
+    btn.classList.add("active");
+
+    drawChart();
+}
+
+function resetChart(){
+    generateCandles();
+    drawChart();
+}
+
+/* CANVAS CHART RENDERING */
+
+function drawChart(){
+
+    let canvas=document.getElementById("candleCanvas");
+
+    if(!canvas)return;
+
+    let rect=canvas.getBoundingClientRect();
+
+    if(rect.width<1)return;
+
+    let dpr=window.devicePixelRatio||1;
+
+    canvas.width=rect.width*dpr;
+    canvas.height=rect.height*dpr;
+
+    let ctx=canvas.getContext("2d");
+
+    ctx.scale(dpr,dpr);
+
+    let w=rect.width;
+    let h=rect.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    ctx.fillStyle="#f7faf8";
+    ctx.fillRect(0,0,w,h);
+
+    let left=10;
+    let right=65;
+    let top=15;
+    let bottom=25;
+
+    let plotW=w-left-right;
+    let plotH=h-top-bottom;
+
+    /* GRID */
+
+    ctx.strokeStyle="#e2eae5";
+    ctx.lineWidth=1;
+
+    for(let i=0;i<=6;i++){
+
+        let y=top+plotH*i/6;
+
+        ctx.beginPath();
+        ctx.moveTo(left,y);
+        ctx.lineTo(w-right,y);
+        ctx.stroke();
+
+    }
+
+    for(let i=0;i<=8;i++){
+
+        let x=left+plotW*i/8;
+
+        ctx.beginPath();
+        ctx.moveTo(x,top);
+        ctx.lineTo(x,h-bottom);
+        ctx.stroke();
+
+    }
+
+    let max=Math.max(...candles.map(c=>c.high));
+    let min=Math.min(...candles.map(c=>c.low));
+
+    let range=max-min||1;
+
+    let yPrice=p=>top+(max-p)/range*plotH;
+
+    /* LINE CHART */
+
+    if(chartType==="line"){
+
+        ctx.beginPath();
+        ctx.strokeStyle="#16a36a";
+        ctx.lineWidth=2;
+
+        candles.forEach((c,i)=>{
+
+            let x=left+i*plotW/candles.length;
+            let y=yPrice(c.close);
+
+            if(i===0)ctx.moveTo(x,y);
+            else ctx.lineTo(x,y);
+
+        });
+
+        ctx.stroke();
+
+    }
+
+    /* CANDLESTICK CHART */
+
+    else{
+
+        let step=plotW/candles.length;
+        let candleWidth=Math.max(2,step*0.65);
+
+        candles.forEach((c,i)=>{
+
+            let x=left+i*step+step/2;
+
+            let openY=yPrice(c.open);
+            let closeY=yPrice(c.close);
+            let highY=yPrice(c.high);
+            let lowY=yPrice(c.low);
+
+            let bullish=c.close>=c.open;
+
+            let color=bullish?"#16a36a":"#e05262";
+
+            ctx.strokeStyle=color;
+            ctx.fillStyle=color;
+            ctx.lineWidth=1;
+
+            /* WICK */
+
+            ctx.beginPath();
+            ctx.moveTo(x,highY);
+            ctx.lineTo(x,lowY);
+            ctx.stroke();
+
+            /* BODY */
+
+            ctx.fillRect(
+                x-candleWidth/2,
+                Math.min(openY,closeY),
+                candleWidth,
+                Math.max(1,Math.abs(closeY-openY))
+            );
+
+        });
+
+    }
+
+    /* PRICE SCALE */
+
+    ctx.fillStyle="#65756c";
+    ctx.font="11px Arial";
+
+    for(let i=0;i<=6;i++){
+
+        let price=max-range*i/6;
+        let y=top+plotH*i/6;
+
+        ctx.fillText(price.toFixed(5),w-right+5,y+4);
+
+    }
+
+    /* CURRENT PRICE MARKER */
+
+    let last=candles[candles.length-1].close;
+    let yy=yPrice(last);
+
+    ctx.setLineDash([4,4]);
+    ctx.strokeStyle="#16a36a";
+
+    ctx.beginPath();
+    ctx.moveTo(left,yy);
+    ctx.lineTo(w-right,yy);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle="#16a36a";
+    ctx.fillRect(w-right,yy-10,right,20);
+
+    ctx.fillStyle="#fff";
+    ctx.fillText(last.toFixed(5),w-right+4,yy+4);
+
+    document.getElementById("chartStatus").textContent=
+        activePair+" • "+timeframe+" • Simulated Chart";
+
+    document.getElementById("chartPrice").textContent=
+        "Demo Price: "+last.toFixed(5);
+
+}
+
+/* DEMO ORDERS */
+
+function placeOrder(side){
+
+    let lots=Number(document.getElementById("orderLots").value);
+
+    if(lots<0.01||lots>100){
+        alert("Choose demo lot size from 0.01 to 100.");
+        return;
+    }
+
+    orders.push({
+        ticket:ticket++,
+        pair:document.getElementById("orderPair").value,
+        side:side,
+        lots:lots
+    });
+
+    renderOrders();
+    updateStats();
+
+    alert("Demo order opened. No real trade executed.");
+}
+
+function closeOrder(id){
+
+    let i=orders.findIndex(o=>o.ticket===id);
+
+    if(i<0)return;
+
+    let o=orders.splice(i,1)[0];
+
+    let result=(Math.random()*200-100)*o.lots;
+
+    balance+=result;
+
+    history.push({...o,result:result});
+
+    renderOrders();
+    renderHistory();
+    updateStats();
+}
+
+function renderOrders(){
+
+    document.getElementById("positionRows").innerHTML=
+
+    orders.map(o=>`
+
+    <tr>
+    <td>${o.ticket}</td>
+    <td>${o.pair}</td>
+    <td>${o.side}</td>
+    <td>${o.lots}</td>
+    <td><button class="btn2" onclick="closeOrder(${o.ticket})">Close</button></td>
+    </tr>
+
+    `).join("");
+
+    document.getElementById("positionEmpty").style.display=
+        orders.length?"none":"block";
+
+}
+
+function renderHistory(){
+
+    document.getElementById("historyRows").innerHTML=
+
+    history.map(o=>`
+
+    <tr>
+    <td>${o.ticket}</td>
+    <td>${o.pair}</td>
+    <td>${o.side}</td>
+    <td>${o.lots}</td>
+    <td class="${o.result>=0?'up':'down'}">${o.result.toFixed(2)} USD</td>
+    </tr>
+
+    `).join("");
+
+}
+
+function updateStats(){
+
+    document.getElementById("balance").textContent=
+        "$"+balance.toLocaleString("en-US",{minimumFractionDigits:2});
+
+    document.getElementById("equity").textContent=
+        "$"+balance.toLocaleString("en-US",{minimumFractionDigits:2});
+
+    document.getElementById("openCount").textContent=orders.length;
+
+}
+
+/* INITIALIZE */
+
+function setup(){
+
+    if(!profile){
+
+        let saved=sessionStorage.getItem("vfxprofile");
+
+        if(saved){
+            profile=JSON.parse(saved);
+        }
+
+    }
+
+    if(profile){
+
+        document.getElementById("clientName").textContent=profile.name;
+        document.getElementById("clientEmail").textContent=profile.email;
+        document.getElementById("clientPhone").textContent=profile.phone;
+        document.getElementById("clientCountry").textContent=profile.country;
+
+    }
+
+    populateSymbols();
+    renderMarkets();
+    renderOrders();
+    renderHistory();
+    updateStats();
+
+    generateCandles();
+    drawChart();
+
+}
+
+/* RESPONSIVE CHART */
+
+window.addEventListener("resize",drawChart);
+
+populateSymbols();
+renderMarkets();
+generateCandles();
+
 </script>
+
 </body>
 </html>
