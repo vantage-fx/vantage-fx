@@ -5,547 +5,626 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VANTAGE FX | Client Portal</title>
-<meta name="description" content="VANTAGE FX client portal demo for account access, KYC, deposits, withdrawals and AI assistance.">
 
 <style>
-:root {
-  --navy:#0b1628;
-  --green:#21c58e;
-  --blue:#168bd2;
-  --bg:#f4f7fb;
-  --white:#ffffff;
-  --text:#172033;
-  --muted:#687386;
-  --border:#e2e8f0;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#17243b}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
-/* Login and registration */
-.auth-screen{
-  position:fixed;inset:0;background:var(--navy);z-index:9999;
-  display:flex;align-items:center;justify-content:center;padding:20px
+.login-screen{
+min-height:100vh;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#071a35,#123c68);padding:20px
 }
-.auth-card{
-  background:white;width:100%;max-width:440px;border-radius:16px;
-  padding:30px;box-shadow:0 20px 70px rgba(0,0,0,.25)
+.login-card{
+width:100%;max-width:440px;background:white;padding:35px;
+border-radius:14px;box-shadow:0 15px 40px #0003
 }
-.logo{font-size:26px;font-weight:bold;letter-spacing:1px;color:var(--navy)}
-.logo span{color:var(--green)}
-.auth-card h2{margin:20px 0 10px}
-.auth-card p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:18px}
-.auth-toggle{display:flex;gap:10px;margin-bottom:20px}
-.auth-toggle button{flex:1}
-.field{margin-bottom:15px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.brand{font-size:28px;font-weight:bold;color:#123c68;letter-spacing:2px}
+.brand span{color:#d5a843}
+.login-card h2{margin-top:28px}
+.login-card p{color:#64748b;line-height:1.5}
+.field{margin:15px 0}
+.field label{display:block;margin-bottom:7px;font-size:14px;font-weight:bold}
 .field input,.field select,.field textarea{
-  width:100%;padding:12px;border:1px solid var(--border);
-  border-radius:8px;background:#fff
+width:100%;padding:12px;border:1px solid #ccd5e1;border-radius:7px;background:#fff
 }
-.btn{border:0;border-radius:8px;padding:12px 18px;background:#e8edf4;color:var(--text)}
-.btn.primary{background:var(--green);color:var(--navy);font-weight:bold}
-.btn.blue{background:var(--blue);color:white}
-.btn.full{width:100%}
-.auth-message{color:#b42318;font-size:13px;margin-top:12px;min-height:18px}
-.demo-note{font-size:12px!important;color:#8792a3!important;margin-top:18px}
+.primary{
+background:#123c68;color:white;border:0;padding:13px 18px;
+border-radius:7px;font-weight:bold;width:100%
+}
+.primary:hover{background:#0a2a4c}
+.secondary{
+background:#edf2f8;color:#123c68;border:0;padding:12px;
+border-radius:7px;width:100%;font-weight:bold
+}
+.tabs{display:flex;gap:8px;margin:20px 0}
+.tabs button{flex:1;padding:11px;border:0;border-radius:7px;background:#edf2f8}
+.tabs button.active{background:#123c68;color:white}
+.error{color:#b91c1c;background:#fff0f0;padding:10px;border-radius:6px;margin:12px 0}
+.success{color:#166534;background:#edfff2;padding:10px;border-radius:6px;margin:12px 0}
+.notice{font-size:12px;color:#64748b;margin-top:18px;line-height:1.5}
 
-/* Portal layout */
-header{
-  background:var(--navy);color:white;padding:18px 6%;
-  display:flex;align-items:center;justify-content:space-between;gap:15px
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0b1d34;color:white;padding:25px 15px}
+.sidebar .brand{color:white;font-size:22px;margin:0 10px 30px}
+.sidebar nav button{
+display:block;width:100%;text-align:left;padding:13px;
+margin:5px 0;border:0;background:transparent;color:#d5deeb;border-radius:7px
 }
-header .logo{color:white}
-.header-right{display:flex;align-items:center;gap:15px;font-size:13px}
-.logout{background:#26364d;color:white;border:0;padding:9px 13px;border-radius:7px}
-.layout{display:flex;min-height:calc(100vh - 70px)}
-.sidebar{width:245px;background:white;padding:25px 15px;border-right:1px solid var(--border)}
-.sidebar button{
-  display:block;width:100%;text-align:left;padding:13px 15px;
-  border:0;background:transparent;border-radius:8px;margin-bottom:6px;color:#425066
-}
-.sidebar button:hover,.sidebar button.active{background:#e9f8f2;color:#087b58}
-.main{flex:1;padding:30px;min-width:0}
-.section{display:none}
-.section.active{display:block}
-.page-title{font-size:28px;margin-bottom:8px}
-.subtitle{color:var(--muted);margin-bottom:25px;line-height:1.5}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:25px}
-.card{background:white;border:1px solid var(--border);border-radius:13px;padding:22px}
-.card h3{font-size:14px;color:var(--muted);margin-bottom:12px}
-.card .value{font-size:25px;font-weight:bold}
-.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:25px;margin-bottom:20px}
-.panel h2{font-size:19px;margin-bottom:18px}
-.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.quick-actions button{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;text-align:left}
-.quick-actions button b{display:block;margin-bottom:9px}
-.quick-actions button span{font-size:13px;color:var(--muted);line-height:1.5}
-table{width:100%;border-collapse:collapse;background:white}
-th,td{text-align:left;padding:13px;border-bottom:1px solid var(--border);font-size:13px}
-th{background:#f8fafc;color:var(--muted)}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff2d5;color:#956500;font-size:12px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.notice{padding:14px;background:#eaf5ff;border-radius:8px;color:#24557c;font-size:13px;line-height:1.6;margin-bottom:18px}
-.success{padding:12px;background:#e5f8ef;color:#087b58;border-radius:8px;margin-top:12px;font-size:13px}
-.chat-box{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:white}
-.chat-head{padding:18px;background:var(--navy);color:white}
-.chat-head p{font-size:13px;color:#c6d1df;margin-top:6px}
-.chat-messages{padding:20px;min-height:260px;max-height:390px;overflow-y:auto;background:#f9fbfd}
-.message{max-width:85%;padding:12px 15px;border-radius:12px;margin-bottom:12px;font-size:14px;line-height:1.5}
-.message.bot{background:white;border:1px solid var(--border)}
-.message.user{background:#d9f7e9;margin-left:auto}
-.chat-input{display:flex;gap:10px;padding:15px;border-top:1px solid var(--border)}
-.chat-input input{flex:1;min-width:0;padding:12px;border:1px solid var(--border);border-radius:8px}
-footer{text-align:center;padding:20px;color:#8792a3;font-size:12px}
-
-@media(max-width:900px){
-  .cards{grid-template-columns:1fr 1fr}
-  .sidebar{width:200px}
-  .quick-actions{grid-template-columns:1fr 1fr}
-}
-@media(max-width:650px){
-  header{padding:16px;flex-wrap:wrap}
-  .layout{display:block}
-  .sidebar{width:100%;display:flex;overflow-x:auto;padding:10px;border-right:0;border-bottom:1px solid var(--border)}
-  .sidebar button{white-space:nowrap;width:auto;margin:0 4px}
-  .main{padding:18px}
-  .cards,.quick-actions,.form-grid{grid-template-columns:1fr}
-  .page-title{font-size:24px}
-  .panel{padding:18px}
+.sidebar nav button:hover,.sidebar nav button.active{background:#1c3d62;color:white}
+.main{flex:1;min-width:0}
+.topbar{background:white;padding:18px 25px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e1e7ef}
+.content{padding:25px;max-width:1200px;margin:auto}
+.card{background:white;padding:23px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 14px #142c4510}
+.card h2,.card h3{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.stat{font-size:27px;font-weight:bold;color:#123c68}
+.small{font-size:13px;color:#64748b}
+.action{padding:14px;background:#f3f6fb;border-radius:8px;margin:8px 0;cursor:pointer}
+.action:hover{background:#e5edf7}
+.form-button{width:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e5eaf0;font-size:14px}
+.chatbox{height:300px;overflow-y:auto;background:#f4f7fb;padding:15px;border-radius:8px;margin-bottom:15px}
+.message{padding:10px 13px;border-radius:10px;margin:10px 0;max-width:85%;line-height:1.4}
+.bot{background:white;border:1px solid #e1e7ef}
+.user{background:#123c68;color:white;margin-left:auto}
+.chatrow{display:flex;gap:8px}
+.chatrow input{flex:1;min-width:0;padding:12px;border:1px solid #ccd5e1;border-radius:7px}
+.chatrow button{width:auto}
+@media(max-width:750px){
+.app{display:block}
+.sidebar{width:100%;padding:15px}
+.sidebar nav{display:flex;flex-wrap:wrap}
+.sidebar nav button{width:auto;padding:9px}
+.content{padding:15px}
+.topbar{padding:15px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN / REGISTER GATE -->
-<div class="auth-screen" id="authScreen">
-  <div class="auth-card">
-    <div class="logo">VANTAGE <span>FX</span></div>
-    <h2 id="authTitle">Client Login</h2>
-    <p id="authIntro">Log in or create a demo account to access the client portal and AI Assistant.</p>
+<!-- LOGIN / REGISTRATION -->
+<div id="authScreen" class="login-screen">
+<div class="login-card">
 
-    <div class="auth-toggle">
-      <button class="btn primary" id="loginTab" onclick="setAuthMode('login')">Login</button>
-      <button class="btn" id="registerTab" onclick="setAuthMode('register')">Create Account</button>
-    </div>
+<div class="brand">VANTAGE <span>FX</span></div>
+<h2>Client Portal</h2>
+<p>Sign in or create a demo account to access your client dashboard</p>
 
-    <form id="authForm" onsubmit="handleAuth(event)">
-      <div class="field hidden" id="nameField">
-        <label>Full Name</label>
-        <input id="authName" placeholder="Enter your full name">
-      </div>
-      <div class="field">
-        <label>Email Address</label>
-        <input id="authEmail" type="email" required placeholder="you@example.com">
-      </div>
-      <div class="field">
-        <label>Password</label>
-        <input id="authPassword" type="password" required minlength="6" placeholder="At least 6 characters">
-      </div>
-      <button class="btn primary full" id="authSubmit" type="submit">Login</button>
-      <div class="auth-message" id="authMessage"></div>
-    </form>
-
-    <p class="demo-note">
-      Demo version only. Registration is stored locally in this browser.
-      Do not enter a real password or sensitive personal information.
-      Real customer accounts require secure server-side authentication.
-    </p>
-  </div>
+<div class="tabs">
+<button id="loginTab" class="active" type="button" onclick="showAuth('login')">Login</button>
+<button id="registerTab" type="button" onclick="showAuth('register')">Create Account</button>
 </div>
 
-<header>
-  <div class="logo">VANTAGE <span>FX</span></div>
-  <div class="header-right">
-    <span id="headerClient">Client Portal</span>
-    <button class="logout" onclick="logout()">Log Out</button>
-  </div>
-</header>
-
-<div class="layout">
-
-  <aside class="sidebar">
-    <button class="active" onclick="showSection('dashboard',this)">▦ Dashboard</button>
-    <button onclick="showSection('profile',this)">♙ Profile & KYC</button>
-    <button onclick="showSection('deposit',this)">＋ Deposit</button>
-    <button onclick="showSection('withdraw',this)">↗ Withdrawal</button>
-    <button onclick="showSection('history',this)">▤ Request History</button>
-    <button id="aiChatNav" class="hidden" onclick="showSection('ai-chat',this)">✦ AI Client Assistant</button>
-  </aside>
-
-  <main class="main">
-
-    <!-- DASHBOARD -->
-    <section class="section active" id="dashboard">
-      <h1 class="page-title" id="welcomeTitle">Welcome to VANTAGE FX</h1>
-      <p class="subtitle">Your account overview and client services dashboard.</p>
-
-      <div class="cards">
-        <div class="card"><h3>Account Status</h3><div class="value">Demo</div></div>
-        <div class="card"><h3>KYC Verification</h3><div class="value">Pending</div></div>
-        <div class="card"><h3>Account Currency</h3><div class="value">USD</div></div>
-      </div>
-
-      <div class="panel">
-        <h2>Quick Actions</h2>
-        <div class="quick-actions">
-          <button onclick="showSection('profile')"><b>Profile & KYC →</b><span>Manage profile and demo verification request.</span></button>
-          <button onclick="showSection('deposit')"><b>Deposit →</b><span>Submit a demo deposit enquiry.</span></button>
-          <button onclick="showSection('withdraw')"><b>Withdrawal →</b><span>Submit a demo withdrawal enquiry.</span></button>
-          <button onclick="showSection('history')"><b>Request History →</b><span>View requests stored in this browser.</span></button>
-          <button id="aiChatQuick" class="hidden" onclick="showSection('ai-chat')"><b>AI Client Assistant →</b><span>Ask about account verification and payments.</span></button>
-        </div>
-      </div>
-
-      <div class="notice">
-        This portal is a frontend demonstration. It does not hold funds, verify identity,
-        execute trades, or process real deposits and withdrawals.
-      </div>
-    </section>
-
-    <!-- PROFILE / KYC -->
-    <section class="section" id="profile">
-      <h1 class="page-title">Profile & KYC</h1>
-      <p class="subtitle">Review your profile and submit a demo verification request.</p>
-      <div class="panel">
-        <h2>Client Profile</h2>
-        <div class="form-grid">
-          <div class="field"><label>Full Name</label><input id="profileName" placeholder="Your name"></div>
-          <div class="field"><label>Email</label><input id="profileEmail" type="email" placeholder="Your email"></div>
-          <div class="field"><label>Country</label><input id="profileCountry" placeholder="Country"></div>
-          <div class="field"><label>Client ID</label><input id="profileId" placeholder="Demo client ID"></div>
-        </div>
-        <button class="btn primary" onclick="saveProfile()">Save Demo Profile</button>
-        <div id="profileMsg"></div>
-      </div>
-      <div class="panel">
-        <h2>KYC Request</h2>
-        <div class="notice">Do not upload identity documents in this demo. A real KYC process must use a secure provider and protected backend.</div>
-        <div class="field">
-          <label>Verification Status</label>
-          <select id="kycStatus"><option>Not Submitted</option><option>Request Submitted</option></select>
-        </div>
-        <button class="btn primary" onclick="submitKyc()">Submit Demo KYC Request</button>
-        <div id="kycMsg"></div>
-      </div>
-    </section>
-
-    <!-- DEPOSIT -->
-    <section class="section" id="deposit">
-      <h1 class="page-title">Deposit</h1>
-      <p class="subtitle">Submit a demo deposit enquiry.</p>
-      <div class="panel">
-        <h2>Deposit Enquiry</h2>
-        <div class="notice">This demo does not accept or transfer money. Contact the company through its verified support channel before making any payment.</div>
-        <form onsubmit="submitRequest(event,'Deposit')">
-          <div class="form-grid">
-            <div class="field"><label>Amount</label><input id="depositAmount" type="number" min="1" required placeholder="Enter amount"></div>
-            <div class="field"><label>Currency</label><select id="depositCurrency"><option>USD</option><option>EUR</option><option>INR</option><option>GBP</option></select></div>
-            <div class="field"><label>Payment Method</label><select id="depositMethod"><option>Bank Transfer</option><option>Card</option><option>Other</option></select></div>
-          </div>
-          <button class="btn primary" type="submit">Submit Deposit Enquiry</button>
-          <div id="depositMsg"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- WITHDRAWAL -->
-    <section class="section" id="withdraw">
-      <h1 class="page-title">Withdrawal</h1>
-      <p class="subtitle">Submit a demo withdrawal enquiry.</p>
-      <div class="panel">
-        <h2>Withdrawal Enquiry</h2>
-        <div class="notice">This demo does not process real withdrawals or payments.</div>
-        <form onsubmit="submitRequest(event,'Withdrawal')">
-          <div class="form-grid">
-            <div class="field"><label>Amount</label><input id="withdrawAmount" type="number" min="1" required placeholder="Enter amount"></div>
-            <div class="field"><label>Currency</label><select id="withdrawCurrency"><option>USD</option><option>EUR</option><option>INR</option><option>GBP</option></select></div>
-            <div class="field"><label>Payment Destination</label><select id="withdrawMethod"><option>Bank Transfer</option><option>Other</option></select></div>
-          </div>
-          <button class="btn primary" type="submit">Submit Withdrawal Enquiry</button>
-          <div id="withdrawMsg"></div>
-        </form>
-      </div>
-    </section>
-
-    <!-- REQUEST HISTORY -->
-    <section class="section" id="history">
-      <h1 class="page-title">Request History</h1>
-      <p class="subtitle">Demo requests saved in this browser.</p>
-      <div class="panel">
-        <div style="overflow-x:auto">
-          <table>
-            <thead><tr><th>Type</th><th>Amount</th><th>Currency</th><th>Date</th><th>Status</th></tr></thead>
-            <tbody id="historyRows"><tr><td colspan="5">No requests yet.</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- AI CHAT -->
-    <section class="section" id="ai-chat">
-      <h1 class="page-title">AI Client Assistant</h1>
-      <p class="subtitle">Ask general questions about KYC, account access, deposits, and withdrawals.</p>
-
-      <div class="notice">
-        Demo assistant with scripted replies. It cannot securely verify client IDs,
-        account balances, payment status, or real customer records.
-      </div>
-
-      <div class="chat-box">
-        <div class="chat-head">
-          <strong>VANTAGE FX AI Assistant</strong>
-          <p>Online · Demo assistant</p>
-        </div>
-        <div class="chat-messages" id="chatMessages">
-          <div class="message bot">Hello! How can I help you today? You can ask about KYC, deposits, withdrawals, or account verification.</div>
-        </div>
-        <form class="chat-input" onsubmit="sendChat(event)">
-          <input id="chatInput" autocomplete="off" required placeholder="Type your question...">
-          <button class="btn primary" type="submit">Send</button>
-        </form>
-      </div>
-    </section>
-
-  </main>
+<form id="authForm">
+<div id="nameField" class="field hidden">
+<label>Full Name</label>
+<input id="fullName" type="text" placeholder="Enter your full name">
 </div>
 
-<footer>
-  © 2026 VANTAGE FX · Demo Client Portal
-  <br><br>
-  Forex and CFD trading involves significant risk. Please trade responsibly.
-</footer>
+<div class="field">
+<label>Email Address</label>
+<input id="email" type="email" placeholder="name@example.com" required>
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter password" minlength="6" required>
+</div>
+
+<div id="authMessage"></div>
+
+<button id="authButton" class="primary" type="submit">Login</button>
+</form>
+
+<p class="notice">
+Demo portal only. Account information is stored in this browser and is not secure authentication.
+Do not use a real password or submit real financial or identity information.
+</p>
+
+</div>
+</div>
+
+<!-- CLIENT PORTAL -->
+<div id="portal" class="app hidden">
+
+<aside class="sidebar">
+<div class="brand">VANTAGE <span>FX</span></div>
+<nav>
+<button onclick="showPage('dashboard')">▦ Dashboard</button>
+<button onclick="showPage('profile')">♙ Profile & KYC</button>
+<button onclick="showPage('deposit')">＋ Deposit Request</button>
+<button onclick="showPage('withdraw')">↗ Withdrawal Request</button>
+<button onclick="showPage('history')">▤ Request History</button>
+<button id="chatNav" class="hidden" onclick="showPage('chat')">✦ AI Client Assistant</button>
+<button onclick="showPage('support')">✉ Support</button>
+<button onclick="openTelegram()">➤ Telegram Support</button>
+<button onclick="logout()">⇥ Logout</button>
+</nav>
+</aside>
+
+<div class="main">
+<div class="topbar">
+<strong>Client Portal</strong>
+<span id="welcomeUser">Welcome</span>
+</div>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page">
+<div class="card">
+<h2 id="welcomeTitle">Welcome to VANTAGE FX</h2>
+<p>Your client portal overview</p>
+<p class="small">Demo account · No real trading or payments connected</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="small">Client ID</div>
+<div id="clientIdDisplay" class="stat">VF-DEMO</div>
+</div>
+<div class="card">
+<div class="small">Account Status</div>
+<div class="stat">Demo</div>
+</div>
+<div class="card">
+<div class="small">KYC Status</div>
+<div class="stat">Pending</div>
+</div>
+<div class="card">
+<div class="small">Demo Requests</div>
+<div id="requestCount" class="stat">0</div>
+</div>
+</div>
+
+<div class="card">
+<h3>Quick Actions</h3>
+<div class="action" onclick="showPage('profile')">Complete Profile & KYC →</div>
+<div class="action" onclick="showPage('deposit')">Submit Deposit Request →</div>
+<div class="action" onclick="showPage('withdraw')">Submit Withdrawal Request →</div>
+<div class="action" onclick="showPage('chat')">Open AI Client Assistant →</div>
+</div>
+
+<div class="card">
+<h3>Recent Requests</h3>
+<div id="recentRequests">No requests submitted yet</div>
+</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page hidden">
+<div class="card">
+<h2>Profile & KYC</h2>
+<p>Complete your demo profile information</p>
+<div class="notice">This form does not verify identity or collect identity documents. Do not enter sensitive real-world details.</div>
+<form id="profileForm">
+<div class="field"><label>First Name</label><input id="firstName"></div>
+<div class="field"><label>Last Name</label><input id="lastName"></div>
+<div class="field"><label>Country</label><input id="country" value="India"></div>
+<div class="field"><label>Mobile Number</label><input id="mobile" type="tel"></div>
+<div class="field"><label>Residential Address</label><textarea id="address"></textarea></div>
+<button class="primary form-button" type="submit">Save Demo Profile</button>
+<div id="profileMessage"></div>
+</form>
+</div>
+</section>
+
+<!-- DEPOSIT -->
+<section id="deposit" class="page hidden">
+<div class="card">
+<h2>Deposit Request</h2>
+<p>Submit a demo funding enquiry</p>
+<div class="notice">This form does not accept money or provide payment instructions. Never transfer funds based on an unverified website or personal account.</div>
+<form id="depositForm">
+<div class="field"><label>Client ID</label><input id="depositClientId" readonly></div>
+<div class="field"><label>Currency</label>
+<select id="depositCurrency"><option>USD</option><option>INR</option></select></div>
+<div class="field"><label>Amount</label><input id="depositAmount" type="number" min="1" required></div>
+<div class="field"><label>Payment Method</label>
+<select id="depositMethod"><option>Bank Transfer</option><option>Payment Provider</option><option>Other</option></select></div>
+<div class="field"><label>Note</label><textarea id="depositNote"></textarea></div>
+<button class="primary form-button" type="submit">Submit Demo Deposit Request</button>
+<div id="depositMessage"></div>
+</form>
+</div>
+</section>
+
+<!-- WITHDRAWAL -->
+<section id="withdraw" class="page hidden">
+<div class="card">
+<h2>Withdrawal Request</h2>
+<p>Submit a demo withdrawal enquiry</p>
+<div class="notice">No withdrawals or payments are processed by this demo. Do not enter real bank account details.</div>
+<form id="withdrawForm">
+<div class="field"><label>Client ID</label><input id="withdrawClientId" readonly></div>
+<div class="field"><label>Currency</label><select id="withdrawCurrency"><option>USD</option><option>INR</option></select></div>
+<div class="field"><label>Amount</label><input id="withdrawAmount" type="number" min="1" required></div>
+<div class="field"><label>Withdrawal Method</label><select id="withdrawMethod"><option>Bank Transfer</option><option>Other</option></select></div>
+<div class="field"><label>Beneficiary Name</label><input id="beneficiary"></div>
+<div class="field"><label>Note</label><textarea id="withdrawNote"></textarea></div>
+<button class="primary form-button" type="submit">Submit Demo Withdrawal Request</button>
+<div id="withdrawMessage"></div>
+</form>
+</div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page hidden">
+<div class="card">
+<h2>Request History</h2>
+<p>Demo requests created in this browser</p>
+<div id="historyTable">No requests yet</div>
+</div>
+</section>
+
+<!-- AI CHAT -->
+<section id="chat" class="page hidden">
+<div class="card">
+<h2>VANTAGE FX AI Client Assistant</h2>
+<p>Ask general questions about client IDs, KYC, deposits and withdrawals</p>
+<div class="notice">Demo assistant with scripted replies. It cannot access real accounts, balances, KYC or payment status. Never share passwords, OTPs or sensitive documents.</div>
+
+<div id="chatBox" class="chatbox">
+<div class="message bot">Hello! I'm the VANTAGE FX Client Assistant. I can help with general account and payment guidance.</div>
+</div>
+
+<div class="chatrow">
+<input id="chatInput" placeholder="Type your question here">
+<button class="primary" onclick="sendChat()">Send</button>
+</div>
+
+<div style="margin-top:12px">
+<button class="secondary" onclick="quickChat('How do I verify my Client ID?')">Verify Client ID</button>
+<button class="secondary" onclick="quickChat('How can I make an INR deposit?')">INR Deposit</button>
+<button class="secondary" onclick="quickChat('How do I complete KYC?')">KYC Help</button>
+<button class="secondary" onclick="quickChat('How do withdrawals work?')">Withdrawal Help</button>
+</div>
+</div>
+</section>
+
+<!-- SUPPORT -->
+<section id="support" class="page hidden">
+<div class="card">
+<h2>Support Centre</h2>
+<p>For assistance with the demo portal, use the Telegram contact link below.</p>
+<a href="https://t.me/VantageFXSupport1" target="_blank" rel="noopener">Contact VANTAGE FX Support on Telegram</a>
+<p class="notice">This static demo does not send support tickets to a server or support team.</p>
+</div>
+</section>
+
+</div>
+</div>
+</div>
 
 <script>
+"use strict";
+
 let authMode = "login";
+let currentUser = null;
 
-function setAuthMode(mode){
-  authMode = mode;
-  document.getElementById("authTitle").textContent =
-    mode === "register" ? "Create Demo Account" : "Client Login";
+const USERS_KEY = "vantage_fx_demo_users_v2";
+const SESSION_KEY = "vantage_fx_demo_session_v2";
+const REQUESTS_KEY = "vantage_fx_demo_requests_v2";
 
-  document.getElementById("authIntro").textContent =
-    mode === "register"
-    ? "Create a demo account to unlock the portal and AI Assistant."
-    : "Log in to your demo account to access the portal.";
-
-  document.getElementById("nameField").classList.toggle("hidden",mode !== "register");
-  document.getElementById("authName").required = mode === "register";
-  document.getElementById("authSubmit").textContent =
-    mode === "register" ? "Create Account" : "Login";
-
-  document.getElementById("loginTab").className =
-    mode === "login" ? "btn primary" : "btn";
-  document.getElementById("registerTab").className =
-    mode === "register" ? "btn primary" : "btn";
-
-  document.getElementById("authMessage").textContent = "";
+function getUsers(){
+try{
+const data = localStorage.getItem(USERS_KEY);
+return data ? JSON.parse(data) : [];
+}catch(e){
+return [];
+}
 }
 
-function getAccounts(){
-  try{return JSON.parse(localStorage.getItem("vantageFxDemoAccounts") || "{}")}
-  catch(e){return {}}
+function saveUsers(users){
+try{
+localStorage.setItem(USERS_KEY,JSON.stringify(users));
+return true;
+}catch(e){
+return false;
+}
 }
 
-function handleAuth(event){
-  event.preventDefault();
-
-  const email = document.getElementById("authEmail").value.trim().toLowerCase();
-  const password = document.getElementById("authPassword").value;
-  const name = document.getElementById("authName").value.trim();
-  const msg = document.getElementById("authMessage");
-  let accounts = getAccounts();
-
-  if(authMode === "register"){
-    if(!name){msg.textContent="Please enter your name.";return}
-    if(accounts[email]){
-      msg.textContent="This email already has a demo account. Please log in.";
-      return;
-    }
-
-    accounts[email] = {name:name,password:password};
-    localStorage.setItem("vantageFxDemoAccounts",JSON.stringify(accounts));
-    localStorage.setItem("vantageFxDemoSession",email);
-    unlockPortal(name,email);
-  }else{
-    if(!accounts[email] || accounts[email].password !== password){
-      msg.textContent="Demo account not found or password does not match. Please register first.";
-      return;
-    }
-    localStorage.setItem("vantageFxDemoSession",email);
-    unlockPortal(accounts[email].name,email);
-  }
+function getRequests(){
+try{
+return JSON.parse(localStorage.getItem(REQUESTS_KEY)||"[]");
+}catch(e){
+return [];
+}
 }
 
-function unlockPortal(name,email){
-  document.getElementById("authScreen").classList.add("hidden");
-  document.getElementById("aiChatNav").classList.remove("hidden");
-  document.getElementById("aiChatQuick").classList.remove("hidden");
-  document.getElementById("welcomeTitle").textContent="Welcome back, "+name;
-  document.getElementById("headerClient").textContent=name+" · Client Portal";
-  document.getElementById("profileName").value=name;
-  document.getElementById("profileEmail").value=email;
-  document.getElementById("profileId").value="DEMO-"+email.substring(0,4).toUpperCase();
-  renderHistory();
+function saveRequests(requests){
+try{
+localStorage.setItem(REQUESTS_KEY,JSON.stringify(requests));
+}catch(e){
+alert("Your browser cannot save demo requests. Please check browser storage settings.");
+}
 }
 
-function checkSession(){
-  const email=localStorage.getItem("vantageFxDemoSession");
-  const accounts=getAccounts();
-  if(email && accounts[email]) unlockPortal(accounts[email].name,email);
+function showAuth(mode){
+authMode = mode;
+
+document.getElementById("loginTab").classList.toggle("active",mode==="login");
+document.getElementById("registerTab").classList.toggle("active",mode==="register");
+
+document.getElementById("nameField").classList.toggle("hidden",mode==="login");
+document.getElementById("authButton").textContent = mode==="login" ? "Login" : "Create Demo Account";
+document.getElementById("authMessage").innerHTML = "";
+document.getElementById("fullName").required = mode==="register";
+}
+
+function showMessage(id,message,type){
+const el=document.getElementById(id);
+if(el)el.innerHTML='<div class="'+type+'">'+message+'</div>';
+}
+
+function createClientId(){
+return "VF-"+Math.floor(100000+Math.random()*900000);
+}
+
+document.getElementById("authForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("fullName").value.trim();
+const email=document.getElementById("email").value.trim().toLowerCase();
+const password=document.getElementById("password").value;
+
+if(!email || !password){
+showMessage("authMessage","Please enter your email and password","error");
+return;
+}
+
+if(authMode==="register"){
+
+if(name.length<2){
+showMessage("authMessage","Please enter your full name","error");
+return;
+}
+
+if(password.length<6){
+showMessage("authMessage","Password must be at least 6 characters","error");
+return;
+}
+
+let users=getUsers();
+
+if(users.some(user=>user.email===email)){
+showMessage("authMessage","This email already has a demo account. Please login instead.","error");
+return;
+}
+
+const newUser={
+name:name,
+email:email,
+password:password,
+clientId:createClientId(),
+createdAt:new Date().toISOString()
+};
+
+users.push(newUser);
+
+if(!saveUsers(users)){
+showMessage("authMessage","Browser storage is blocked. Please allow site storage in Chrome settings and reload the portal.","error");
+return;
+}
+
+currentUser=newUser;
+
+try{
+localStorage.setItem(SESSION_KEY,email);
+}catch(e){}
+
+openPortal();
+return;
+
+}else{
+
+const users=getUsers();
+const found=users.find(user=>user.email===email && user.password===password);
+
+if(!found){
+showMessage("authMessage","Email or password is incorrect. If you are new, select Create Account.","error");
+return;
+}
+
+currentUser=found;
+
+try{
+localStorage.setItem(SESSION_KEY,email);
+}catch(e){}
+
+openPortal();
+}
+});
+
+function openPortal(){
+document.getElementById("authScreen").classList.add("hidden");
+document.getElementById("portal").classList.remove("hidden");
+document.getElementById("chatNav").classList.remove("hidden");
+
+document.getElementById("welcomeUser").textContent=currentUser.name;
+document.getElementById("welcomeTitle").textContent="Welcome back, "+currentUser.name;
+document.getElementById("clientIdDisplay").textContent=currentUser.clientId;
+document.getElementById("depositClientId").value=currentUser.clientId;
+document.getElementById("withdrawClientId").value=currentUser.clientId;
+
+showPage("dashboard");
+updateRequests();
 }
 
 function logout(){
-  localStorage.removeItem("vantageFxDemoSession");
-  document.getElementById("authScreen").classList.remove("hidden");
-  document.getElementById("aiChatNav").classList.add("hidden");
-  document.getElementById("aiChatQuick").classList.add("hidden");
-  setAuthMode("login");
+currentUser=null;
+try{
+localStorage.removeItem(SESSION_KEY);
+}catch(e){}
+
+document.getElementById("portal").classList.add("hidden");
+document.getElementById("authScreen").classList.remove("hidden");
+document.getElementById("chatNav").classList.add("hidden");
+document.getElementById("authForm").reset();
+showAuth("login");
 }
 
-function showSection(id,button){
-  const email=localStorage.getItem("vantageFxDemoSession");
-  if(!email){
-    document.getElementById("authScreen").classList.remove("hidden");
-    return;
-  }
-
-  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-
-  document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
-  if(button)button.classList.add("active");
-
-  if(id==="history")renderHistory();
-  window.scrollTo({top:0,behavior:"smooth"});
+function showPage(page){
+if(!currentUser && page!=="login"){
+document.getElementById("authScreen").classList.remove("hidden");
+document.getElementById("portal").classList.add("hidden");
+return;
 }
 
-function saveProfile(){
-  const msg=document.getElementById("profileMsg");
-  msg.innerHTML='<div class="success">Demo profile updated in this page.</div>';
+document.querySelectorAll(".page").forEach(section=>section.classList.add("hidden"));
+const selected=document.getElementById(page);
+if(selected)selected.classList.remove("hidden");
+
+document.querySelectorAll(".sidebar nav button").forEach(btn=>btn.classList.remove("active"));
 }
 
-function submitKyc(){
-  document.getElementById("kycStatus").value="Request Submitted";
-  document.getElementById("kycMsg").innerHTML=
-    '<div class="success">Demo KYC request submitted. No real identity verification has occurred.</div>';
-  saveRequest({type:"KYC",amount:"—",currency:"—",date:new Date().toLocaleString(),status:"Demo Submitted"});
+document.getElementById("profileForm").addEventListener("submit",function(e){
+e.preventDefault();
+showMessage("profileMessage","Demo profile saved for this session","success");
+});
+
+function addRequest(type,details){
+const requests=getRequests();
+requests.unshift({
+type:type,
+details:details,
+clientId:currentUser.clientId,
+date:new Date().toLocaleString(),
+status:"Demo submitted"
+});
+saveRequests(requests);
+updateRequests();
 }
 
-function submitRequest(event,type){
-  event.preventDefault();
+document.getElementById("depositForm").addEventListener("submit",function(e){
+e.preventDefault();
+const amount=document.getElementById("depositAmount").value;
+if(Number(amount)<=0){
+showMessage("depositMessage","Enter a valid amount","error");
+return;
+}
+addRequest("Deposit",document.getElementById("depositCurrency").value+" "+amount);
+showMessage("depositMessage","Demo deposit enquiry recorded in this browser. No funds were accepted.","success");
+this.reset();
+document.getElementById("depositClientId").value=currentUser.clientId;
+});
 
-  let amount,currency;
-  if(type==="Deposit"){
-    amount=document.getElementById("depositAmount").value;
-    currency=document.getElementById("depositCurrency").value;
-  }else{
-    amount=document.getElementById("withdrawAmount").value;
-    currency=document.getElementById("withdrawCurrency").value;
-  }
+document.getElementById("withdrawForm").addEventListener("submit",function(e){
+e.preventDefault();
+const amount=document.getElementById("withdrawAmount").value;
+if(Number(amount)<=0){
+showMessage("withdrawMessage","Enter a valid amount","error");
+return;
+}
+addRequest("Withdrawal",document.getElementById("withdrawCurrency").value+" "+amount);
+showMessage("withdrawMessage","Demo withdrawal enquiry recorded in this browser. No payment was processed.","success");
+this.reset();
+document.getElementById("withdrawClientId").value=currentUser.clientId;
+});
 
-  saveRequest({
-    type:type,
-    amount:amount,
-    currency:currency,
-    date:new Date().toLocaleString(),
-    status:"Demo Submitted"
-  });
+function updateRequests(){
+if(!currentUser)return;
 
-  document.getElementById(type==="Deposit"?"depositMsg":"withdrawMsg").innerHTML=
-    '<div class="success">'+type+' enquiry saved in this browser demo. No money was transferred.</div>';
+const requests=getRequests().filter(req=>req.clientId===currentUser.clientId);
+document.getElementById("requestCount").textContent=requests.length;
 
-  event.target.reset();
+if(!requests.length){
+document.getElementById("recentRequests").textContent="No requests submitted yet";
+document.getElementById("historyTable").textContent="No requests yet";
+return;
 }
 
-function saveRequest(request){
-  let list=[];
-  try{list=JSON.parse(localStorage.getItem("vantageFxDemoRequests")||"[]")}catch(e){}
-  list.unshift(request);
-  localStorage.setItem("vantageFxDemoRequests",JSON.stringify(list));
-  renderHistory();
+document.getElementById("recentRequests").innerHTML=requests.slice(0,3).map(req=>
+"<p>"+req.type+" · "+req.details+" · "+req.status+"</p>"
+).join("");
+
+document.getElementById("historyTable").innerHTML=
+"<table><tr><th>Type</th><th>Details</th><th>Date</th><th>Status</th></tr>"+
+requests.map(req=>"<tr><td>"+req.type+"</td><td>"+req.details+"</td><td>"+req.date+"</td><td>"+req.status+"</td></tr>").join("")+
+"</table>";
 }
 
-function renderHistory(){
-  let list=[];
-  try{list=JSON.parse(localStorage.getItem("vantageFxDemoRequests")||"[]")}catch(e){}
-  const tbody=document.getElementById("historyRows");
+function assistantReply(message){
+const text=message.toLowerCase();
 
-  if(!list.length){
-    tbody.innerHTML='<tr><td colspan="5">No requests yet.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML=list.map(r=>
-    '<tr><td>'+escapeHtml(r.type)+'</td><td>'+escapeHtml(r.amount)+'</td>'+
-    '<td>'+escapeHtml(r.currency)+'</td><td>'+escapeHtml(r.date)+'</td>'+
-    '<td><span class="status">'+escapeHtml(r.status)+'</span></td></tr>'
-  ).join("");
+if(text.includes("inr") || text.includes("rupee")){
+return "For INR deposit enquiries, please contact INR Deposit Customer Support to confirm the currently approved methods and instructions. Verify all payment details through official support before transferring funds.";
+}
+if(text.includes("deposit") || text.includes("fund")){
+return "You can submit a deposit enquiry from the Deposit Request section. This demo does not accept funds or confirm real payment status.";
+}
+if(text.includes("withdraw")){
+return "You can submit a withdrawal enquiry from the Withdrawal Request section. This demo does not process payments or withdrawals.";
+}
+if(text.includes("kyc") || text.includes("verify")){
+return "Open Profile & KYC to review the demo profile form. This prototype cannot verify your identity or documents.";
+}
+if(text.includes("client id") || text.includes("account id")){
+return "Your demo Client ID is displayed on your Dashboard. This demo ID is not linked to a real brokerage account.";
+}
+if(text.includes("hello") || text.includes("hi")){
+return "Hello! How can I help you with your demo client portal today?";
+}
+return "I can provide general guidance about Client IDs, KYC, deposits and withdrawals. Please avoid sharing passwords, OTPs or sensitive personal information.";
 }
 
-function escapeHtml(text){
-  return String(text).replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
+function addChatMessage(text,type){
+const box=document.getElementById("chatBox");
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=text;
+box.appendChild(div);
+box.scrollTop=box.scrollHeight;
 }
 
-function sendChat(event){
-  event.preventDefault();
-  const input=document.getElementById("chatInput");
-  const text=input.value.trim();
-  if(!text)return;
+function sendChat(){
+if(!currentUser)return;
 
-  addMessage(text,"user");
-  input.value="";
+const input=document.getElementById("chatInput");
+const text=input.value.trim();
+if(!text)return;
 
-  setTimeout(()=>{
-    addMessage(getDemoReply(text),"bot");
-  },400);
+addChatMessage(text,"user");
+input.value="";
+
+setTimeout(()=>{
+addChatMessage(assistantReply(text),"bot");
+},250);
 }
 
-function addMessage(text,type){
-  const messages=document.getElementById("chatMessages");
-  const bubble=document.createElement("div");
-  bubble.className="message "+type;
-  bubble.textContent=text;
-  messages.appendChild(bubble);
-  messages.scrollTop=messages.scrollHeight;
+function quickChat(text){
+document.getElementById("chatInput").value=text;
+sendChat();
 }
 
-function getDemoReply(message){
-  const text=message.toLowerCase();
+document.getElementById("chatInput").addEventListener("keydown",function(e){
+if(e.key==="Enter")sendChat();
+});
 
-  if(text.includes("inr") || text.includes("indian rupee") || text.includes("rupees")){
-    return "For INR deposits, please contact our INR Deposit Customer Support team through the official support channel to confirm available methods and instructions. Do not send money to an unverified personal account.";
-  }
-
-  if(text.includes("deposit") || text.includes("fund")){
-    return "You can submit a deposit enquiry in the Deposit section of your portal. This demo does not process payments. Please confirm payment instructions with verified customer support before transferring funds.";
-  }
-
-  if(text.includes("withdraw")){
-    return "You can submit a withdrawal enquiry in the Withdrawal section. This demo cannot process or confirm real withdrawals. Please contact verified support for account-specific assistance.";
-  }
-
-  if(text.includes("kyc") || text.includes("verify")){
-    return "You can review the Profile & KYC section and submit a demo verification request. This assistant cannot verify identity documents or real customer records.";
-  }
-
-  if(text.includes("client id") || text.includes("account id")){
-    return "Your demo Client ID is displayed in the Profile & KYC section. I cannot securely verify real client IDs in this demo.";
-  }
-
-  if(text.includes("hello") || text.includes("hi") || text.includes("hey")){
-    return "Hello! Welcome to VANTAGE FX. I can answer general demo questions about KYC, deposits, withdrawals, and account access.";
-  }
-
-  return "Thanks for your message. I am a demo assistant with preset replies. For account-specific details or payment instructions, please contact verified VANTAGE FX customer support.";
+function openTelegram(){
+window.open("https://t.me/VantageFXSupport1","_blank","noopener");
 }
 
-checkSession();
+/* Restore demo session if user previously logged in */
+(function restoreSession(){
+try{
+const email=localStorage.getItem(SESSION_KEY);
+if(email){
+const user=getUsers().find(item=>item.email===email);
+if(user){
+currentUser=user;
+openPortal();
+}
+}
+}catch(e){}
+})();
+
+showAuth("login");
 </script>
 
 </body>
