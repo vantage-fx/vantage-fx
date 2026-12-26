@@ -1,1143 +1,263 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTAGE FX | Demo Trading Terminal</title>
-
+<title>VANTAGE FX | Demo Terminal</title>
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
-
 <style>
-:root {
-  --green:#087a50;
-  --dark:#075638;
-  --bg:#f4f7f5;
-  --white:#fff;
-  --text:#17231c;
-  --muted:#758179;
-  --border:#e2e9e4;
-  --red:#df4545;
-}
-
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-
+:root{--g:#087a50;--p:#e7f6ed;--r:#df4545;--line:#e2e9e4;--bg:#f4f7f5;--muted:#758179}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:var(--bg);color:#17231c}
 button,input,select{font:inherit}
-
-button{
-  cursor:pointer;
-  border:none;
-}
-
-.topbar{
-  background:white;
-  border-bottom:1px solid var(--border);
-  padding:15px 22px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-}
-
-.brand{
-  color:var(--green);
-  font-size:22px;
-  font-weight:900;
-  letter-spacing:1px;
-}
-
-.brand small{
-  display:block;
-  color:#65736b;
-  font-size:9px;
-  letter-spacing:3px;
-}
-
-.top-right{
-  display:flex;
-  gap:12px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-
-.balance{
-  background:#e7f6ed;
-  color:var(--green);
-  padding:10px 15px;
-  border-radius:8px;
-  font-weight:bold;
-  font-size:14px;
-}
-
-.btn{
-  padding:11px 17px;
-  border-radius:7px;
-  font-weight:bold;
-}
-
-.btn-green{background:var(--green);color:white}
-.btn-light{background:#e8f5ed;color:var(--green)}
-.btn-red{background:var(--red);color:white}
-.btn-gray{background:#eef1ef;color:#334239}
-
-.layout{
-  display:grid;
-  grid-template-columns:265px minmax(0,1fr) 290px;
-  gap:15px;
-  padding:15px;
-  max-width:1800px;
-  margin:auto;
-}
-
-.panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:10px;
-  overflow:hidden;
-  min-width:0;
-}
-
-.panel-head{
-  padding:17px;
-  border-bottom:1px solid var(--border);
-  font-weight:bold;
-}
-
-.market-tabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  padding:12px;
-}
-
-.market-tabs button{
-  background:#f1f5f2;
-  padding:8px 10px;
-  border-radius:6px;
-  font-size:12px;
-}
-
-.market-tabs button.active{
-  background:var(--green);
-  color:white;
-}
-
-.search{
-  width:calc(100% - 24px);
-  margin:0 12px 12px;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:7px;
-  outline:none;
-}
-
-.search:focus{border-color:var(--green)}
-
-.market-list{
-  max-height:610px;
-  overflow:auto;
-}
-
-.market-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:13px 15px;
-  border-bottom:1px solid #f0f3f1;
-  cursor:pointer;
-  font-size:13px;
-}
-
-.market-item:hover,.market-item.active{
-  background:#e9f6ef;
-}
-
-.market-item small{
-  display:block;
-  color:var(--muted);
-  font-size:11px;
-  margin-top:3px;
-}
-
-.market-price{
-  text-align:right;
-  font-weight:bold;
-}
-
-.center-area{
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-  min-width:0;
-}
-
-.instrument{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-.instrument h2{font-size:23px}
-
-.instrument p{
-  font-size:12px;
-  color:var(--muted);
-}
-
-.price-big{
-  font-size:23px;
-  font-weight:bold;
-}
-
-.chart-tools{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  padding:12px;
-  border-bottom:1px solid var(--border);
-}
-
-.chart-tools button{
-  padding:8px 12px;
-  background:#f0f4f1;
-  border-radius:5px;
-  font-size:12px;
-}
-
-.chart-tools button.active{
-  background:var(--green);
-  color:white;
-}
-
-.chart-area{
-  width:100%;
-  height:430px;
-}
-
-.chart-footer{
-  padding:12px 15px;
-  font-size:12px;
-  color:var(--muted);
-  border-top:1px solid var(--border);
-}
-
-.trade-form{
-  padding:18px;
-}
-
-.trade-form label{
-  display:block;
-  font-size:12px;
-  font-weight:bold;
-  margin:15px 0 7px;
-}
-
-.trade-form input,.trade-form select{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:6px;
-  background:white;
-}
-
-.trade-buttons{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-top:20px;
-}
-
-.trade-buttons button{
-  padding:14px;
-  border-radius:7px;
-  font-weight:bold;
-  color:white;
-}
-
+button,a{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-weight:900;color:var(--g);letter-spacing:1px}
+.brand small{display:block;font-size:9px;color:#667;letter-spacing:3px}
+.righttop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:7px;padding:10px 12px;font-size:12px;font-weight:bold}
+.green{background:var(--g);color:white}
+.light{background:var(--p);color:var(--g)}
+.gray{background:#edf1ee}
+.bal{background:var(--p);color:var(--g);padding:10px;border-radius:7px;font-size:12px;font-weight:bold}
+.profile{position:relative}
+.pop{display:none;position:absolute;right:0;top:42px;background:white;border:1px solid var(--line);border-radius:10px;padding:16px;width:250px;box-shadow:0 10px 30px #0002;z-index:10}
+.pop.open{display:block}
+.pop small{display:block;color:var(--muted);font-size:10px;margin-top:12px}
+.pop strong{display:block;overflow-wrap:anywhere}
+.pop .big{font-size:24px;color:var(--g)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr) 280px;gap:12px;padding:12px;max-width:1800px;margin:auto}
+.panel{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0}
+.head{padding:15px;border-bottom:1px solid var(--line);font-weight:bold}
+.tabs,.tools{display:flex;gap:6px;flex-wrap:wrap;padding:10px}
+.tabs button,.tools button{border:0;background:#f0f4f1;border-radius:5px;padding:8px 10px;font-size:11px}
+.tabs button.active,.tools button.active{background:var(--g);color:white}
+.search{width:calc(100% - 20px);margin:0 10px 10px;padding:10px;border:1px solid var(--line);border-radius:6px}
+.markets{max-height:600px;overflow:auto}
+.market{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #f0f3f1;font-size:12px;cursor:pointer}
+.market.active,.market:hover{background:var(--p)}
+.market small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.center{display:flex;flex-direction:column;gap:12px;min-width:0}
+.instrument{padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.instrument h2{margin:0 0 5px;font-size:21px}
+.instrument p{margin:0;color:var(--muted);font-size:11px}
+.price{font-size:22px;font-weight:bold}
+#chart{height:420px;width:100%}
+.foot{padding:10px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}
+.form{padding:15px}
+.form label{display:block;font-size:11px;font-weight:bold;margin:13px 0 6px}
+.form input,.form select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px}
+.trades{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.trades button{padding:13px;border:0;border-radius:6px;color:white;font-weight:bold}
 .buy{background:#078451}
-.sell{background:#db4444}
-
-.trade-info{
-  margin-top:20px;
-  padding:13px;
-  background:#f3f7f4;
-  border-radius:7px;
-  font-size:12px;
-  line-height:1.8;
-}
-
-.history{
-  padding:15px;
-}
-
-.history-item{
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-  font-size:12px;
-}
-
-.history-item small{
-  display:block;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.positive{color:var(--green)}
-.negative{color:var(--red)}
-
-.mobile-bottom{
-  display:none;
-}
-
-.disclaimer{
-  background:#fff8e9;
-  border:1px solid #f0dfb7;
-  padding:16px;
-  margin:15px;
-  border-radius:8px;
-  color:#755b2d;
-  font-size:12px;
-  line-height:1.7;
-}
-
-footer{
-  text-align:center;
-  padding:20px;
-  color:#77847a;
-  font-size:12px;
-}
-
-@media(max-width:1150px){
-  .layout{
-    grid-template-columns:230px minmax(0,1fr);
-  }
-
-  .right-panel{
-    grid-column:1/-1;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-  }
-}
-
+.sell{background:var(--r)}
+.note,.legal{padding:13px;background:#f3f7f4;border-radius:7px;font-size:11px;line-height:1.7;margin-top:14px}
+.history{padding:12px;font-size:12px}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}
+.item small{display:block;color:var(--muted);margin-top:4px}
+.legal{margin:12px;background:#fff8e9;border:1px solid #f0dfb7;color:#755b2d}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+.mobile{display:none}
+@media(max-width:1100px){.layout{grid-template-columns:220px 1fr}.order{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
-  .topbar{
-    padding:12px;
-    align-items:flex-start;
-  }
-
-  .brand{font-size:18px}
-
-  .balance{
-    font-size:12px;
-    padding:8px;
-  }
-
-  .top-right .btn{
-    padding:8px 10px;
-    font-size:12px;
-  }
-
-  .layout{
-    display:flex;
-    flex-direction:column;
-    padding:8px;
-    gap:10px;
-  }
-
-  .market-panel{
-    order:1;
-  }
-
-  .center-area{
-    order:2;
-  }
-
-  .right-panel{
-    order:3;
-    display:block;
-  }
-
-  .market-list{
-    max-height:260px;
-  }
-
-  .instrument{
-    padding:13px;
-  }
-
-  .instrument h2{font-size:19px}
-
-  .price-big{font-size:20px}
-
-  .chart-area{
-    height:330px;
-  }
-
-  .chart-tools{
-    overflow-x:auto;
-    flex-wrap:nowrap;
-  }
-
-  .chart-tools button{
-    flex-shrink:0;
-  }
-
-  .trade-form{
-    padding:15px;
-  }
-
-  .mobile-bottom{
-    position:sticky;
-    bottom:0;
-    z-index:50;
-    background:white;
-    border-top:1px solid var(--border);
-    padding:10px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-  }
-
-  .mobile-bottom button{
-    padding:14px;
-    color:white;
-    border-radius:7px;
-    font-weight:bold;
-  }
+.top{padding:10px}.brand{font-size:16px}.btn,.bal{padding:8px;font-size:10px}
+.layout{display:flex;flex-direction:column;padding:7px}
+.marketpanel{order:1}.center{order:2}.order{order:3;display:block}
+.markets{max-height:230px}.instrument{padding:12px}.instrument h2{font-size:18px}
+#chart{height:330px}.tools{flex-wrap:nowrap;overflow:auto}
+.tools button{flex-shrink:0}
+.mobile{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:0;background:white;padding:9px}
+.mobile button{padding:13px;border:0;border-radius:6px;color:white;font-weight:bold}
 }
 </style>
 </head>
-
 <body>
-
-<header class="topbar">
-
-<div class="brand">
-VANTAGE FX
-<small>DEMO TRADING TERMINAL</small>
+<header class="top">
+<div class="brand">VANTAGE FX<small>DEMO TRADING TERMINAL</small></div>
+<div class="righttop">
+<div class="bal">Demo Balance $<span id="bal">10,000.00</span></div>
+<button class="btn light" onclick="reset()">Reset Demo</button>
+<a class="btn gray" href="index.html">Home</a>
+<div class="profile">
+<button class="btn green" onclick="document.getElementById('pop').classList.toggle('open')">Client Profile ▾</button>
+<div class="pop" id="pop">
+<small>CLIENT ID</small><strong>VFX-DEMO-10001</strong>
+<small>EMAIL</small><strong>demo@vantagefx.test</strong>
+<small>DEMO ACCOUNT BALANCE</small><strong class="big">$<span id="pb">10,000.00</span></strong>
+<a class="btn green" style="display:block;text-align:center;margin-top:12px" href="client-portal.html">Open Client Portal</a>
 </div>
-
-<div class="top-right">
-<div class="balance">
-Demo Balance: $<span id="balance">10000.00</span>
 </div>
-<button class="btn btn-light" onclick="resetDemo()">Reset Demo</button>
-<a href="index.html" class="btn btn-gray">Home</a>
 </div>
-
 </header>
 
 <div class="layout">
-
-<!-- MARKET WATCH -->
-
-<aside class="panel market-panel">
-
-<div class="panel-head">Market Watch</div>
-
-<div class="market-tabs">
-<button class="active" onclick="setCategory('Forex',this)">Forex</button>
-<button onclick="setCategory('Metals',this)">Metals</button>
-<button onclick="setCategory('Energy',this)">Energy</button>
-<button onclick="setCategory('Indices',this)">Indices</button>
-<button onclick="setCategory('Crypto',this)">Crypto</button>
-<button onclick="setCategory('Commodities',this)">All</button>
-</div>
-
-<input class="search" id="search" placeholder="Search market..." oninput="renderMarkets()">
-
-<div class="market-list" id="marketList"></div>
-
-<div style="padding:12px;font-size:11px;color:#77847a">
-Market prices depend on your configured data feed and instrument availability.
-</div>
-
+<aside class="panel marketpanel">
+<div class="head">Market Watch</div>
+<div class="tabs" id="tabs"></div>
+<input class="search" id="search" placeholder="Search markets..." oninput="render()">
+<div class="markets" id="markets"></div>
+<div style="padding:10px;font-size:10px;color:var(--muted)">Feed and symbol availability depends on provider plan.</div>
 </aside>
 
-<!-- CHART -->
-
-<main class="center-area">
-
+<main class="center">
 <div class="panel">
-
 <div class="instrument">
-
-<div>
-<h2 id="symbolTitle">EUR/USD</h2>
-<p id="symbolDesc">Forex · Euro / US Dollar</p>
+<div><h2 id="title">EUR/USD</h2><p id="desc">Forex · Euro / US Dollar</p></div>
+<div><div class="price" id="price">--</div><p id="status">Waiting for provider feed</p></div>
 </div>
-
-<div>
-<div class="price-big" id="currentPrice">Loading...</div>
-<p id="priceStatus">Waiting for market data</p>
+<div class="tools">
+<button class="active" onclick="intervalSet('1min',this)">1M</button>
+<button onclick="intervalSet('5min',this)">5M</button>
+<button onclick="intervalSet('15min',this)">15M</button>
+<button onclick="intervalSet('30min',this)">30M</button>
+<button onclick="intervalSet('1h',this)">1H</button>
+<button onclick="intervalSet('4h',this)">4H</button>
+<button onclick="intervalSet('1day',this)">1D</button>
+<button onclick="typeSet('candle')">Candles</button>
+<button onclick="typeSet('line')">Line</button>
 </div>
-
+<div id="chart"></div>
+<div class="foot">Interactive chart · Zoom and drag to navigate</div>
 </div>
-
-<div class="chart-tools">
-<button onclick="setIntervalChart('1min',this)">1M</button>
-<button onclick="setIntervalChart('5min',this)" class="active">5M</button>
-<button onclick="setIntervalChart('15min',this)">15M</button>
-<button onclick="setIntervalChart('30min',this)">30M</button>
-<button onclick="setIntervalChart('1h',this)">1H</button>
-<button onclick="setIntervalChart('4h',this)">4H</button>
-<button onclick="setIntervalChart('1day',this)">1D</button>
-<button onclick="setChartType('candles')">Candles</button>
-<button onclick="setChartType('line')">Line</button>
-</div>
-
-<div id="chart" class="chart-area"></div>
-
-<div class="chart-footer">
-Interactive market chart · Scroll to zoom · Drag to navigate
-</div>
-
-</div>
-
-<div class="panel">
-
-<div class="panel-head">Open Positions</div>
-
-<div id="positions" class="history">
-No demo positions open
-</div>
-
-</div>
-
+<div class="panel"><div class="head">Open Positions</div><div class="history" id="positions">No demo positions open</div></div>
 </main>
 
-<!-- ORDER PANEL -->
-
-<aside class="panel right-panel">
-
-<div class="panel-head">Demo Order Ticket</div>
-
-<div class="trade-form">
-
-<label>Instrument</label>
-<input id="orderSymbol" value="EUR/USD" readonly>
-
-<label>Order Type</label>
-<select id="orderType">
-<option>Market Order</option>
-<option>Limit Order (Simulation)</option>
-<option>Stop Order (Simulation)</option>
-</select>
-
-<label>Trade Size (Units)</label>
-<input id="units" type="number" value="1000" min="1">
-
-<label>Stop Loss (Optional)</label>
-<input id="stopLoss" type="number" placeholder="Price">
-
-<label>Take Profit (Optional)</label>
-<input id="takeProfit" type="number" placeholder="Price">
-
-<div class="trade-buttons">
-<button class="buy" onclick="placeTrade('BUY')">BUY</button>
-<button class="sell" onclick="placeTrade('SELL')">SELL</button>
+<aside class="panel order">
+<div class="head">Demo Order Ticket</div>
+<div class="form">
+<label>Instrument</label><input id="orderSymbol" value="EUR/USD" readonly>
+<label>Order Type</label><select><option>Market Order (Simulation)</option></select>
+<label>Trade Size (Units)</label><input id="units" type="number" value="1000" min="1">
+<label>Stop Loss (Optional)</label><input id="sl" type="number" placeholder="Price">
+<label>Take Profit (Optional)</label><input id="tp" type="number" placeholder="Price">
+<div class="trades"><button class="buy" onclick="trade('BUY')">BUY</button><button class="sell" onclick="trade('SELL')">SELL</button></div>
+<div class="note"><b>Demo Trading Only</b><br>Virtual funds: $<span id="ib">10,000.00</span><br>Orders simulated locally. No broker execution.</div>
 </div>
-
-<div class="trade-info">
-<strong>Demo Trading Only</strong><br>
-Virtual funds: $<span id="infoBalance">10000.00</span><br>
-Execution: Simulated at displayed quote<br>
-Real-money trading: Not connected
-</div>
-
-</div>
-
-<div class="panel-head">Demo Trade History</div>
-
-<div id="history" class="history">
-No trades yet
-</div>
-
+<div class="head">Demo Trade History</div><div class="history" id="history">No trades yet</div>
 </aside>
-
 </div>
 
-<div class="mobile-bottom">
-<button class="buy" onclick="placeTrade('BUY')">BUY</button>
-<button class="sell" onclick="placeTrade('SELL')">SELL</button>
-</div>
+<div class="mobile"><button class="buy" onclick="trade('BUY')">BUY</button><button class="sell" onclick="trade('SELL')">SELL</button></div>
 
-<div class="disclaimer">
-<strong>Market Data and Trading Disclaimer</strong><br>
-This page is a demonstration trading interface and does not execute real financial trades. Market data may be delayed, limited, unavailable or subject to third-party licensing. Demo orders are simulated and do not represent actual execution in financial markets. Virtual demo funds have no cash value. Financial trading involves risk and may result in loss of capital.
-</div>
-
-<footer>
-VANTAGE FX Demo Terminal · Educational Simulation
-</footer>
+<div class="legal"><b>Trading & Market Data Disclaimer</b><br>
+This demo is for educational purposes only and is not investment advice or a brokerage service. Virtual demo funds have no cash value. Market data may be delayed, limited or unavailable and is subject to provider licensing. Demo orders do not execute in financial markets. Leveraged trading involves substantial risk and may result in loss of capital. Do not submit real payment or identity data to this prototype.</div>
+<footer>VANTAGE FX · Demo Simulator</footer>
 
 <script>
-
-// -----------------------------------------
-// MARKET DATA CONFIGURATION
-// -----------------------------------------
-
-// Add your Twelve Data API key here.
-// Example: const API_KEY = "your_actual_api_key";
-//
-// A browser-based API key is visible to visitors.
-// For production, route data requests through
-// your own backend and protect credentials.
-
-const API_KEY = "1bc9a89ff74841caa8da9c792d6514b1";
-
-const markets = [
-
-{symbol:"EUR/USD",name:"Euro / US Dollar",cat:"Forex"},
-{symbol:"GBP/USD",name:"British Pound / US Dollar",cat:"Forex"},
-{symbol:"USD/JPY",name:"US Dollar / Japanese Yen",cat:"Forex"},
-{symbol:"USD/CHF",name:"US Dollar / Swiss Franc",cat:"Forex"},
-{symbol:"AUD/USD",name:"Australian Dollar / US Dollar",cat:"Forex"},
-{symbol:"NZD/USD",name:"New Zealand Dollar / US Dollar",cat:"Forex"},
-{symbol:"USD/CAD",name:"US Dollar / Canadian Dollar",cat:"Forex"},
-{symbol:"EUR/GBP",name:"Euro / British Pound",cat:"Forex"},
-{symbol:"EUR/JPY",name:"Euro / Japanese Yen",cat:"Forex"},
-{symbol:"EUR/CHF",name:"Euro / Swiss Franc",cat:"Forex"},
-{symbol:"EUR/AUD",name:"Euro / Australian Dollar",cat:"Forex"},
-{symbol:"EUR/CAD",name:"Euro / Canadian Dollar",cat:"Forex"},
-{symbol:"EUR/NZD",name:"Euro / New Zealand Dollar",cat:"Forex"},
-{symbol:"GBP/JPY",name:"British Pound / Japanese Yen",cat:"Forex"},
-{symbol:"GBP/CHF",name:"British Pound / Swiss Franc",cat:"Forex"},
-{symbol:"GBP/AUD",name:"British Pound / Australian Dollar",cat:"Forex"},
-{symbol:"GBP/CAD",name:"British Pound / Canadian Dollar",cat:"Forex"},
-{symbol:"GBP/NZD",name:"British Pound / New Zealand Dollar",cat:"Forex"},
-{symbol:"AUD/JPY",name:"Australian Dollar / Japanese Yen",cat:"Forex"},
-{symbol:"AUD/CAD",name:"Australian Dollar / Canadian Dollar",cat:"Forex"},
-{symbol:"AUD/CHF",name:"Australian Dollar / Swiss Franc",cat:"Forex"},
-{symbol:"AUD/NZD",name:"Australian Dollar / New Zealand Dollar",cat:"Forex"},
-{symbol:"CAD/JPY",name:"Canadian Dollar / Japanese Yen",cat:"Forex"},
-{symbol:"CAD/CHF",name:"Canadian Dollar / Swiss Franc",cat:"Forex"},
-{symbol:"CHF/JPY",name:"Swiss Franc / Japanese Yen",cat:"Forex"},
-{symbol:"NZD/JPY",name:"New Zealand Dollar / Japanese Yen",cat:"Forex"},
-{symbol:"NZD/CAD",name:"New Zealand Dollar / Canadian Dollar",cat:"Forex"},
-{symbol:"NZD/CHF",name:"New Zealand Dollar / Swiss Franc",cat:"Forex"},
-
-{symbol:"XAU/USD",name:"Gold / US Dollar",cat:"Metals"},
-{symbol:"XAG/USD",name:"Silver / US Dollar",cat:"Metals"},
-
-{symbol:"WTI",name:"WTI Crude Oil",cat:"Energy"},
-{symbol:"BRENT",name:"Brent Crude Oil",cat:"Energy"},
-{symbol:"NATURALGAS",name:"Natural Gas",cat:"Energy"},
-
-{symbol:"BTC/USD",name:"Bitcoin / US Dollar",cat:"Crypto"},
-{symbol:"ETH/USD",name:"Ethereum / US Dollar",cat:"Crypto"},
-
-{symbol:"SPX",name:"S&P 500 Index",cat:"Indices"},
-{symbol:"NDX",name:"Nasdaq 100 Index",cat:"Indices"},
-{symbol:"DJI",name:"Dow Jones Index",cat:"Indices"},
-{symbol:"FTSE",name:"FTSE 100 Index",cat:"Indices"},
-{symbol:"DAX",name:"Germany 40 Index",cat:"Indices"}
+const API_KEY=""; // Keep secret keys on your backend, never in public HTML.
+const list=[
+["EUR/USD","Euro / US Dollar","Forex"],["GBP/USD","British Pound / US Dollar","Forex"],
+["USD/JPY","US Dollar / Japanese Yen","Forex"],["USD/CHF","US Dollar / Swiss Franc","Forex"],
+["AUD/USD","Australian Dollar / US Dollar","Forex"],["NZD/USD","New Zealand Dollar / US Dollar","Forex"],
+["USD/CAD","US Dollar / Canadian Dollar","Forex"],["EUR/GBP","Euro / British Pound","Forex"],
+["EUR/JPY","Euro / Japanese Yen","Forex"],["EUR/CHF","Euro / Swiss Franc","Forex"],
+["EUR/AUD","Euro / Australian Dollar","Forex"],["EUR/CAD","Euro / Canadian Dollar","Forex"],
+["EUR/NZD","Euro / New Zealand Dollar","Forex"],["GBP/JPY","British Pound / Japanese Yen","Forex"],
+["GBP/CHF","British Pound / Swiss Franc","Forex"],["GBP/AUD","British Pound / Australian Dollar","Forex"],
+["GBP/CAD","British Pound / Canadian Dollar","Forex"],["GBP/NZD","British Pound / New Zealand Dollar","Forex"],
+["AUD/JPY","Australian Dollar / Japanese Yen","Forex"],["AUD/CAD","Australian Dollar / Canadian Dollar","Forex"],
+["AUD/CHF","Australian Dollar / Swiss Franc","Forex"],["AUD/NZD","Australian Dollar / New Zealand Dollar","Forex"],
+["CAD/JPY","Canadian Dollar / Japanese Yen","Forex"],["CAD/CHF","Canadian Dollar / Swiss Franc","Forex"],
+["CHF/JPY","Swiss Franc / Japanese Yen","Forex"],["NZD/JPY","New Zealand Dollar / Japanese Yen","Forex"],
+["NZD/CAD","New Zealand Dollar / Canadian Dollar","Forex"],["NZD/CHF","New Zealand Dollar / Swiss Franc","Forex"],
+["XAU/USD","Gold / US Dollar","Metals"],["XAG/USD","Silver / US Dollar","Metals"],
+["WTI","WTI Crude Oil","Energy"],["BRENT","Brent Crude Oil","Energy"],
+["NATURALGAS","Natural Gas","Energy"],["SPX","S&P 500 Index","Indices"],
+["NDX","Nasdaq 100 Index","Indices"],["DJI","Dow Jones Index","Indices"],
+["FTSE","FTSE 100 Index","Indices"],["DAX","Germany 40 Index","Indices"],
+["BTC/USD","Bitcoin / US Dollar","Crypto"],["ETH/USD","Ethereum / US Dollar","Crypto"]
 ];
-
-let selectedCategory = "Forex";
-let selectedSymbol = "EUR/USD";
-let selectedInterval = "5min";
-let chartType = "candles";
-let prices = {};
-let candles = [];
-let positions = [];
-let history = [];
-let balance = 10000;
-let currentPrice = 0;
-
-const chartElement = document.getElementById("chart");
-
-const chart = LightweightCharts.createChart(chartElement,{
-  width:chartElement.clientWidth,
-  height:chartElement.clientHeight,
-  layout:{
-    background:{color:"#ffffff"},
-    textColor:"#26352b"
-  },
-  grid:{
-    vertLines:{color:"#f0f3f1"},
-    horzLines:{color:"#f0f3f1"}
-  },
-  rightPriceScale:{
-    borderColor:"#e2e9e4"
-  },
-  timeScale:{
-    borderColor:"#e2e9e4",
-    timeVisible:true,
-    secondsVisible:false
-  },
-  crosshair:{
-    mode:LightweightCharts.CrosshairMode.Normal
-  }
+let cat="Forex",sym="EUR/USD",iv="5min",typ="candle",px=null,bal=10000,candles=[],pos=[],hist=[],socket;
+const quotes={};
+const chart=LightweightCharts.createChart(document.getElementById("chart"),{
+width:document.getElementById("chart").clientWidth,height:document.getElementById("chart").clientHeight,
+layout:{background:{color:"#fff"},textColor:"#26352b"},
+grid:{vertLines:{color:"#f0f3f1"},horzLines:{color:"#f0f3f1"}},
+timeScale:{timeVisible:true},crosshair:{mode:LightweightCharts.CrosshairMode.Normal}
 });
+const cs=chart.addCandlestickSeries({upColor:"#078451",downColor:"#df4545",borderUpColor:"#078451",borderDownColor:"#df4545",wickUpColor:"#078451",wickDownColor:"#df4545"});
+const ls=chart.addLineSeries({color:"#087a50",lineWidth:2});
+window.onresize=()=>chart.applyOptions({width:document.getElementById("chart").clientWidth,height:document.getElementById("chart").clientHeight});
 
-let candleSeries = chart.addCandlestickSeries({
-  upColor:"#078451",
-  downColor:"#df4545",
-  borderUpColor:"#078451",
-  borderDownColor:"#df4545",
-  wickUpColor:"#078451",
-  wickDownColor:"#df4545"
-});
-
-let lineSeries = chart.addLineSeries({
-  color:"#087a50",
-  lineWidth:2
-});
-
-function resizeChart(){
-  chart.applyOptions({
-    width:chartElement.clientWidth,
-    height:chartElement.clientHeight
-  });
+function renderTabs(){
+document.getElementById("tabs").innerHTML=["Forex","Metals","Energy","Indices","Crypto","All"].map(x=>`<button class="${x===cat?'active':''}" onclick="setCat('${x}')">${x}</button>`).join("");
 }
-
-window.addEventListener("resize",resizeChart);
-
-// -----------------------------------------
-// MARKET LIST
-// -----------------------------------------
-
-function setCategory(category,button){
-  selectedCategory = category;
-
-  document.querySelectorAll(".market-tabs button")
-    .forEach(b=>b.classList.remove("active"));
-
-  button.classList.add("active");
-  renderMarkets();
+function setCat(x){cat=x;renderTabs();render();}
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("markets").innerHTML=list.filter(m=>(cat==="All"||m[2]===cat)&&(m[0].toLowerCase().includes(q)||m[1].toLowerCase().includes(q))).map(m=>`<div class="market ${m[0]===sym?'active':''}" onclick="select('${m[0]}')"><div><b>${m[0]}</b><small>${m[1]}</small></div><b>${quotes[m[0]]?quotes[m[0]].toFixed(5):"--"}</b></div>`).join("");
 }
-
-function renderMarkets(){
-  const query = document.getElementById("search").value.toLowerCase();
-
-  const list = markets.filter(m=>{
-    const categoryMatch =
-      selectedCategory==="Commodities" ||
-      m.cat===selectedCategory;
-
-    const searchMatch =
-      m.symbol.toLowerCase().includes(query) ||
-      m.name.toLowerCase().includes(query);
-
-    return categoryMatch && searchMatch;
-  });
-
-  document.getElementById("marketList").innerHTML =
-    list.map(m=>`
-      <div class="market-item ${m.symbol===selectedSymbol?'active':''}"
-      onclick="selectMarket('${m.symbol}')">
-
-      <div>
-        <strong>${m.symbol}</strong>
-        <small>${m.name}</small>
-      </div>
-
-      <div class="market-price">
-        ${prices[m.symbol] ? prices[m.symbol].toFixed(4) : "--"}
-      </div>
-
-      </div>
-    `).join("");
+function select(s){
+sym=s;let m=list.find(x=>x[0]===s);
+document.getElementById("title").textContent=s;
+document.getElementById("desc").textContent=m[2]+" · "+m[1];
+document.getElementById("orderSymbol").value=s;
+render();loadData();stream();
 }
-
-// -----------------------------------------
-// SELECT MARKET
-// -----------------------------------------
-
-async function selectMarket(symbol){
-  selectedSymbol = symbol;
-
-  const market = markets.find(m=>m.symbol===symbol);
-
-  document.getElementById("symbolTitle").textContent=symbol;
-  document.getElementById("symbolDesc").textContent=
-    market ? market.cat+" · "+market.name : symbol;
-
-  document.getElementById("orderSymbol").value=symbol;
-
-  renderMarkets();
-
-  await loadChart();
+function seconds(){return {"1min":60,"5min":300,"15min":900,"30min":1800,"1h":3600,"4h":14400,"1day":86400}[iv]||300}
+function intervalSet(x,b){iv=x;document.querySelectorAll(".tools button").forEach(y=>y.classList.remove("active"));b.classList.add("active");loadData();}
+function typeSet(x){typ=x;draw();}
+function draw(){
+if(typ==="candle"){cs.setData(candles);cs.applyOptions({visible:true});ls.applyOptions({visible:false});}
+else{ls.setData(candles.map(c=>({time:c.time,value:c.close})));cs.applyOptions({visible:false});ls.applyOptions({visible:true});}
+chart.timeScale().fitContent();
 }
-
-// -----------------------------------------
-// LOAD HISTORICAL CANDLES
-// -----------------------------------------
-
-async function loadChart(){
-
-  document.getElementById("priceStatus").textContent=
-    "Loading market data...";
-
-  candles=[];
-
-  if(!API_KEY){
-
-    document.getElementById("priceStatus").textContent=
-      "API key required for market data";
-
-    showEmptyChart();
-
-    document.getElementById("currentPrice").textContent="--";
-
-    return;
-  }
-
-  try{
-
-    const url =
-      "https://api.twelvedata.com/time_series"+
-      "?symbol="+encodeURIComponent(selectedSymbol)+
-      "&interval="+encodeURIComponent(selectedInterval)+
-      "&outputsize=150"+
-      "&apikey="+encodeURIComponent(API_KEY);
-
-    const response=await fetch(url);
-    const data=await response.json();
-
-    if(!data.values){
-      document.getElementById("priceStatus").textContent=
-        data.message || "Market data unavailable";
-
-      showEmptyChart();
-      return;
-    }
-
-    candles=data.values.reverse().map(c=>({
-      time:Math.floor(new Date(c.datetime).getTime()/1000),
-      open:Number(c.open),
-      high:Number(c.high),
-      low:Number(c.low),
-      close:Number(c.close)
-    }));
-
-    currentPrice=candles[candles.length-1].close;
-
-    prices[selectedSymbol]=currentPrice;
-
-    updateChart();
-    updatePriceDisplay();
-    renderMarkets();
-
-    document.getElementById("priceStatus").textContent=
-      "Market data loaded · Provider timestamps";
-
-  }catch(error){
-
-    document.getElementById("priceStatus").textContent=
-      "Could not connect to market data provider";
-
-    showEmptyChart();
-  }
+async function loadData(){
+candles=[];
+if(!API_KEY){document.getElementById("status").textContent="Configure provider feed to see live prices";document.getElementById("price").textContent="--";cs.setData([]);return;}
+try{
+let r=await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym)}&interval=${iv}&outputsize=120&apikey=${encodeURIComponent(API_KEY)}`);
+let d=await r.json();if(!d.values)throw Error(d.message||"No market data");
+candles=d.values.reverse().map(c=>({time:Math.floor(new Date(c.datetime).getTime()/1000),open:+c.open,high:+c.high,low:+c.low,close:+c.close}));
+px=candles.at(-1).close;quotes[sym]=px;showPrice();draw();render();
+document.getElementById("status").textContent="Provider history loaded; waiting for live ticks";
+}catch(e){document.getElementById("status").textContent="Feed unavailable: "+e.message;}
 }
-
-function showEmptyChart(){
-
-  candleSeries.setData([]);
-  lineSeries.setData([]);
-
+function stream(){
+if(!API_KEY)return;if(socket)socket.close();
+socket=new WebSocket("wss://ws.twelvedata.com/v1/quotes/price?apikey="+encodeURIComponent(API_KEY));
+socket.onopen=()=>socket.send(JSON.stringify({action:"subscribe",params:{symbols:sym}}));
+socket.onmessage=e=>{
+let d;try{d=JSON.parse(e.data)}catch(x){return;}
+if(d.event==="price"&&d.symbol===sym&&+d.price>0)tick(+d.price,+d.timestamp||Math.floor(Date.now()/1000));
+if(d.event==="subscribe-status"&&d.fails?.length)document.getElementById("status").textContent="Symbol/feed access unavailable on provider plan";
+};
+socket.onerror=()=>document.getElementById("status").textContent="Stream error; check feed/API plan";
+socket.onclose=()=>setTimeout(()=>{if(API_KEY)stream();},7000);
 }
-
-// -----------------------------------------
-// CHART
-// -----------------------------------------
-
-function updateChart(){
-
-  if(chartType==="candles"){
-
-    candleSeries.setData(candles);
-    candleSeries.applyOptions({visible:true});
-    lineSeries.applyOptions({visible:false});
-
-  }else{
-
-    lineSeries.setData(candles.map(c=>({
-      time:c.time,
-      value:c.close
-    })));
-
-    candleSeries.applyOptions({visible:false});
-    lineSeries.applyOptions({visible:true});
-
-  }
-
-  chart.timeScale().fitContent();
+function tick(p,t){
+px=p;quotes[sym]=p;showPrice();render();
+document.getElementById("status").textContent="Provider live tick · "+new Date(t*1000).toLocaleTimeString();
+let ct=Math.floor(t/seconds())*seconds(),last=candles.at(-1);
+if(!last||last.time<ct)candles.push({time:ct,open:p,high:p,low:p,close:p});
+else{last.close=p;last.high=Math.max(last.high,p);last.low=Math.min(last.low,p);}
+draw();
 }
-
-function setChartType(type){
-
-  chartType=type;
-  updateChart();
-
+function showPrice(){document.getElementById("price").textContent=px==null?"--":px.toFixed(5);}
+function trade(side){
+if(!px)return alert("Price feed not connected yet");
+let units=+document.getElementById("units").value;
+if(units<=0)return alert("Enter valid units");
+let margin=units*px/100;if(margin>bal)return alert("Insufficient demo funds");
+let t={id:Date.now(),side,sym,units,entry:px,margin,time:new Date().toLocaleTimeString()};
+bal-=margin;pos.push(t);hist.unshift({...t,status:"OPEN"});account();renderPos();renderHist();alert(side+" demo order simulated");
 }
-
-async function setIntervalChart(interval,button){
-
-  selectedInterval=interval;
-
-  document.querySelectorAll(".chart-tools button")
-    .forEach(b=>b.classList.remove("active"));
-
-  if(button)button.classList.add("active");
-
-  await loadChart();
+function closePos(id){
+let t=pos.find(x=>x.id===id);if(!t)return;
+let pnl=(px-t.entry)*t.units*(t.side==="SELL"?-1:1);
+bal+=t.margin+pnl;pos=pos.filter(x=>x.id!==id);hist.unshift({...t,status:"CLOSED",pnl});account();renderPos();renderHist();
 }
-
-// -----------------------------------------
-// PRICE DISPLAY
-// -----------------------------------------
-
-function updatePriceDisplay(){
-
-  if(!currentPrice)return;
-
-  document.getElementById("currentPrice").textContent=
-    currentPrice.toFixed(5);
-
+function renderPos(){
+document.getElementById("positions").innerHTML=pos.length?pos.map(t=>`<div class="item"><b>${t.side} ${t.sym}</b><small>${t.units} units · Entry ${t.entry}</small><button class="btn sell" onclick="closePos(${t.id})">Close Demo</button></div>`).join(""):"No demo positions open";
 }
-
-// -----------------------------------------
-// LIVE PRICE POLLING
-// -----------------------------------------
-
-async function refreshPrice(){
-
-  if(!API_KEY)return;
-
-  try{
-
-    const url=
-      "https://api.twelvedata.com/price"+
-      "?symbol="+encodeURIComponent(selectedSymbol)+
-      "&apikey="+encodeURIComponent(API_KEY);
-
-    const response=await fetch(url);
-    const data=await response.json();
-
-    if(data.price){
-
-      const price=Number(data.price);
-
-      if(!Number.isFinite(price))return;
-
-      prices[selectedSymbol]=price;
-      currentPrice=price;
-
-      updatePriceDisplay();
-      renderMarkets();
-
-      document.getElementById("priceStatus").textContent=
-        "Latest provider quote · "+new Date().toLocaleTimeString();
-
-      // Update the last candle with incoming quote.
-      if(candles.length){
-
-        let last=candles[candles.length-1];
-
-        last.close=price;
-        last.high=Math.max(last.high,price);
-        last.low=Math.min(last.low,price);
-
-        updateChart();
-      }
-
-    }
-
-  }catch(error){
-    console.log("Price refresh error",error);
-  }
-
+function renderHist(){
+document.getElementById("history").innerHTML=hist.length?hist.slice(0,20).map(t=>`<div class="item"><b>${t.side} ${t.sym} · ${t.status}</b><small>${t.units} units · Entry ${t.entry} · ${t.time}</small>${t.pnl!==undefined?`<small>Simulated P/L ${t.pnl.toFixed(2)}</small>`:""}</div>`).join(""):"No trades yet";
 }
-
-// -----------------------------------------
-// DEMO TRADING
-// -----------------------------------------
-
-function placeTrade(side){
-
-  if(!currentPrice || currentPrice<=0){
-
-    alert("Market price unavailable. Load market data first.");
-    return;
-  }
-
-  const units=Number(document.getElementById("units").value);
-
-  if(!units || units<=0){
-
-    alert("Enter a valid trade size.");
-    return;
-  }
-
-  // Demo only. Simplified margin simulation.
-  const estimatedExposure=units*currentPrice;
-  const requiredMargin=estimatedExposure/100;
-
-  if(requiredMargin>balance){
-
-    alert("Insufficient demo balance.");
-    return;
-  }
-
-  const trade={
-    id:Date.now(),
-    symbol:selectedSymbol,
-    side:side,
-    units:units,
-    entry:currentPrice,
-    margin:requiredMargin,
-    sl:Number(document.getElementById("stopLoss").value)||null,
-    tp:Number(document.getElementById("takeProfit").value)||null,
-    time:new Date().toLocaleTimeString()
-  };
-
-  balance-=requiredMargin;
-
-  positions.push(trade);
-  history.unshift(trade);
-
-  updateAccount();
-  renderPositions();
-  renderHistory();
-
-  alert(side+" demo order simulated at "+currentPrice);
-}
-
-function closeTrade(id){
-
-  const trade=positions.find(p=>p.id===id);
-
-  if(!trade)return;
-
-  const exit=currentPrice;
-
-  let pnl=(exit-trade.entry)*trade.units;
-
-  if(trade.side==="SELL"){
-    pnl=-pnl;
-  }
-
-  balance+=trade.margin+pnl;
-
-  positions=positions.filter(p=>p.id!==id);
-
-  trade.exit=exit;
-  trade.pnl=pnl;
-  trade.closed=new Date().toLocaleTimeString();
-
-  history.unshift({
-    ...trade,
-    status:"CLOSED"
-  });
-
-  updateAccount();
-  renderPositions();
-  renderHistory();
-}
-
-function renderPositions(){
-
-  const element=document.getElementById("positions");
-
-  if(!positions.length){
-
-    element.innerHTML="No demo positions open";
-    return;
-  }
-
-  element.innerHTML=positions.map(p=>`
-    <div class="history-item">
-
-      <strong>${p.side} ${p.symbol}</strong>
-      <small>Units: ${p.units}</small>
-      <small>Entry: ${p.entry}</small>
-
-      <button class="btn btn-red"
-      style="margin-top:8px;padding:7px 12px"
-      onclick="closeTrade(${p.id})">
-      Close Position
-      </button>
-
-    </div>
-  `).join("");
-}
-
-function renderHistory(){
-
-  const element=document.getElementById("history");
-
-  if(!history.length){
-
-    element.innerHTML="No trades yet";
-    return;
-  }
-
-  element.innerHTML=history.slice(0,25).map(p=>`
-    <div class="history-item">
-
-      <strong>${p.side} ${p.symbol}</strong>
-
-      <small>Entry: ${p.entry}</small>
-      <small>Units: ${p.units}</small>
-      <small>${p.time || p.closed || ""}</small>
-
-      ${p.status==="CLOSED" ?
-        `<small class="${p.pnl>=0?'positive':'negative'}">
-        P/L: ${p.pnl.toFixed(2)}
-        </small>` : ""
-      }
-
-    </div>
-  `).join("");
-}
-
-function updateAccount(){
-
-  document.getElementById("balance").textContent=
-    balance.toFixed(2);
-
-  document.getElementById("infoBalance").textContent=
-    balance.toFixed(2);
-}
-
-function resetDemo(){
-
-  if(!confirm("Reset your demo balance and clear all demo trades?"))
-    return;
-
-  balance=10000;
-  positions=[];
-  history=[];
-
-  updateAccount();
-  renderPositions();
-  renderHistory();
-
-}
-
-// -----------------------------------------
-// STARTUP
-// -----------------------------------------
-
-renderMarkets();
-selectMarket("EUR/USD");
-
-if(API_KEY){
-  setInterval(refreshPrice,15000);
-}
-
+function account(){["bal","pb","ib"].forEach(id=>document.getElementById(id).textContent=bal.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}));}
+function reset(){if(!confirm("Reset demo funds and clear simulated trades?"))return;bal=10000;pos=[];hist=[];account();renderPos();renderHist();}
+renderTabs();render();select("EUR/USD");
 </script>
-
 </body>
 </html>
