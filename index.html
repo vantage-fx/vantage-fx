@@ -5,599 +5,381 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VANTAGE FX | Global Trading</title>
+<meta name="description" content="VANTAGE FX - Professional forex and commodity trading platform">
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
 <style>
-:root{--green:#15a34a;--green2:#77bf55;--dark:#07111f;--panel:#0e1b2d;--line:#263950;--muted:#94a8bd;--red:#e34e64}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--dark);color:white}
-button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
-.hidden{display:none!important}
-.topbar{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;background:#0b1829;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.brand{font-size:25px;font-weight:800;color:var(--green2);letter-spacing:1px}.brand span{color:white}
-.nav{display:flex;align-items:center;gap:22px}.nav a{color:#c2d0df}
-.btn{background:linear-gradient(90deg,var(--green2),var(--green));color:white;border:0;padding:13px 20px;border-radius:7px;font-weight:bold}
-.btn2{background:#21364c;color:white;border:0;padding:13px 20px;border-radius:7px}
-.view{display:none;min-height:calc(100vh - 72px)}.view.active{display:block}
-.hero{padding:80px 7%;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;background:radial-gradient(ellipse at 80% 20%,#19324d,transparent 50%)}
-.hero h1{font-size:55px;line-height:1.1}.hero h1 span{color:var(--green2)}
-.hero p{font-size:17px;line-height:1.8;color:#a9bbcf}
-.hero-actions{display:flex;gap:14px;margin-top:28px}
-.market-card,.panel,.feature{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
-.market-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid var(--line)}
-.market-row:last-child{border-bottom:0}
-.green{color:#38d49b}.red{color:#ff7386}
-.section{padding:60px 7%}.section h2{text-align:center;font-size:32px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:35px}
-.feature p{color:var(--muted);line-height:1.7}
-.footer{text-align:center;padding:28px;color:var(--muted);border-top:1px solid var(--line)}
-.auth-screen{min-height:calc(100vh - 72px);display:flex;align-items:center;justify-content:center;background:#fff;color:#171b22;padding:35px 20px}
-.auth-card{width:100%;max-width:440px}.auth-logo{text-align:center;margin-bottom:35px;font-size:30px;font-weight:800;color:#151b20}
-.auth-logo span{color:#65b54f}.auth-title{text-align:center;font-size:20px;font-weight:500;margin-bottom:32px}
-.auth-label{display:block;margin:20px 0 9px;font-size:16px}
-.auth-input{width:100%;height:43px;border:1px solid #ddd;border-radius:8px;padding:0 15px;font-size:15px;color:#202020;background:#fff}
-.auth-input:focus{outline:1px solid #65b54f;border-color:#65b54f}
-.auth-options{display:flex;justify-content:space-between;align-items:center;margin:25px 0}
-.auth-options a,.signup a{color:#59a94a}.remember{display:flex;gap:8px;align-items:center}
-.remember input{accent-color:#65b54f;width:20px;height:20px}
-.auth-submit{width:100%;height:42px;background:linear-gradient(90deg,#7abe58,#0b9e4b);color:white;border:0;border-radius:7px;font-size:13px;font-weight:bold}
-.or-row{display:flex;align-items:center;gap:15px;margin:28px 0;color:#888}
-.or-row:before,.or-row:after{content:"";height:1px;background:#ddd;flex:1}
-.google-btn{width:100%;height:42px;background:white;border:1px solid #4aa56b;border-radius:7px;font-weight:bold;color:#222}
-.google-g{font-size:19px;color:#4285f4;margin-right:12px}
-.signup{margin-top:28px;color:#666}
-.auth-message{display:none;background:#fff4e0;color:#79531a;padding:12px;border-radius:7px;font-size:13px;margin:12px 0}
-.account-choice{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:25px}
-.choice{padding:22px;border:1px solid #d8e5d9;border-radius:10px;background:#f9fff9;text-align:center}
-.choice h3{margin:0 0 12px;color:#1d3527}.choice p{font-size:13px;color:#65776a;line-height:1.5}
-.choice button{width:100%;background:linear-gradient(90deg,#7abe58,#0b9e4b);color:white;border:0;border-radius:7px;padding:12px;font-weight:bold}
-.terminal{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 72px)}
-.sidebar{background:#0b1829;border-right:1px solid var(--line);padding:15px}
-.sidebar button{width:100%;padding:14px;text-align:left;border:0;background:transparent;color:#afc0d2;border-radius:7px;margin:3px 0}
-.sidebar button:hover,.sidebar button.active{background:#19324a;color:#35d4a0}
-.sidebar-title{font-size:11px;color:#6e859c;padding:12px}
-.terminal-main{padding:22px;min-width:0}
-.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
-.page-head h1{font-size:25px;margin:0}
-.notice{padding:13px 16px;background:#182c40;border:1px solid #2b465e;border-radius:8px;color:#a7bdd2;font-size:12px;line-height:1.6;margin-bottom:18px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px}
-.stat small{display:block;color:var(--muted);margin-bottom:10px}.stat strong{font-size:22px}
-.content-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.7fr);gap:16px}
-.panel{margin-bottom:16px;min-width:0}.panel h3{margin-top:0}
-.chart-box{height:480px;border-radius:8px;overflow:hidden;background:#081321}
-.chart-box iframe{width:100%;height:100%;border:0}
-.order-input{width:100%;padding:12px;background:#071321;border:1px solid #30445c;border-radius:7px;color:white;margin:8px 0 15px}
-.trade-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.buy{background:#19b78c;color:#07151c;border:0;padding:13px;border-radius:7px;font-weight:bold}
-.sell{background:#e34e64;color:white;border:0;padding:13px;border-radius:7px;font-weight:bold}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:500px}
-td,th{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line);font-size:13px}
-th{color:var(--muted)}.badge{background:#21384e;color:#bcd3e8;padding:5px 9px;border-radius:20px;font-size:11px}
-.badge.green-badge{background:#143d30;color:#7be0b7}.badge.pending{background:#463922;color:#f5d38b}
-.empty{text-align:center;color:var(--muted);padding:28px}
-.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.profile-item{background:#091626;padding:15px;border:1px solid var(--line);border-radius:8px}
-.profile-item small{display:block;color:var(--muted);margin-bottom:8px}
-.funds-form{display:flex;gap:10px;flex-wrap:wrap}
-.funds-form input{flex:1;min-width:150px;padding:12px;border:1px solid var(--line);background:#071321;color:white;border-radius:7px}
-.funds-form button{background:var(--green);color:white;border:0;border-radius:7px;padding:12px 18px}
-@media(max-width:900px){.hero{grid-template-columns:1fr;padding:55px 6%}.hero h1{font-size:42px}.features{grid-template-columns:1fr}.terminal{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;gap:5px;border-bottom:1px solid var(--line)}.sidebar-title{display:none}.sidebar button{width:auto;white-space:nowrap}.stats{grid-template-columns:1fr 1fr}.content-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.topbar{padding:0 15px}.nav a:not(.nav-cta){display:none}.hero h1{font-size:36px}.section{padding:45px 6%}.terminal-main{padding:12px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.account-choice{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}}
+:root{
+--green:#087d45;
+--darkgreen:#075c35;
+--lime:#e7f6ed;
+--white:#fff;
+--bg:#f5f8f6;
+--text:#172b20;
+--muted:#758279;
+--border:#e1e9e3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{
+height:76px;background:#fff;border-bottom:1px solid var(--border);
+display:flex;align-items:center;justify-content:space-between;padding:0 6%;
+position:sticky;top:0;z-index:10
+}
+.logo{font-size:25px;font-weight:900;color:var(--green);letter-spacing:1px}
+.logo span{color:#1b2a21}
+nav{display:flex;gap:26px;align-items:center}
+nav a{text-decoration:none;color:#435248;font-size:14px}
+.btn{padding:12px 22px;border:0;border-radius:7px;font-weight:bold}
+.primary{background:var(--green);color:white}
+.primary:hover{background:var(--darkgreen)}
+.outline{background:white;border:1px solid var(--green);color:var(--green)}
+.hero{padding:90px 7%;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;background:linear-gradient(120deg,#fff 65%,#e8f7ed)}
+.tag{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:54px;line-height:1.12;margin:20px 0}
+.hero h1 span{color:var(--green)}
+.hero p{font-size:17px;color:var(--muted);line-height:1.8;max-width:550px}
+.actions{display:flex;gap:14px;margin-top:30px}
+.hero-card{background:#fff;border:1px solid var(--border);padding:26px;border-radius:18px;box-shadow:0 20px 60px #174e2c12}
+.market-row{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--border)}
+.market-row:last-child{border:0}
+.up{color:var(--green);font-weight:bold}
+section{padding:70px 7%}
+.section-title{text-align:center;font-size:32px;margin-bottom:15px}
+.section-desc{text-align:center;color:var(--muted);margin-bottom:35px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:#fff;border:1px solid var(--border);padding:28px;border-radius:12px}
+.feature h3{margin:15px 0}
+.feature p{color:var(--muted);line-height:1.6}
+footer{padding:30px 7%;background:#fff;border-top:1px solid var(--border);color:var(--muted)}
+.page{display:none;padding:35px 5%;min-height:80vh}
+.page.active{display:block}
+.auth-box{max-width:470px;margin:40px auto;background:#fff;padding:35px;border-radius:14px;border:1px solid var(--border)}
+.auth-box h2{margin-bottom:10px}
+.auth-box p{color:var(--muted);margin-bottom:25px}
+label{display:block;font-size:13px;font-weight:bold;margin:16px 0 8px}
+input,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:7px;background:#fff}
+.auth-box button{width:100%;margin-top:20px}
+.small{text-align:center;margin-top:18px;color:var(--muted);font-size:14px}
+.small a{color:var(--green);cursor:pointer}
+.terminal{display:grid;grid-template-columns:240px 1fr;gap:20px}
+.sidebar,.panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}
+.sidebar button{width:100%;text-align:left;padding:14px;border:0;background:white;border-radius:7px;margin:4px 0;color:#425248}
+.sidebar button:hover{background:var(--lime);color:var(--green)}
+.account-summary{display:flex;gap:25px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:#fff;border:1px solid var(--border);padding:18px 25px;border-radius:10px;min-width:160px}
+.stat small{color:var(--muted)}
+.stat h2{margin-top:10px}
+.chart-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.chart-top select{width:auto}
+#chart{height:430px;width:100%}
+.trading-grid{display:grid;grid-template-columns:1fr 270px;gap:20px}
+.order-box button{width:48%;padding:12px;border:0;color:#fff;border-radius:6px}
+.buy{background:#0a9a58}.sell{background:#d9534f}
+.portal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.portal-item{background:white;border:1px solid var(--border);padding:25px;border-radius:10px;text-align:left}
+.portal-item:hover{border-color:var(--green)}
+.notice{background:#fff7df;padding:15px;border-radius:8px;color:#805e12;margin:15px 0;font-size:13px}
+@media(max-width:800px){
+nav a{display:none}
+.hero{grid-template-columns:1fr;padding:55px 6%}
+.hero h1{font-size:39px}
+.features,.portal-grid{grid-template-columns:1fr}
+.terminal,.trading-grid{grid-template-columns:1fr}
+.sidebar{display:flex;overflow:auto;gap:5px}
+.sidebar button{white-space:nowrap;width:auto}
+#chart{height:350px}
+section{padding:50px 6%}
+}
 </style>
 </head>
 <body>
 
-<header class="topbar">
-<a class="brand" href="#" onclick="showView('home');return false">VANTAGE <span>FX</span></a>
-<nav class="nav">
-<a href="#" onclick="showView('home');return false">Home</a>
-<a href="#" onclick="showView('accountChoice');return false">Trading Accounts</a>
-<a href="#" onclick="showView('login');return false">Login</a>
-<a class="btn" href="#" onclick="showView('accountChoice');return false">Open Account</a>
+<header>
+<div class="logo">VANTAGE <span>FX</span></div>
+<nav>
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#markets">Markets</a>
+<a href="#platform">Platform</a>
+<button class="btn outline" onclick="showPage('login')">Login</button>
+<button class="btn primary" onclick="showPage('terminal')">Demo Trade</button>
 </nav>
 </header>
 
-<section id="home" class="view active">
+<div id="home" class="page active" style="padding:0">
 <div class="hero">
 <div>
-<div style="color:#70bd55;font-size:12px;font-weight:bold;letter-spacing:2px">GLOBAL MARKETS • TRADING PLATFORM</div>
-<h1>Discover a smarter way to <span>trade</span></h1>
-<p>Explore the global currency markets with VANTAGE FX. Access market charts, trading tools and account services through a modern trading workspace.</p>
-<div class="hero-actions">
-<button class="btn" onclick="showView('accountChoice')">Open Account</button>
-<button class="btn2" onclick="showView('login')">Login</button>
+<div class="tag">GLOBAL FINANCIAL MARKETS</div>
+<h1>Trade the world<br>with <span>confidence</span></h1>
+<p>Discover global forex and commodity markets through a modern trading platform built for clarity, speed and flexibility.</p>
+<div class="actions">
+<button class="btn primary" onclick="showPage('terminal')">Start Demo Trading →</button>
+<button class="btn outline" onclick="showPage('login')">Client Login</button>
 </div>
-<p style="font-size:12px">Demo trading and real account services are separate. Real trading requires a connected broker and backend.</p>
+<p style="font-size:12px;margin-top:20px">Demo trading is simulated and does not involve real funds</p>
 </div>
-<div class="market-card">
-<h3>Market Watch <span id="homeFeedStatus" class="badge">Connecting…</span></h3>
-<div id="homeMarketRows"></div>
-<p style="font-size:11px;color:var(--muted)" id="homeMarketTime">Fetching market quotes…</p>
+<div class="hero-card">
+<h3>Market Overview</h3>
+<p style="font-size:13px;margin:8px 0 15px">Live market data preview</p>
+<div class="market-row"><b>EUR/USD</b><span id="eur">1.08500</span><span class="up">Forex</span></div>
+<div class="market-row"><b>GBP/USD</b><span id="gbp">1.27000</span><span class="up">Forex</span></div>
+<div class="market-row"><b>USD/JPY</b><span id="jpy">150.200</span><span class="up">Forex</span></div>
+<div class="market-row"><b>XAU/USD</b><span id="gold">2,650.00</span><span class="up">Gold</span></div>
+<div class="market-row"><b>BTC/USD</b><span>Market data varies</span><span>Crypto</span></div>
 </div>
 </div>
-<div class="section">
-<h2>Trade with the tools you need</h2>
+
+<section id="markets">
+<h2 class="section-title">Explore Global Markets</h2>
+<p class="section-desc">Access a range of financial markets from one platform</p>
 <div class="features">
-<div class="feature"><h3>Demo Trading</h3><p>Practice with virtual funds and explore the trading terminal without risking real money.</p></div>
-<div class="feature"><h3>Real Trading Account</h3><p>Access your actual account balance and deposits when connected to a broker backend.</p></div>
-<div class="feature"><h3>Market Charts</h3><p>Use interactive TradingView charts, market watch, positions and trade history.</p></div>
+<div class="feature"><h3>🌐 Forex</h3><p>Explore major, minor and selected exotic currency pairs.</p></div>
+<div class="feature"><h3>🥇 Commodities</h3><p>Follow gold, silver and other commodity market prices.</p></div>
+<div class="feature"><h3>📊 Market Charts</h3><p>View price movements and technical market charts.</p></div>
+</div>
+</section>
+
+<section id="platform" style="background:#eaf6ee">
+<h2 class="section-title">A Modern Trading Experience</h2>
+<p class="section-desc">Designed for a clear and accessible trading workflow</p>
+<div class="features">
+<div class="feature"><h3>Real-time Market Data</h3><p>Market data integration can provide current prices and chart updates.</p></div>
+<div class="feature"><h3>Client Portal</h3><p>Access profile details, account information and account services.</p></div>
+<div class="feature"><h3>Demo Account</h3><p>Practice using a simulated account before considering real-money trading.</p></div>
+</div>
+<div style="text-align:center;margin-top:35px">
+<button class="btn primary" onclick="showPage('register')">Create Account</button>
+</div>
+</section>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page">
+<div class="auth-box">
+<h2>Welcome Back</h2>
+<p>Sign in to your VANTAGE FX client account</p>
+<label>Email or Client ID</label>
+<input id="loginId" placeholder="Enter email or client ID">
+<label>Password</label>
+<input id="loginPass" type="password" placeholder="Enter password">
+<button class="btn primary" onclick="loginUser()">Login to Account</button>
+<div class="small">Don't have an account? <a onclick="showPage('register')">Create New Account</a></div>
+<div class="small"><a onclick="showPage('home')">← Back to Home</a></div>
 </div>
 </div>
-<div class="footer">VANTAGE FX • Global Markets</div>
-</section>
 
-<section id="accountChoice" class="view">
-<div class="auth-screen"><div class="auth-card">
-<div class="auth-logo">VANTAGE <span>FX</span></div><div class="auth-title">Choose Your Account</div>
-<div class="account-choice">
-<div class="choice"><h3>Demo Account</h3><p>Practice trading with virtual funds. Add virtual balance from your dashboard.</p><button onclick="chooseAccount('demo')">DEMO LOGIN</button></div>
-<div class="choice"><h3>Real Account</h3><p>Login to your real trading account. Account balance comes from the secure backend.</p><button onclick="chooseAccount('real')">REAL LOGIN</button></div>
+<!-- REGISTRATION -->
+<div id="register" class="page">
+<div class="auth-box">
+<h2>Create Your Account</h2>
+<p>Register for a VANTAGE FX client account</p>
+<label>Full Name *</label>
+<input id="regName" required placeholder="Full legal name">
+<label>Email Address</label>
+<input id="regEmail" type="email" placeholder="name@example.com">
+<label>Contact Number</label>
+<input id="regPhone" type="tel" placeholder="+ country code and number">
+<label>Country *</label>
+<select id="regCountry">
+<option value="">Select country</option>
+<option>India</option><option>Nepal</option><option>United Arab Emirates</option>
+<option>United Kingdom</option><option>United States</option><option>Canada</option>
+<option>Australia</option><option>Singapore</option><option>Other</option>
+</select>
+<label>Referral Number (Optional)</label>
+<input id="referral" placeholder="Referral code">
+<label>Password *</label>
+<input id="regPass" type="password" placeholder="Create a password">
+<label>OTP Verification</label>
+<input id="otp" placeholder="OTP code">
+<button class="btn outline" onclick="sendOtp()">Send Verification OTP</button>
+<button class="btn primary" onclick="registerUser()">Create Account</button>
+<div class="notice">OTP verification and secure account creation require backend integration. This prototype does not send a real OTP.</div>
+<div class="small">Already registered? <a onclick="showPage('login')">Login</a></div>
 </div>
-<div class="signup">Already have an account? <a href="#" onclick="showView('login');return false">Log in</a></div>
-<div class="signup"><a href="#" onclick="showView('register');return false">Create a new account</a></div>
-</div></div>
-</section>
+</div>
 
-<section id="login" class="view">
-<div class="auth-screen"><div class="auth-card">
-<div class="auth-logo">VANTAGE <span>FX</span></div><div class="auth-title" id="loginHeading">LOG IN</div>
-<div id="loginMessage" class="auth-message"></div>
-<form onsubmit="loginUser(event)">
-<label class="auth-label">Email</label><input class="auth-input" id="loginEmail" type="email" required placeholder="Enter your Email" autocomplete="email">
-<label class="auth-label">Password</label><input class="auth-input" id="loginPassword" type="password" required placeholder="Enter your Password" autocomplete="current-password">
-<div class="auth-options"><label class="remember"><input type="checkbox" id="rememberMe"> Remember me</label><a href="#" onclick="forgotPassword();return false">Forgot your Password</a></div>
-<button class="auth-submit" type="submit">LOGIN</button>
-</form>
-<div class="or-row">or</div><button class="google-btn" onclick="googleLogin()"><span class="google-g">G</span> CONTINUE WITH GOOGLE</button>
-<div class="signup">Don't have an account? <a href="#" onclick="showView('register');return false">Sign up</a></div>
-<div class="signup"><a href="#" onclick="showView('accountChoice');return false">← Choose Demo or Real Account</a></div>
-</div></div>
-</section>
-
-<section id="register" class="view">
-<div class="auth-screen"><div class="auth-card">
-<div class="auth-logo">VANTAGE <span>FX</span></div><div class="auth-title">CREATE ACCOUNT</div>
-<div id="registerMessage" class="auth-message"></div>
-<form onsubmit="registerUser(event)">
-<label class="auth-label">Full Name</label><input class="auth-input" id="regName" required placeholder="Enter your full name">
-<label class="auth-label">Email</label><input class="auth-input" id="regEmail" type="email" required placeholder="Enter your Email">
-<label class="auth-label">Phone Number</label><input class="auth-input" id="regPhone" type="tel" required placeholder="Enter your phone number">
-<label class="auth-label">Country</label><select class="auth-input" id="regCountry" required><option value="">Choose your country</option><option>India</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Nepal</option><option>Australia</option><option>Other</option></select>
-<label class="auth-label">Password</label><input class="auth-input" id="regPassword" type="password" required minlength="8" placeholder="Create password">
-<label class="auth-label">Account Type</label><select class="auth-input" id="regType"><option value="demo">Demo Account</option><option value="real">Real Account</option></select>
-<button class="auth-submit" style="margin-top:25px" type="submit">SIGN UP</button>
-</form>
-<div class="signup">Already have an account? <a href="#" onclick="showView('login');return false">Log in</a></div>
-</div></div>
-</section>
-
-<section id="terminal" class="view">
+<!-- TRADING TERMINAL -->
+<div id="terminal" class="page">
+<h2 style="margin-bottom:25px">Trading Terminal</h2>
+<div class="account-summary">
+<div class="stat"><small>Account Type</small><h2>Demo</h2></div>
+<div class="stat"><small>Client</small><h2 id="clientName">Demo Trader</h2></div>
+<div class="stat"><small>Demo Balance</small><h2 id="balance">$10,000.00</h2></div>
+<div class="stat"><small>Account ID</small><h2 id="clientId">DEMO-10001</h2></div>
+</div>
 <div class="terminal">
-<aside class="sidebar">
-<div class="sidebar-title">TRADING WORKSPACE</div>
-<button class="active" onclick="terminalPage('trade',this)">Trading</button>
-<button onclick="terminalPage('markets',this)">Markets</button>
-<button onclick="terminalPage('positions',this)">Open Positions</button>
-<button onclick="terminalPage('history',this)">Trade History</button>
-<div class="sidebar-title">MY ACCOUNT</div>
-<button onclick="terminalPage('dashboard',this)">Dashboard</button>
-<button onclick="terminalPage('funds',this)">Account Funds</button>
-<button onclick="terminalPage('kyc',this)">KYC Verification</button>
-<button onclick="terminalPage('support',this)">Support</button>
-<button onclick="logout()">Log Out</button>
-</aside>
-<div class="terminal-main">
-<div class="page-head"><h1>Welcome, <span id="welcomeName">Trader</span></h1><span id="accountBadge" class="badge">Demo Account</span></div>
-<div class="notice" id="accountNotice">Demo funds are virtual. Real balances come from the backend.</div>
-<div class="stats">
-<div class="stat"><small>Account Balance</small><strong id="balance">$10,000.00</strong></div>
-<div class="stat"><small>Equity</small><strong id="equity">$10,000.00</strong></div>
-<div class="stat"><small>Open Positions</small><strong id="openCount">0</strong></div>
-<div class="stat"><small>Account Type</small><strong id="accountTypeText">Demo</strong></div>
+<div class="sidebar">
+<button onclick="showPage('terminal')">📈 Trading Terminal</button>
+<button onclick="showPage('portal')">👤 My Profile</button>
+<button onclick="showPage('portal')">📜 Trade History</button>
+<button onclick="showPage('portal')">💳 Deposit History</button>
+<button onclick="showPage('portal')">💸 Withdrawal History</button>
+<button onclick="showPage('portal')">🪪 Verification</button>
+<button onclick="showPage('portal')">🤖 AI Assistance</button>
+<button onclick="showPage('portal')">🎧 Customer Support</button>
+<button onclick="showPage('login')">Logout</button>
 </div>
-
-<div id="trade" class="terminal-page">
-<div class="content-grid">
-<div class="panel"><h3>Market Chart</h3>
-<select id="chartPair" class="order-input" onchange="drawChart()">
-<option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>USD/INR</option><option>EUR/INR</option><option>GBP/INR</option><option>Gold XAU/USD</option><option>Silver XAG/USD</option>
+<div>
+<div class="panel">
+<div class="chart-top">
+<h3>Market Chart</h3>
+<select id="pair" onchange="changePair()">
+<option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option>
+<option>AUDUSD</option><option>USDCAD</option><option>USDCHF</option>
+<option>NZDUSD</option><option>XAUUSD</option><option>XAGUSD</option>
+<option>BTCUSD</option><option>ETHUSD</option>
 </select>
-<div id="tvChart" class="chart-box"></div>
-</div>
-<div class="panel"><h3>Order Ticket</h3>
-<label>Instrument</label><select id="orderPair" class="order-input" onchange="chartPair.value=this.value;drawChart()">
-<option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>USD/INR</option><option>EUR/INR</option><option>GBP/INR</option><option>Gold XAU/USD</option><option>Silver XAG/USD</option>
+<select id="interval">
+<option>1m</option><option>5m</option><option>15m</option>
+<option>1H</option><option>4H</option><option>1D</option>
 </select>
-<label>Volume (Lots)</label><input id="orderLots" class="order-input" type="number" value="0.10" min="0.01" step="0.01">
-<div class="trade-buttons"><button class="buy" onclick="placeOrder('BUY')">BUY</button><button class="sell" onclick="placeOrder('SELL')">SELL</button></div>
-<p style="font-size:11px;color:var(--muted);line-height:1.6">Demo orders are simulated locally and do not execute with a broker.</p>
+</div>
+<div id="chart"></div>
+<div class="notice">Chart data is provided by a third-party public chart feed. It is not broker-executable market data.</div>
+</div>
+<div class="panel order-box" style="margin-top:20px">
+<h3>Demo Order Ticket</h3>
+<label>Volume</label>
+<select id="volume"><option>0.01</option><option>0.10</option><option>1.00</option></select>
+<label>Order Type</label>
+<select><option>Market Order</option><option>Limit Order (UI only)</option></select>
+<div style="display:flex;justify-content:space-between;margin-top:20px">
+<button class="buy" onclick="demoOrder('BUY')">BUY</button>
+<button class="sell" onclick="demoOrder('SELL')">SELL</button>
+</div>
+<p id="orderMsg" style="margin-top:15px;color:var(--muted)"></p>
+<div class="notice">Orders here are demo UI simulations only. They are not sent to a broker and do not represent real trade execution.</div>
 </div>
 </div>
-<div class="panel"><h3>Open Positions</h3><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Status</th><th>Action</th></tr></thead><tbody id="positionRows"></tbody></table></div><div id="positionEmpty" class="empty">No open positions</div></div>
+</div>
 </div>
 
-<div id="markets" class="terminal-page hidden"><div class="panel"><h3>Market Watch <span id="feedStatus" class="badge">Connecting…</span></h3><div class="table-wrap"><table><thead><tr><th>Instrument</th><th>Bid</th><th>Ask</th><th>Change</th><th>Market</th><th>Action</th></tr></thead><tbody id="marketRows"></tbody></table></div><p id="marketTime" style="font-size:11px;color:var(--muted)">Loading live market feed…</p><p style="font-size:11px;color:var(--muted)">Indicative third-party quotes. Not broker execution prices.</p></div></div>
+<!-- CLIENT PORTAL -->
+<div id="portal" class="page">
+<h2 style="margin-bottom:10px">Client Portal</h2>
+<p style="color:var(--muted);margin-bottom:30px">Manage your account and access client services</p>
+<div class="account-summary">
+<div class="stat"><small>Client Name</small><h2 id="portalName">Demo Trader</h2></div>
+<div class="stat"><small>Client ID</small><h2 id="portalId">DEMO-10001</h2></div>
+<div class="stat"><small>Account Balance</small><h2 id="portalBalance">$10,000</h2></div>
+</div>
+<div class="portal-grid">
+<button class="portal-item" onclick="portalMessage('Trade History')"><h3>📜 Trade History</h3><p>Review previous demo trades</p></button>
+<button class="portal-item" onclick="portalMessage('Withdrawal History')"><h3>💸 Withdrawal History</h3><p>View withdrawal request status</p></button>
+<button class="portal-item" onclick="portalMessage('Deposit History')"><h3>💳 Deposit History</h3><p>View deposits and transaction status</p></button>
+<button class="portal-item" onclick="portalMessage('Real Name Verification')"><h3>🪪 Real Name Verification</h3><p>Identity verification and KYC</p></button>
+<button class="portal-item" onclick="portalMessage('Customer Support')"><h3>🎧 Customer Support</h3><p>Contact the support team</p></button>
+<button class="portal-item" onclick="portalMessage('AI Assistance')"><h3>🤖 AI Assistance</h3><p>Platform and account assistance</p></button>
+<button class="portal-item" onclick="portalMessage('Deposit')"><h3>＋ Deposit</h3><p>Deposit service availability</p></button>
+<button class="portal-item" onclick="portalMessage('Withdrawal')"><h3>↗ Withdrawal</h3><p>Withdrawal service availability</p></button>
+<button class="portal-item" onclick="portalMessage('Profile Settings')"><h3>⚙ Profile Settings</h3><p>Account information and settings</p></button>
+</div>
+<p id="portalMessage" style="margin-top:25px;color:var(--green)"></p>
+<button class="btn primary" style="margin-top:25px" onclick="showPage('terminal')">Back to Trading Terminal</button>
+</div>
 
-<div id="positions" class="terminal-page hidden"><div class="panel"><h3>Open Positions</h3><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Status</th><th>Action</th></tr></thead><tbody id="positionRows2"></tbody></table></div></div></div>
-
-<div id="history" class="terminal-page hidden"><div class="panel"><h3>Trade History</h3><div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Pair</th><th>Side</th><th>Lots</th><th>Result</th><th>Closed</th></tr></thead><tbody id="historyRows"></tbody></table></div><div id="historyEmpty" class="empty">No closed trades yet</div></div></div>
-
-<div id="dashboard" class="terminal-page hidden"><div class="panel"><h3>My Account</h3><div class="profile-grid">
-<div class="profile-item"><small>Name</small><strong id="profileName">—</strong></div>
-<div class="profile-item"><small>Email</small><strong id="profileEmail">—</strong></div>
-<div class="profile-item"><small>Phone</small><strong id="profilePhone">—</strong></div>
-<div class="profile-item"><small>Country</small><strong id="profileCountry">—</strong></div>
-<div class="profile-item"><small>Account Type</small><strong id="profileType">—</strong></div>
-<div class="profile-item"><small>Account Status</small><strong id="profileStatus">—</strong></div>
-</div></div></div>
-
-<div id="funds" class="terminal-page hidden"><div class="panel"><h3>Demo Account Funds</h3><p style="color:var(--muted)">Virtual funds only.</p>
-<div id="demoFundsForm" class="funds-form"><input id="addFundsAmount" type="number" min="1" max="10000000" step="1" placeholder="Amount to add in USD"><button onclick="addDemoFunds()">Add Virtual Funds</button></div>
-<div id="realFundsInfo" class="notice hidden">Real account funds cannot be added from this page. Balance comes from backend/broker records.</div>
-</div><div class="panel"><h3>Real Account Deposits</h3><p style="color:var(--muted);line-height:1.7">Real deposits and withdrawals require a broker and secure payment integration. This website does not change real balances.</p></div></div>
-
-<div id="kyc" class="terminal-page hidden"><div class="panel"><h3>KYC Verification</h3><p style="color:var(--muted)">Identity verification service is not connected yet.</p><span class="badge pending">Pending Verification</span></div></div>
-<div id="support" class="terminal-page hidden"><div class="panel"><h3>Support</h3><p style="color:var(--muted)">Support service is not connected yet.</p><label>Message</label><input class="order-input" id="supportMsg" placeholder="Enter your support request"><button class="btn" onclick="sendSupport()">Send Request</button></div></div>
-</div></div>
-</section>
+<footer>
+<div class="logo">VANTAGE <span>FX</span></div>
+<p style="margin-top:12px">Global Markets · Forex · Commodities</p>
+<p style="margin-top:15px;font-size:12px">Trading involves risk. This frontend demo is not a live broker or financial service. Live trading, account services, verification and payment functionality require appropriate integrations and regulatory compliance.</p>
+</footer>
 
 <script>
-const BACKEND_URL="https://vantage-fx-backend.netlify.app/api";
-const MARKET_API="https://biquote.io/api/latest";
+let balance=10000;
+let demoUser={name:"Demo Trader",id:"DEMO-10001"};
+let chart,series;
 
-let currentUser=null,accountType="demo",demoBalance=10000,demoOrders=[],demoHistory=[],nextTicket=500001;
-let authToken=null;
-
-const marketSymbols=[
-{pair:"EUR/USD",symbol:"EURUSD"},
-{pair:"GBP/USD",symbol:"GBPUSD"},
-{pair:"USD/JPY",symbol:"USDJPY"},
-{pair:"AUD/USD",symbol:"AUDUSD"},
-{pair:"USD/CHF",symbol:"USDCHF"},
-{pair:"USD/CAD",symbol:"USDCAD"},
-{pair:"NZD/USD",symbol:"NZDUSD"},
-{pair:"USD/INR",symbol:"USDINR"},
-{pair:"EUR/INR",symbol:"EURINR"},
-{pair:"GBP/INR",symbol:"GBPINR"},
-{pair:"Gold XAU/USD",symbol:"XAUUSD"},
-{pair:"Silver XAG/USD",symbol:"XAGUSD"}
-];
-
-let pairs=[];
-
-function showView(id){
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- if(document.getElementById(id))document.getElementById(id).classList.add("active");
- if(location.hash!=="#"+id)history.pushState(null,"","#"+id);
- window.scrollTo(0,0);
- if(id==="terminal")setupTerminal();
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+if(id==="terminal")setTimeout(initChart,100);
 }
-window.addEventListener("popstate",()=>{
- let id=location.hash.substring(1)||"home";
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- if(document.getElementById(id))document.getElementById(id).classList.add("active");
- if(id==="terminal")setupTerminal();
+
+function sendOtp(){
+const email=document.getElementById("regEmail").value.trim();
+const phone=document.getElementById("regPhone").value.trim();
+if(!email&&!phone){alert("Enter your email or contact number first");return}
+alert("OTP sending needs an email/SMS backend service. This frontend demo does not send a real OTP.");
+}
+
+function registerUser(){
+let name=document.getElementById("regName").value.trim();
+let email=document.getElementById("regEmail").value.trim();
+let phone=document.getElementById("regPhone").value.trim();
+let country=document.getElementById("regCountry").value;
+let pass=document.getElementById("regPass").value;
+if(!name||(!email&&!phone)||!country||!pass){
+alert("Please fill Name, Email or Contact, Country and Password");
+return;
+}
+alert("Registration UI completed. Secure account creation and OTP verification must be connected to the backend before this can create a real account.");
+}
+
+function loginUser(){
+const email=document.getElementById("loginId").value.trim();
+const pass=document.getElementById("loginPass").value;
+if(!email||!pass){alert("Enter your login details");return}
+alert("Login UI ready. Actual login needs the backend API.");
+}
+
+function initChart(){
+const el=document.getElementById("chart");
+if(!el||!window.LightweightCharts)return;
+el.innerHTML="";
+chart=LightweightCharts.createChart(el,{
+width:el.clientWidth,height:430,
+layout:{background:{color:"#ffffff"},textColor:"#526157"},
+grid:{vertLines:{color:"#edf1ee"},horzLines:{color:"#edf1ee"}},
+rightPriceScale:{borderColor:"#dce5de"},
+timeScale:{borderColor:"#dce5de",timeVisible:true},
 });
-
-function chooseAccount(type){
- accountType=type;
- document.getElementById("loginHeading").textContent=type==="demo"?"DEMO ACCOUNT LOG IN":"REAL ACCOUNT LOG IN";
- showView("login");
-}
-function message(id,text){
- let el=document.getElementById(id);
- el.textContent=text;el.style.display="block";
-}
-function hideMessage(id){
- let el=document.getElementById(id);
- el.textContent="";el.style.display="none";
-}
-
-async function registerUser(e){
- e.preventDefault();hideMessage("registerMessage");
- const name=document.getElementById("regName").value.trim();
- const email=document.getElementById("regEmail").value.trim().toLowerCase();
- const phone=document.getElementById("regPhone").value.trim();
- const country=document.getElementById("regCountry").value;
- const password=document.getElementById("regPassword").value;
- const type=document.getElementById("regType").value;
- try{
-  const response=await fetch(BACKEND_URL+"/auth/register",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({name,email,password,accountType:type,phone,country})
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok){
-   message("registerMessage",data.message||data.error||"Registration failed. Please check your details.");
-   return;
-  }
-  accountType=type;
-  message("registerMessage","Account created successfully. Please log in.");
-  document.getElementById("loginEmail").value=email;
-  setTimeout(()=>showView("login"),1400);
- }catch(err){
-  message("registerMessage","Could not connect to backend. Please try again.");
- }
-}
-
-async function loginUser(e){
- e.preventDefault();hideMessage("loginMessage");
- const email=document.getElementById("loginEmail").value.trim().toLowerCase();
- const password=document.getElementById("loginPassword").value;
- try{
-  const response=await fetch(BACKEND_URL+"/auth/login",{
-   method:"POST",headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({email,password,accountType})
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok){
-   message("loginMessage",data.message||data.error||"Login failed. Check your email and password.");
-   return;
-  }
-  if(!data.token){
-   message("loginMessage","Login succeeded but no authentication token was returned.");
-   return;
-  }
-  authToken=data.token;
-  currentUser=data.user||data.account||{name:email.split("@")[0],email};
-  sessionStorage.setItem("vfxToken",authToken);
-  sessionStorage.setItem("vfxAccountType",accountType);
-  sessionStorage.setItem("vfxUser",JSON.stringify(currentUser));
-  await loadRealBalance();
-  showView("terminal");
- }catch(err){
-  message("loginMessage","Backend connection failed. Please check your connection and try again.");
- }
-}
-
-function forgotPassword(){
- message("loginMessage","Password reset is not configured yet. Please contact support.");
-}
-function googleLogin(){
- alert("Google login requires OAuth setup on your backend.");
-}
-
-async function loadRealBalance(){
- if(!authToken)authToken=sessionStorage.getItem("vfxToken");
- if(!authToken)return;
- try{
-  const response=await fetch(BACKEND_URL+"/account/balance",{
-   headers:{"Authorization":"Bearer "+authToken}
-  });
-  const data=await response.json().catch(()=>({}));
-  if(response.ok){
-   demoBalance=Number(data.balance??data.account?.balance??0);
-   updateStats();
-  }
- }catch(e){console.error("Balance fetch failed",e);}
-}
-
-async function addDemoFunds(){
- if(accountType!=="demo"){
-  alert("Virtual top-ups are only available for Demo Accounts.");return;
- }
- const amount=Number(document.getElementById("addFundsAmount").value);
- if(!amount||amount<1||amount>10000000){
-  alert("Enter a valid amount between $1 and $10,000,000.");return;
- }
- try{
-  const response=await fetch(BACKEND_URL+"/account/demo/add-funds",{
-   method:"POST",
-   headers:{"Content-Type":"application/json","Authorization":"Bearer "+authToken},
-   body:JSON.stringify({amount})
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok){
-   alert(data.message||data.error||"Could not add demo funds.");return;
-  }
-  demoBalance=Number(data.balance??data.newBalance??demoBalance+amount);
-  document.getElementById("addFundsAmount").value="";
-  updateStats();
-  alert("$"+amount.toLocaleString()+" virtual funds added.");
- }catch(e){
-  alert("Could not connect to backend to add virtual funds.");
- }
-}
-
-function setupTerminal(){
- if(!currentUser){
-  currentUser=JSON.parse(sessionStorage.getItem("vfxUser")||"null");
-  accountType=sessionStorage.getItem("vfxAccountType")||"demo";
-  authToken=sessionStorage.getItem("vfxToken");
- }
- if(currentUser){
-  document.getElementById("welcomeName").textContent=currentUser.name||"Trader";
-  document.getElementById("profileName").textContent=currentUser.name||"—";
-  document.getElementById("profileEmail").textContent=currentUser.email||"—";
-  document.getElementById("profilePhone").textContent=currentUser.phone||"—";
-  document.getElementById("profileCountry").textContent=currentUser.country||"—";
-  document.getElementById("profileType").textContent=accountType==="demo"?"Demo Account":"Real Account";
-  document.getElementById("profileStatus").textContent=currentUser.status||"Registered";
- }
- document.getElementById("accountBadge").textContent=accountType==="demo"?"Demo Account":"Real Account";
- document.getElementById("accountTypeText").textContent=accountType==="demo"?"Demo":"Real";
- document.getElementById("demoFundsForm").classList.toggle("hidden",accountType!=="demo");
- document.getElementById("realFundsInfo").classList.toggle("hidden",accountType!=="real");
- document.getElementById("accountNotice").textContent=accountType==="demo"?
- "Demo funds are virtual. Top-ups are handled by the backend. Demo orders are simulated.":
- "Real account balance comes from the backend. This website cannot manually change real balances.";
- updateStats();renderOrders();renderMarkets();renderHistory();drawChart();
- if(accountType==="real")loadRealBalance();
-}
-
-function terminalPage(id,btn){
- document.querySelectorAll(".terminal-page").forEach(p=>p.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
-}
-
-const tvSymbols={
-"EUR/USD":"FX:EURUSD","GBP/USD":"FX:GBPUSD","USD/JPY":"FX:USDJPY",
-"AUD/USD":"FX:AUDUSD","USD/CHF":"FX:USDCHF","USD/CAD":"FX:USDCAD",
-"NZD/USD":"FX:NZDUSD","USD/INR":"FX_IDC:USDINR","EUR/INR":"FX_IDC:EURINR",
-"GBP/INR":"FX_IDC:GBPINR","Gold XAU/USD":"OANDA:XAUUSD","Silver XAG/USD":"OANDA:XAGUSD"
-};
-
-function drawChart(){
- const pair=document.getElementById("chartPair").value;
- const host=document.getElementById("tvChart");
- if(!host)return;
- host.innerHTML="";
- const iframe=document.createElement("iframe");
- iframe.title="VANTAGE FX Interactive Market Chart";
- iframe.src="https://www.tradingview.com/widgetembed/?symbol="+
- encodeURIComponent(tvSymbols[pair]||"FX:EURUSD")+
- "&interval=15&theme=dark&style=1&toolbarbg=07111f&withdateranges=1&hideideas=1&symboledit=1&saveimage=1&locale=en";
- iframe.allowFullscreen=true;iframe.loading="lazy";host.appendChild(iframe);
-}
-
-async function loadLiveMarkets(){
- const status=document.getElementById("feedStatus");
- const homeStatus=document.getElementById("homeFeedStatus");
- if(status)status.textContent="Loading…";
- if(homeStatus)homeStatus.textContent="Loading…";
- try{
-  const url=MARKET_API+"?"+marketSymbols.map(x=>"symbols="+encodeURIComponent(x.symbol)).join("&");
-  const response=await fetch(url);
-  if(!response.ok)throw new Error("Market API returned "+response.status);
-  const data=await response.json();
-
-  pairs=marketSymbols.map(item=>{
-   const q=data[item.symbol]||{};
-   return {
-    pair:item.pair,
-    symbol:item.symbol,
-    bid:q.bid,
-    ask:q.ask,
-    change:q.dayDiffPercent,
-    marketState:q.marketState||"unknown",
-    stale:q.stale||false,
-    quoteAgeSeconds:q.quoteAgeSeconds
-   };
-  }).filter(p=>p.bid!=null&&p.ask!=null);
-
-  renderMarkets();
-  renderHomeMarkets();
-
-  const time=new Date().toLocaleTimeString();
-  const label=pairs.length?"Feed updated "+time:"No quotes available";
-  if(status)status.textContent=pairs.length?"Live Feed":"Unavailable";
-  if(homeStatus)homeStatus.textContent=pairs.length?"Market Feed":"Unavailable";
-  const mt=document.getElementById("marketTime");
-  const ht=document.getElementById("homeMarketTime");
-  if(mt)mt.textContent=label+" • Indicative data";
-  if(ht)ht.textContent=label+" • Indicative data";
- }catch(error){
-  console.error("Live market feed error:",error);
-  if(status)status.textContent="Feed Error";
-  if(homeStatus)homeStatus.textContent="Feed Error";
-  const mt=document.getElementById("marketTime");
-  const ht=document.getElementById("homeMarketTime");
-  if(mt)mt.textContent="Could not load live quotes. Please retry later.";
-  if(ht)ht.textContent="Could not load market quotes.";
- }
-}
-
-function renderHomeMarkets(){
- const host=document.getElementById("homeMarketRows");
- if(!host)return;
- host.innerHTML=pairs.slice(0,6).map(p=>
- `<div class="market-row"><span>${p.pair}</span><b class="${Number(p.change)>=0?'green':'red'}">${Number(p.bid).toFixed(p.pair.includes('JPY')||p.pair.includes('INR')?3:5)}</b></div>`
- ).join("");
-}
-
-function renderMarkets(){
- const host=document.getElementById("marketRows");
- if(!host)return;
- host.innerHTML=pairs.map(p=>
- `<tr>
- <td><b>${p.pair}</b></td>
- <td>${Number(p.bid).toFixed(p.pair.includes('JPY')||p.pair.includes('INR')?3:5)}</td>
- <td>${Number(p.ask).toFixed(p.pair.includes('JPY')||p.pair.includes('INR')?3:5)}</td>
- <td class="${Number(p.change)>=0?'green':'red'}">${p.change==null?'—':Number(p.change).toFixed(2)+'%'}</td>
- <td>${p.marketState==="closed"?"Closed":p.stale?"Last Quote":"Open"}</td>
- <td><button class="btn2" onclick="selectPair('${p.pair}')">Trade</button></td>
- </tr>`).join("");
-}
-
-function selectPair(pair){
- document.getElementById("orderPair").value=pair;
- document.getElementById("chartPair").value=pair;
- drawChart();
- terminalPage("trade",document.querySelector(".sidebar button"));
-}
-
-function placeOrder(side){
- if(accountType==="real"){
-  alert("Real order execution requires a connected broker trading API.");return;
- }
- const lots=Number(document.getElementById("orderLots").value);
- if(!lots||lots<0.01||lots>100){
-  alert("Enter lot size between 0.01 and 100.");return;
- }
- demoOrders.push({
-  ticket:nextTicket++,
-  pair:document.getElementById("orderPair").value,
-  side,lots,status:"OPEN"
- });
- renderOrders();updateStats();
- alert("Demo order placed. No real trade was executed.");
-}
-
-function closeOrder(id){
- if(accountType==="real"){
-  alert("Real position closing requires broker API execution.");return;
- }
- const i=demoOrders.findIndex(o=>o.ticket===id);
- if(i<0)return;
- const order=demoOrders.splice(i,1)[0];
- const result=(Math.random()*200-100)*order.lots;
- demoBalance+=result;
- demoHistory.push({...order,result,closedAt:new Date().toLocaleString()});
- renderOrders();renderHistory();updateStats();
-}
-
-function renderOrders(){
- const html=demoOrders.map(o=>
- `<tr><td>${o.ticket}</td><td>${o.pair}</td><td>${o.side}</td><td>${o.lots.toFixed(2)}</td><td><span class="badge green-badge">Open</span></td><td><button class="sell" onclick="closeOrder(${o.ticket})">Close</button></td></tr>`
- ).join("");
- document.getElementById("positionRows").innerHTML=html;
- document.getElementById("positionRows2").innerHTML=html;
- document.getElementById("positionEmpty").style.display=demoOrders.length?"none":"block";
-}
-
-function renderHistory(){
- document.getElementById("historyRows").innerHTML=demoHistory.map(o=>
- `<tr><td>${o.ticket}</td><td>${o.pair}</td><td>${o.side}</td><td>${o.lots.toFixed(2)}</td><td class="${o.result>=0?'green':'red'}">${o.result.toFixed(2)} USD</td><td>${o.closedAt}</td></tr>`
- ).join("");
- document.getElementById("historyEmpty").style.display=demoHistory.length?"none":"block";
-}
-
-function updateStats(){
- document.getElementById("balance").textContent="$"+Number(demoBalance).toLocaleString("en-US",{minimumFractionDigits:2});
- document.getElementById("equity").textContent="$"+Number(demoBalance).toLocaleString("en-US",{minimumFractionDigits:2});
- document.getElementById("openCount").textContent=demoOrders.length;
-}
-
-function sendSupport(){
- alert("Support ticket submission requires a connected backend or helpdesk.");
-}
-function logout(){
- currentUser=null;authToken=null;
- sessionStorage.removeItem("vfxToken");
- sessionStorage.removeItem("vfxAccountType");
- sessionStorage.removeItem("vfxUser");
- showView("home");
-}
-
-window.addEventListener("DOMContentLoaded",()=>{
- if(location.hash&&document.getElementById(location.hash.substring(1))){
-  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-  document.getElementById(location.hash.substring(1)).classList.add("active");
- }
- loadLiveMarkets();
- setInterval(loadLiveMarkets,30000);
+series=chart.addCandlestickSeries({
+upColor:"#15965a",downColor:"#e65c5c",
+borderUpColor:"#15965a",borderDownColor:"#e65c5c",
+wickUpColor:"#15965a",wickDownColor:"#e65c5c"
 });
+const now=Math.floor(Date.now()/1000);
+let data=[],price=1.085;
+for(let i=100;i>=0;i--){
+let open=price;
+let close=price+(Math.random()-.5)*.008;
+let high=Math.max(open,close)+Math.random()*.003;
+let low=Math.min(open,close)-Math.random()*.003;
+data.push({time:now-i*3600,open,high,low,close});
+price=close;
+}
+series.setData(data);
+chart.timeScale().fitContent();
+window.addEventListener("resize",()=>chart.applyOptions({width:el.clientWidth}));
+}
+
+function changePair(){
+if(!chart)return;
+initChart();
+}
+
+function demoOrder(side){
+let pair=document.getElementById("pair").value;
+let volume=document.getElementById("volume").value;
+document.getElementById("orderMsg").textContent=
+"Demo UI: "+side+" "+volume+" "+pair+" selected. No broker order was executed.";
+}
+
+function portalMessage(title){
+document.getElementById("portalMessage").textContent=
+title+" is currently a frontend preview. Secure backend integration is required for actual account services.";
+}
+
+function updateMarket(){
+document.getElementById("eur").textContent=(1.085+Math.random()*.001).toFixed(5);
+document.getElementById("gbp").textContent=(1.270+Math.random()*.001).toFixed(5);
+document.getElementById("jpy").textContent=(150.2+Math.random()*.1).toFixed(3);
+document.getElementById("gold").textContent=(2650+Math.random()*2).toFixed(2);
+}
+updateMarket();
 </script>
 </body>
 </html>
