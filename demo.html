@@ -4,69 +4,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTAGE FX | Practice Trading</title>
-<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<title>VANTAGE FX | Live Market Terminal</title>
 <style>
-:root{--g:#087a50;--p:#e7f6ed;--r:#df4545;--line:#e2e9e4;--bg:#f4f7f5;--muted:#758179}
 *{box-sizing:border-box}
-body{margin:0;font-family:Segoe UI,Arial;background:var(--bg);color:#17231c}
-button,input,select{font:inherit}
-button,a{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.top{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:5}
-.brand{font-weight:900;color:var(--g);letter-spacing:1px}
-.brand small{display:block;font-size:9px;color:#667;letter-spacing:3px}
-.righttop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{border:0;border-radius:7px;padding:10px 13px;font-size:12px;font-weight:bold}
-.green{background:var(--g);color:white}
-.light{background:var(--p);color:var(--g)}
-.gray{background:#edf1ee}
-.bal{background:var(--p);color:var(--g);padding:10px;border-radius:7px;font-size:12px;font-weight:bold}
+body{margin:0;background:#f4f7f5;color:#18251d;font-family:Arial, sans-serif}
+header{background:white;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd;gap:12px}
+.brand{font-weight:900;color:#087a50;font-size:22px}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:#777;margin-top:4px}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:7px;padding:10px 14px;font-weight:bold}
+.green{background:#087a50;color:white}
+.light{background:#e7f6ed;color:#087a50}
 .layout{display:grid;grid-template-columns:250px 1fr;gap:15px;padding:15px;max-width:1600px;margin:auto}
-.box{background:white;border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}
+.box{background:white;border:1px solid #e1e8e3;border-radius:10px;padding:15px;min-width:0}
 .tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
-.tabs button,.tools button{border:0;padding:8px 10px;border-radius:6px;background:#edf1ee;font-size:12px}
-.tabs button.active,.tools button.active{background:var(--g);color:white}
-input,select{padding:10px;border:1px solid var(--line);border-radius:6px;background:white}
-#search{width:100%;margin-bottom:12px}
-.market{display:flex;justify-content:space-between;align-items:center;padding:12px 7px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12px}
-.market:hover,.market.active{background:var(--p);color:var(--g)}
-.market small{display:block;color:var(--muted);margin-top:3px}
+.tabs button{background:#edf2ee;font-size:11px;padding:8px}
+.tabs button.active{background:#087a50;color:white}
+input{padding:11px;border:1px solid #ddd;border-radius:7px;width:100%;margin-bottom:12px}
+.market{display:flex;justify-content:space-between;align-items:center;padding:12px 5px;border-bottom:1px solid #eee;cursor:pointer;font-size:12px}
+.market:hover,.market.active{background:#e7f6ed;color:#087a50}
+.market small{display:block;color:#777;margin-top:4px}
 .charthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.charthead h2{margin:0;font-size:21px}
-.tools{display:flex;gap:5px;flex-wrap:wrap;margin:15px 0}
-#chart{height:430px;width:100%}
-.ordergrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
-.orderbox label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}
-.orderbox input,.orderbox select{width:100%}
-.tradebuttons{display:flex;gap:10px;margin-top:15px}
-.tradebuttons button{flex:1;padding:13px;border:0;border-radius:6px;color:white;font-weight:bold}
-.buy{background:var(--g)}
-.sell{background:var(--r)}
-.item{padding:12px;border-bottom:1px solid var(--line);font-size:12px}
-.item small{display:block;color:var(--muted);margin-top:5px}
-.notice{padding:13px;background:#fff8e9;border:1px solid #f0dfb7;border-radius:7px;color:#755b2d;font-size:12px;line-height:1.7;margin:13px 0}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.ordergrid{grid-template-columns:1fr}#chart{height:350px}.top{padding:12px}.righttop{justify-content:flex-end}}
+.charthead h2{margin:0;font-size:22px}
+.tools{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}
+.tools button{background:#edf2ee;font-size:12px;padding:8px 10px}
+#chartframe{width:100%;height:560px;border:0;display:block;background:white}
+.note{font-size:12px;color:#777;line-height:1.7;margin-top:12px}
+footer{text-align:center;color:#777;padding:20px;font-size:12px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}#chartframe{height:480px}header{padding:12px}}
 </style>
 </head>
 <body>
 
-<header class="top">
-<div class="brand">VANTAGE FX<small>PRACTICE TRADING</small></div>
-<div class="righttop">
-<div class="bal">Virtual Balance: $<span id="bal">10,000.00</span></div>
-<a class="btn light" href="client-portal.html">My Account</a>
-<a class="btn gray" href="index.html">Home</a>
+<header>
+<div class="brand">VANTAGE FX<small>LIVE MARKET TERMINAL</small></div>
+<div>
+<a href="index.html"><button class="light">Home</button></a>
+<a href="client-portal.html"><button class="green">My Account</button></a>
 </div>
 </header>
 
 <div class="layout">
 <aside class="box">
 <h3>Explore Markets</h3>
-<p style="font-size:12px;color:var(--muted);margin:5px 0 15px">Choose a market to view its chart</p>
+<input id="search" placeholder="Search instruments..." oninput="renderMarkets()">
 <div class="tabs" id="tabs"></div>
-<input id="search" placeholder="Search market or currency..." oninput="render()">
 <div id="markets"></div>
 </aside>
 
@@ -75,133 +57,139 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="charthead">
 <div>
 <h2 id="title">EUR/USD</h2>
-<p id="desc" style="font-size:12px;color:var(--muted)">Forex · Euro / US Dollar</p>
+<p id="description" style="color:#777;font-size:12px">Forex · Euro / US Dollar</p>
 </div>
 <div class="tools">
-<button onclick="intervalSet('1min',this)">1m</button>
-<button class="active" onclick="intervalSet('5min',this)">5m</button>
-<button onclick="intervalSet('15min',this)">15m</button>
-<button onclick="intervalSet('1h',this)">1H</button>
-<button onclick="intervalSet('4h',this)">4H</button>
-<button onclick="intervalSet('1day',this)">1D</button>
+<button onclick="setTime('1m')">1m</button>
+<button onclick="setTime('5m')">5m</button>
+<button onclick="setTime('15m')">15m</button>
+<button onclick="setTime('1h')">1H</button>
+<button onclick="setTime('4h')">4H</button>
+<button onclick="setTime('1D')">1D</button>
 </div>
 </div>
+
 <div class="tools">
-<button class="active" onclick="typeSet('candle',this)">Candlestick</button>
-<button onclick="typeSet('line',this)">Line Chart</button>
-</div>
-<div id="chart"></div>
-<p id="status" style="font-size:12px;color:var(--muted);margin-top:10px">Illustrative chart · Provider market feed not connected</p>
-</div>
-
-<div class="ordergrid">
-<div class="box orderbox">
-<h3>Practice Trade</h3>
-<p style="font-size:12px;color:var(--muted)">Try a simulated order using virtual funds</p>
-<label>Market</label><input id="orderSymbol" readonly value="EUR/USD">
-<label>Trade Size (Units)</label>
-<select id="units"><option value="1000">1,000</option><option value="5000">5,000</option><option value="10000">10,000</option></select>
-<div class="tradebuttons">
-<button class="buy" onclick="trade('BUY')">BUY</button>
-<button class="sell" onclick="trade('SELL')">SELL</button>
-</div>
-<div class="notice">These are practice orders only. No broker connection or real trade execution is available.</div>
+<button onclick="setType('Candles')">Candles</button>
+<button onclick="setType('Line')">Line</button>
+<button onclick="setType('Heikin Ashi')">Heikin Ashi</button>
+<button onclick="setIndicator('RSI')">RSI</button>
+<button onclick="setIndicator('MACD')">MACD</button>
+<button onclick="setIndicator('VWAP')">VWAP</button>
 </div>
 
-<div class="box">
-<h3>Open Practice Trades</h3>
-<div id="positions" class="item">You have no open practice trades yet</div>
-<h3 style="margin-top:20px">Trade History</h3>
-<div id="history" class="item">Your practice trade history will appear here</div>
-<button class="btn gray" style="margin-top:15px" onclick="reset()">Reset Practice Account</button>
-</div>
+<iframe id="chartframe"
+src="https://pravex.app/chart/?embed=1&s=REF:EURUSD&i=15m"
+title="VANTAGE FX Live Market Chart"
+loading="lazy">
+</iframe>
+
+<p class="note">
+Live chart supplied by Pravex. Available instruments and their data feeds depend on the chart provider. Some symbols in this site's market list may not be supported by the provider. The chart is for market information and practice only and is not connected to real broker orders.
+</p>
 </div>
 </main>
 </div>
 
-<div class="notice" style="margin:15px">This terminal is a frontend practice simulator and is not investment advice or a brokerage service. Virtual funds have no cash value. Market data is illustrative unless a licensed provider feed is connected. Demo orders do not execute in financial markets. Do not enter real payment or identity details.</div>
-<footer>VANTAGE FX · Demo Simulator</footer>
+<footer>VANTAGE FX · Market charts · Practice trading only</footer>
 
 <script>
-const list=[
-["EUR/USD","Euro / US Dollar","Forex"],["GBP/USD","British Pound / US Dollar","Forex"],
-["USD/JPY","US Dollar / Japanese Yen","Forex"],["USD/CHF","US Dollar / Swiss Franc","Forex"],
-["AUD/USD","Australian Dollar / US Dollar","Forex"],["NZD/USD","New Zealand Dollar / US Dollar","Forex"],
-["USD/CAD","US Dollar / Canadian Dollar","Forex"],["EUR/GBP","Euro / British Pound","Forex"],
-["EUR/JPY","Euro / Japanese Yen","Forex"],["GBP/JPY","British Pound / Japanese Yen","Forex"],
-["AUD/JPY","Australian Dollar / Japanese Yen","Forex"],["CAD/JPY","Canadian Dollar / Japanese Yen","Forex"],
-["XAU/USD","Gold / US Dollar","Metals"],["XAG/USD","Silver / US Dollar","Metals"],
-["WTI","WTI Crude Oil","Energy"],["BRENT","Brent Crude Oil","Energy"],
-["NATURAL GAS","Natural Gas","Energy"],["SPX","S&P 500 Index","Indices"],
-["NDX","Nasdaq 100 Index","Indices"],["DJI","Dow Jones Index","Indices"],
-["FTSE","FTSE 100 Index","Indices"],["DAX","Germany 40 Index","Indices"],
-["BTC/USD","Bitcoin / US Dollar","Crypto"],["ETH/USD","Ethereum / US Dollar","Crypto"]
+const instruments=[
+["EUR/USD","Euro / US Dollar","Forex","EURUSD"],
+["GBP/USD","British Pound / US Dollar","Forex","GBPUSD"],
+["USD/JPY","US Dollar / Japanese Yen","Forex","USDJPY"],
+["USD/CHF","US Dollar / Swiss Franc","Forex","USDCHF"],
+["AUD/USD","Australian Dollar / US Dollar","Forex","AUDUSD"],
+["NZD/USD","New Zealand Dollar / US Dollar","Forex","NZDUSD"],
+["USD/CAD","US Dollar / Canadian Dollar","Forex","USDCAD"],
+["EUR/GBP","Euro / British Pound","Forex","EURGBP"],
+["EUR/JPY","Euro / Japanese Yen","Forex","EURJPY"],
+["GBP/JPY","British Pound / Japanese Yen","Forex","GBPJPY"],
+["AUD/JPY","Australian Dollar / Japanese Yen","Forex","AUDJPY"],
+["CAD/JPY","Canadian Dollar / Japanese Yen","Forex","CADJPY"],
+["XAU/USD","Gold / US Dollar","Metals","XAUUSD"],
+["XAG/USD","Silver / US Dollar","Metals","XAGUSD"],
+["WTI","WTI Crude Oil","Energy","USOIL"],
+["BRENT","Brent Crude Oil","Energy","BRENT"],
+["NATURAL GAS","Natural Gas","Energy","NG"],
+["SPX","S&P 500 Index","Indices","SP500"],
+["NDX","Nasdaq 100 Index","Indices","XYZ100"],
+["DJI","Dow Jones Index","Indices","DJI"],
+["FTSE","FTSE 100 Index","Indices","FTSE"],
+["DAX","Germany 40 Index","Indices","DAX"],
+["BTC/USD","Bitcoin / US Dollar","Crypto","BTCUSD"],
+["ETH/USD","Ethereum / US Dollar","Crypto","ETHUSD"]
 ];
-let cat="Forex",sym="EUR/USD",iv="5min",typ="candle",px=1.085,bal=10000,candles=[],pos=[],hist=[];
-const quotes={};
-const chart=LightweightCharts.createChart(document.getElementById("chart"),{
-width:document.getElementById("chart").clientWidth,height:430,
-layout:{background:{color:"#fff"},textColor:"#26352b"},
-grid:{vertLines:{color:"#f0f3f1"},horzLines:{color:"#f0f3f1"}},
-timeScale:{timeVisible:true}
-});
-const cs=chart.addCandlestickSeries({upColor:"#078451",downColor:"#df4545",borderUpColor:"#078451",borderDownColor:"#df4545",wickUpColor:"#078451",wickDownColor:"#df4545"});
-const ls=chart.addLineSeries({color:"#087a50",lineWidth:2});
-window.onresize=()=>chart.applyOptions({width:document.getElementById("chart").clientWidth});
+
+let category="All";
+let current="EUR/USD";
+let timeframe="15m";
+let chartType="Candles";
+let indicator="";
 
 function renderTabs(){
-document.getElementById("tabs").innerHTML=["Forex","Metals","Energy","Indices","Crypto","All"].map(x=>`<button class="${x===cat?'active':''}" onclick="setCat('${x}')">${x}</button>`).join("");
+const cats=["All","Forex","Metals","Energy","Indices","Crypto"];
+document.getElementById("tabs").innerHTML=cats.map(c=>
+`<button class="${category===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+).join("");
 }
-function setCat(x){cat=x;renderTabs();render()}
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-document.getElementById("markets").innerHTML=list.filter(m=>(cat==="All"||m[2]===cat)&&(m[0].toLowerCase().includes(q)||m[1].toLowerCase().includes(q))).map(m=>`<div class="market ${m[0]===sym?'active':''}" onclick="select('${m[0]}')"><div><b>${m[0]}</b><small>${m[1]}</small></div><b>${quotes[m[0]]?quotes[m[0]].toFixed(5):"--"}</b></div>`).join("");
+
+function renderMarkets(){
+const q=document.getElementById("search").value.toLowerCase();
+document.getElementById("markets").innerHTML=instruments
+.filter(i=>(category==="All"||i[2]===category)&&
+(i[0].toLowerCase().includes(q)||i[1].toLowerCase().includes(q)))
+.map(i=>`<div class="market ${current===i[0]?'active':''}" onclick="selectMarket('${i[0]}')">
+<div><b>${i[0]}</b><small>${i[1]}</small></div>
+</div>`).join("");
 }
-function select(s){
-sym=s;let m=list.find(x=>x[0]===s);
-document.getElementById("title").textContent=s;
-document.getElementById("desc").textContent=m[2]+" · "+m[1];
-document.getElementById("orderSymbol").value=s;
-px=quotes[s]||1.085;
-makeChart();render();
+
+function setCategory(c){
+category=c;
+renderTabs();
+renderMarkets();
 }
-function makeChart(){
-candles=[];let now=Math.floor(Date.now()/1000),price=px;
-for(let i=100;i>=0;i--){
-let open=price,close=price+(Math.random()-.5)*price*.002;
-candles.push({time:now-i*300,open,high:Math.max(open,close)+price*.0005,low:Math.min(open,close)-price*.0005,close});price=close;
+
+function selectMarket(symbol){
+current=symbol;
+const item=instruments.find(i=>i[0]===symbol);
+document.getElementById("title").textContent=item[0];
+document.getElementById("description").textContent=item[2]+" · "+item[1];
+loadChart();
+renderMarkets();
 }
-draw();
+
+function loadChart(){
+const item=instruments.find(i=>i[0]===current);
+const params=new URLSearchParams();
+params.set("embed","1");
+params.set("s","REF:"+item[3]);
+params.set("i",timeframe);
+if(chartType!=="Candles")params.set("type",chartType.toLowerCase());
+if(indicator)params.set("ind",indicator.toLowerCase());
+
+document.getElementById("chartframe").src=
+"https://pravex.app/chart/?"+params.toString();
 }
-function draw(){
-if(typ==="candle"){cs.setData(candles);cs.applyOptions({visible:true});ls.applyOptions({visible:false})}
-else{ls.setData(candles.map(c=>({time:c.time,value:c.close})));cs.applyOptions({visible:false});ls.applyOptions({visible:true})}
-chart.timeScale().fitContent();
+
+function setTime(t){
+timeframe=t;
+loadChart();
 }
-function intervalSet(x,b){iv=x;document.querySelectorAll(".tools button").forEach(y=>y.classList.remove("active"));b.classList.add("active");makeChart()}
-function typeSet(x,b){typ=x;document.querySelectorAll(".tools button").forEach(y=>y.classList.remove("active"));b.classList.add("active");draw()}
-function trade(side){
-let units=+document.getElementById("units").value;
-let margin=units*px/100;
-if(margin>bal)return alert("Not enough virtual funds");
-let t={id:Date.now(),side,sym,units,entry:px,margin,time:new Date().toLocaleTimeString()};
-bal-=margin;pos.push(t);hist.unshift({...t,status:"OPEN"});account();renderPos();renderHist();
-alert(side+" practice trade simulated");
+
+function setType(t){
+chartType=t;
+loadChart();
 }
-function closePos(id){
-let t=pos.find(x=>x.id===id);if(!t)return;
-let pnl=(px-t.entry)*t.units*(t.side==="SELL"?-1:1);
-bal+=t.margin+pnl;pos=pos.filter(x=>x.id!==id);hist.unshift({...t,status:"CLOSED",pnl});account();renderPos();renderHist();
+
+function setIndicator(i){
+indicator=indicator===i?"":i;
+loadChart();
 }
-function renderPos(){
-document.getElementById("positions").innerHTML=pos.length?pos.map(t=>`<div class="item"><b>${t.side} ${t.sym}</b><small>${t.units} units · Entry ${t.entry.toFixed(5)}</small><button class="btn sell" onclick="closePos(${t.id})">Close Practice Trade</button></div>`).join(""):"You have no open practice trades yet";
-}
-function renderHist(){
-document.getElementById("history").innerHTML=hist.length?hist.slice(0,10).map(t=>`<div class="item"><b>${t.side} ${t.sym} · ${t.status}</b><small>${t.units} units · ${t.time}</small>${t.pnl!==undefined?`<small>Simulated P/L ${t.pnl.toFixed(2)}</small>`:""}</div>`).join(""):"Your practice trade history will appear here";
-}
-function account(){document.getElementById("bal").textContent=bal.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function reset(){if(!confirm("Reset virtual funds and clear practice trades?"))return;bal=10000;pos=[];hist=[];account();renderPos();renderHist()}
-renderTabs();render();makeChart();select("EUR/USD");
+
+renderTabs();
+renderMarkets();
+loadChart();
 </script>
 </body>
 </html>
