@@ -3,88 +3,61 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>VANTAGE FX | Demo Trading Terminal</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VANTAGE FX | Live Demo Terminal</title>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <style>
-:root{
---green:#087a50;--light:#e7f6ed;--red:#dc4242;
---bg:#f3f6f4;--border:#e1e8e3;--text:#17251d;--muted:#77827b;
-}
+:root{--g:#087a50;--bg:#f3f6f4;--line:#e1e8e3;--text:#17251d;--muted:#77827b;--red:#dc4242}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0;border-radius:7px;padding:10px 13px;font-weight:bold}
-header{background:white;border-bottom:1px solid var(--border);padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.brand{font-size:23px;font-weight:900;color:var(--green)}
-.brand small{display:block;font-size:10px;letter-spacing:3px;color:#788278;margin-top:4px}
-.topright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.green{background:var(--green);color:white}
-.light{background:var(--light);color:var(--green)}
-.gray{background:#edf1ee;color:#34463a}
-.layout{max-width:1700px;margin:auto;padding:15px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:15px}
-.box{background:white;border:1px solid var(--border);border-radius:10px;padding:15px;min-width:0}
-.market{display:flex;justify-content:space-between;padding:12px 7px;border-bottom:1px solid #eee;cursor:pointer;font-size:12px}
-.market:hover,.market.active{background:var(--light);color:var(--green)}
+header{padding:15px 22px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:900;color:var(--g)}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#788278;margin-top:4px}
+button{border:0;border-radius:6px;padding:9px 12px;font-weight:bold;cursor:pointer;background:#edf1ee;color:#34463a}
+button.active,button.green{background:var(--g);color:white}
+button.red{background:var(--red);color:white}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:white}
+label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}
+.layout{max-width:1700px;margin:auto;padding:14px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:14px}
+.box{background:white;border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}
+.market{padding:12px 7px;border-bottom:1px solid #eee;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:12px}
+.market:hover,.market.active{background:#e7f6ed;color:var(--g)}
 .market small{display:block;color:var(--muted);margin-top:4px}
 .marketPrice{font-weight:bold;text-align:right}
-.tabs,.tools{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
-.tabs button,.tools button{background:#edf1ee;font-size:11px;padding:8px}
-.tabs button.active,.tools button.active{background:var(--green);color:white}
-input,select{width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;background:white}
-label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}
-.charthead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tabs,.tools{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.tabs button,.tools button{font-size:11px;padding:8px}
+.charthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .charthead h2{margin:0;font-size:23px}
-#chartframe{width:100%;height:500px;border:0;display:block}
-.quotegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
-.quote{background:#f5f8f6;padding:12px;border-radius:7px}
-.quote small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
-.quote strong{font-size:16px}
-.tradegrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
-.buy{background:#078451;color:white;flex:1}
-.sell{background:#dc4242;color:white;flex:1}
+#chart{height:490px;width:100%;position:relative}
+#indicatorChart{height:150px;width:100%;margin-top:8px}
+.quotegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.quote,.metric{background:#f5f8f6;padding:12px;border-radius:7px}
+.quote small,.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.quote strong,.metric strong{font-size:15px}
+.tradegrid{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;margin-top:14px}
 .actions{display:flex;gap:10px;margin-top:15px}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.metric{background:#f5f8f6;border-radius:8px;padding:12px}
-.metric small{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
-.metric strong{font-size:16px}
+.actions button{flex:1}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #eee}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
+th,td{text-align:left;padding:11px;border-bottom:1px solid #eee}
 th{color:var(--muted);background:#f8faf8}
-.notice{font-size:12px;line-height:1.7;padding:12px;background:#fff8e9;border:1px solid #f0dfb7;color:#765b30;border-radius:7px;margin:12px 0}
-.muted{color:var(--muted);font-size:12px}
-.status{font-size:12px;color:var(--muted);margin:10px 0}
-.status.ok{color:var(--green)}
-.status.error{color:var(--red)}
-.profit{color:var(--green);font-weight:bold}
-.loss{color:var(--red);font-weight:bold}
-footer{text-align:center;padding:20px;font-size:12px;color:var(--muted)}
-@media(max-width:900px){
-.layout{grid-template-columns:1fr}
-.tradegrid{grid-template-columns:1fr}
-.quotegrid{grid-template-columns:repeat(2,1fr)}
-.metrics{grid-template-columns:repeat(2,1fr)}
-#chartframe{height:420px}
-}
+.notice{font-size:12px;line-height:1.6;padding:12px;background:#fff8e9;border:1px solid #f0dfb7;color:#765b30;border-radius:7px;margin:12px 0}
+.status{font-size:12px;color:var(--muted);margin:9px 0}.ok{color:var(--g)}.error{color:var(--red)}
+.profit{color:var(--g);font-weight:bold}.loss{color:var(--red);font-weight:bold}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.tradegrid{grid-template-columns:1fr}#chart{height:390px}.quotegrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
 
 <header>
 <div class="brand">VANTAGE FX<small>DEMO TRADING TERMINAL</small></div>
-<div class="topright">
-<div class="light" style="padding:12px;border-radius:7px;font-size:12px">
-Demo Balance $<span id="topBalance">10000.00</span>
-</div>
-<a href="client-portal.html"><button class="light">My Account</button></a>
-<a href="index.html"><button class="gray">Home</button></a>
-</div>
+<div>Demo Balance $<strong id="topBalance">10000.00</strong>
+<a href="client-portal.html"><button>My Account</button></a>
+<a href="index.html"><button>Home</button></a></div>
 </header>
 
 <div class="layout">
-
 <aside class="box">
 <h3>Markets</h3>
 <input id="search" placeholder="Search market..." oninput="renderMarkets()">
@@ -93,84 +66,81 @@ Demo Balance $<span id="topBalance">10000.00</span>
 </aside>
 
 <main>
-
 <div class="box">
 <div class="charthead">
-<div>
-<h2 id="symbolTitle">EUR/USD</h2>
-<p id="symbolDesc" class="muted">Forex · Euro / US Dollar</p>
-</div>
-<div class="tools">
-<button onclick="setIntervalChart('1m')">1m</button>
-<button onclick="setIntervalChart('5m')">5m</button>
-<button onclick="setIntervalChart('15m')">15m</button>
-<button onclick="setIntervalChart('1h')">1H</button>
-<button onclick="setIntervalChart('4h')">4H</button>
-<button onclick="setIntervalChart('1D')">1D</button>
+<div><h2 id="symbolTitle">EUR/USD</h2><p class="status" id="symbolDesc">Forex · Euro / US Dollar</p></div>
+<div class="tools" id="timeframes">
+<button data-t="1min" onclick="setIntervalChart('1min',this)">1m</button>
+<button data-t="5min" onclick="setIntervalChart('5min',this)">5m</button>
+<button data-t="15min" class="active" onclick="setIntervalChart('15min',this)">15m</button>
+<button data-t="30min" onclick="setIntervalChart('30min',this)">30m</button>
+<button data-t="1h" onclick="setIntervalChart('1h',this)">1H</button>
+<button data-t="4h" onclick="setIntervalChart('4h',this)">4H</button>
+<button data-t="1day" onclick="setIntervalChart('1day',this)">1D</button>
 </div>
 </div>
 
 <div class="tools">
-<button onclick="setChartType('Candles')">Candles</button>
-<button onclick="setChartType('Line')">Line</button>
+<button class="active" onclick="setChartType('candles',this)">Candles</button>
+<button onclick="setChartType('line',this)">Line</button>
+<button onclick="resetChart()">Reset Zoom</button>
+<button onclick="fullscreenChart()">Fullscreen</button>
 </div>
 
-<iframe id="chartframe"
-src="https://pravex.app/chart/?embed=1&s=REF:EURUSD&i=15m"
-title="Market Chart" loading="lazy"></iframe>
+<div id="chart"></div>
 
-<div class="status" id="chartStatus">External chart · Quote feed connecting</div>
+<div class="tools">
+<label style="margin:0;width:130px">Indicator</label>
+<select id="indicator" style="width:190px" onchange="drawIndicator()">
+<option value="none">No indicator</option>
+<option value="RSI">RSI (14)</option>
+<option value="MACD">MACD (12,26,9)</option>
+<option value="Stochastic">Stochastic (14,3)</option>
+<option value="ATR">ATR (14)</option>
+<option value="ADX">ADX (14)</option>
+<option value="CCI">CCI (20)</option>
+</select>
+<label style="margin:0;width:100px">Overlay</label>
+<select id="overlay" style="width:190px" onchange="drawOverlay()">
+<option value="none">No overlay</option>
+<option value="EMA">EMA (20)</option>
+<option value="SMA">SMA (20)</option>
+<option value="BB">Bollinger Bands (20)</option>
+<option value="EMA50">EMA (50)</option>
+<option value="EMA200">EMA (200)</option>
+</select>
+</div>
+
+<div id="indicatorChart" style="display:none"></div>
+<div class="status" id="chartStatus">Loading chart data...</div>
 
 <div class="quotegrid">
 <div class="quote"><small>Indicative Bid</small><strong id="bid">—</strong></div>
 <div class="quote"><small>Indicative Ask</small><strong id="ask">—</strong></div>
 <div class="quote"><small>Simulated Spread</small><strong id="spread">—</strong></div>
-<div class="quote"><small>Selected Market</small><strong id="quoteSymbol">EUR/USD</strong></div>
+<div class="quote"><small>Current Market Price</small><strong id="currentPrice">—</strong></div>
 </div>
-
-<div class="status" id="marketStatus">Connecting to market data...</div>
-
-<div class="notice">
-Market price is supplied by Twelve Data. Bid/Ask spread is simulated. External chart may not use the same price feed. Practice orders and P/L are simulated and are not broker executable.
-</div>
+<div class="status" id="marketStatus">Connecting to market feed...</div>
+<div class="notice">Market data comes from Twelve Data through your backend. Chart uses historical OHLC candles and updates the latest candle using incoming price polling. This is a practice chart, not broker execution. Bid/Ask spread is simulated.</div>
 </div>
 
 <div class="tradegrid">
-
 <div class="box">
 <h3>Place Practice Order</h3>
-<p class="muted">Virtual funds only</p>
-
-<label>Instrument</label>
-<input id="tradeSymbol" readonly value="EUR/USD">
-
+<p class="status">Virtual funds only</p>
+<label>Instrument</label><input id="tradeSymbol" readonly value="EUR/USD">
 <label>Lot Size</label>
 <select id="lots">
-<option value="0.01">0.01 Lot</option>
-<option value="0.05">0.05 Lot</option>
-<option value="0.10">0.10 Lot</option>
-<option value="0.25">0.25 Lot</option>
-<option value="0.50">0.50 Lot</option>
-<option value="1.00">1.00 Lot</option>
-<option value="2.00">2.00 Lots</option>
-<option value="5.00">5.00 Lots</option>
+<option value=".01">0.01 Lot</option><option value=".05">0.05 Lot</option>
+<option value=".1">0.10 Lot</option><option value=".25">0.25 Lot</option>
+<option value=".5">0.50 Lot</option><option value="1">1.00 Lot</option>
+<option value="2">2.00 Lots</option><option value="5">5.00 Lots</option>
 </select>
-
-<label>Demo Entry Price</label>
-<input id="entryPrice" type="number" step="any" value="1.07058">
-
-<label>Stop Loss (Optional)</label>
-<input id="sl" type="number" step="any" placeholder="Stop loss price">
-
-<label>Take Profit (Optional)</label>
-<input id="tp" type="number" step="any" placeholder="Take profit price">
-
-<div class="actions">
-<button class="buy" onclick="openTrade('BUY')">BUY</button>
-<button class="sell" onclick="openTrade('SELL')">SELL</button>
-</div>
-
-<p class="muted">Practice orders only · No broker execution</p>
+<label>Entry Price</label><input id="entryPrice" type="number" step="any">
+<label>Stop Loss (Optional)</label><input id="sl" type="number" step="any">
+<label>Take Profit (Optional)</label><input id="tp" type="number" step="any">
+<div class="actions"><button class="green" onclick="openTrade('BUY')">BUY</button><button class="red" onclick="openTrade('SELL')">SELL</button></div>
+<p class="status">Practice trades only · No broker execution</p>
 </div>
 
 <div class="box">
@@ -184,512 +154,406 @@ Market price is supplied by Twelve Data. Bid/Ask spread is simulated. External c
 <div class="metric"><small>Margin Level</small><strong id="marginLevel">—</strong></div>
 </div>
 
-<h3 style="margin-top:25px">Open Positions</h3>
-<div class="tablewrap">
-<table>
-<thead>
-<tr>
-<th>Market</th><th>Side</th><th>Lots</th><th>Entry</th>
-<th>Current</th><th>Floating P/L</th><th>SL</th><th>TP</th><th>Action</th>
-</tr>
-</thead>
-<tbody id="positions">
-<tr><td colspan="9">No open positions</td></tr>
-</tbody>
-</table>
-</div>
+<h3>Open Positions</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Market</th><th>Side</th><th>Lots</th><th>Entry</th><th>Current</th><th>P/L</th><th>SL</th><th>TP</th><th>Action</th></tr></thead>
+<tbody id="positions"><tr><td colspan="9">No open positions</td></tr></tbody>
+</table></div>
 
-<h3 style="margin-top:25px">Trade History</h3>
-<div class="tablewrap">
-<table>
-<thead>
-<tr><th>Market</th><th>Side</th><th>Lots</th><th>Entry</th><th>Close</th><th>Time</th><th>Profit/Loss</th><th>Status</th></tr>
-</thead>
-<tbody id="history">
-<tr><td colspan="8">No history available</td></tr>
-</tbody>
-</table>
-</div>
-
-<button class="gray" style="margin-top:15px" onclick="resetAccount()">Reset Demo Account</button>
+<h3>Trade History</h3>
+<div class="tablewrap"><table>
+<thead><tr><th>Market</th><th>Side</th><th>Lots</th><th>Entry</th><th>Close</th><th>Time</th><th>P/L</th><th>Status</th></tr></thead>
+<tbody id="history"><tr><td colspan="8">No history available</td></tr></tbody>
+</table></div>
+<button onclick="resetAccount()">Reset Demo Account</button>
 </div>
 </div>
 
-<div class="notice">
-Demo platform only · Virtual balance has no cash value · No live broker execution or real-money deposits and withdrawals.
-</div>
-
+<div class="notice">Demo platform only · Virtual balance has no cash value · No live broker execution or real-money deposits and withdrawals.</div>
 </main>
 </div>
-
 <footer>VANTAGE FX · Practice Trading Platform</footer>
 
 <script>
-const API_BASE="https://vantage-fx-backend.netlify.app/api";
-const REFRESH_MS=15000;
-
-const instruments=[
-["EUR/USD","Euro / US Dollar","Forex","EURUSD"],
-["GBP/USD","British Pound / US Dollar","Forex","GBPUSD"],
-["USD/JPY","US Dollar / Japanese Yen","Forex","USDJPY"],
-["USD/CHF","US Dollar / Swiss Franc","Forex","USDCHF"],
-["AUD/USD","Australian Dollar / US Dollar","Forex","AUDUSD"],
-["NZD/USD","New Zealand Dollar / US Dollar","Forex","NZDUSD"],
-["USD/CAD","US Dollar / Canadian Dollar","Forex","USDCAD"],
-["EUR/GBP","Euro / British Pound","Forex","EURGBP"],
-["EUR/JPY","Euro / Japanese Yen","Forex","EURJPY"],
-["GBP/JPY","British Pound / Japanese Yen","Forex","GBPJPY"],
-["AUD/JPY","Australian Dollar / Japanese Yen","Forex","AUDJPY"],
-["CAD/JPY","Canadian Dollar / Japanese Yen","Forex","CADJPY"],
-["XAU/USD","Gold / US Dollar","Metals","XAUUSD"],
-["XAG/USD","Silver / US Dollar","Metals","XAGUSD"],
-["WTI","WTI Crude Oil","Energy","USOIL"],
-["BRENT","Brent Crude Oil","Energy","BRENT"],
-["NATURAL GAS","Natural Gas","Energy","NG"],
-["SPX","S&P 500 Index","Indices","SP500"],
-["NDX","Nasdaq 100 Index","Indices","XYZ100"],
-["DJI","Dow Jones Index","Indices","DJI"],
-["FTSE","FTSE 100 Index","Indices","FTSE"],
-["DAX","Germany 40 Index","Indices","DAX"],
-["BTC/USD","Bitcoin / US Dollar","Crypto","BTCUSD"],
-["ETH/USD","Ethereum / US Dollar","Crypto","ETHUSD"]
+const API="https://vantage-fx-backend.netlify.app/api";
+const symbols=[
+["EUR/USD","Euro / US Dollar","Forex"],["GBP/USD","British Pound / US Dollar","Forex"],
+["USD/JPY","US Dollar / Japanese Yen","Forex"],["USD/CHF","US Dollar / Swiss Franc","Forex"],
+["AUD/USD","Australian Dollar / US Dollar","Forex"],["NZD/USD","New Zealand Dollar / US Dollar","Forex"],
+["USD/CAD","US Dollar / Canadian Dollar","Forex"],["EUR/GBP","Euro / British Pound","Forex"],
+["EUR/JPY","Euro / Japanese Yen","Forex"],["GBP/JPY","British Pound / Japanese Yen","Forex"],
+["AUD/JPY","Australian Dollar / Japanese Yen","Forex"],["CAD/JPY","Canadian Dollar / Japanese Yen","Forex"],
+["XAU/USD","Gold / US Dollar","Metals"],["XAG/USD","Silver / US Dollar","Metals"],
+["BTC/USD","Bitcoin / US Dollar","Crypto"],["ETH/USD","Ethereum / US Dollar","Crypto"]
 ];
 
-const API_SYMBOLS=new Set([
-"EUR/USD","GBP/USD","USD/JPY","USD/CHF",
-"AUD/USD","NZD/USD","USD/CAD","EUR/GBP",
-"EUR/JPY","GBP/JPY","AUD/JPY","CAD/JPY",
-"XAU/USD","XAG/USD","BTC/USD","ETH/USD"
-]);
+const supported=new Set(symbols.map(s=>s[0]));
+let selected="EUR/USD",interval="15min",category="All",chartType="candles";
+let prices={},candles=[],balance=10000,positions=[],history=[];
+let mainChart,candleSeries,lineSeries,indicatorChart,indicatorSeries,overlaySeries=[];
+let pollBusy=false;
 
-let category="All";
-let selected="EUR/USD";
-let balance=10000;
-let positions=[];
-let history=[];
-let marketPrices={};
-let fetchingSymbols=new Set();
-
-// Restore local demo state if saved in this browser
 try{
-const saved=JSON.parse(localStorage.getItem("vantageDemoState")||"null");
-if(saved){
-balance=Number(saved.balance)||10000;
-positions=Array.isArray(saved.positions)?saved.positions:[];
-history=Array.isArray(saved.history)?saved.history:[];
-}
-}catch(e){console.warn("Demo state restore failed");}
+let s=JSON.parse(localStorage.getItem("vantageDemoState")||"null");
+if(s){balance=Number(s.balance)||10000;positions=s.positions||[];history=s.history||[]}
+}catch(e){}
 
-function saveState(){
-try{
-localStorage.setItem("vantageDemoState",JSON.stringify({
-balance,positions,history
-}));
-}catch(e){console.warn("Local demo save failed");}
+function save(){
+localStorage.setItem("vantageDemoState",JSON.stringify({balance,positions,history}));
 }
-
-function setCategory(c){
-category=c;
-renderCategories();
-renderMarkets();
+function fmt(s,p){
+if(!Number.isFinite(p))return "—";
+return p.toFixed(s.includes("JPY")?3:s.includes("XAU")||s.includes("XAG")?2:s.includes("BTC")||s.includes("ETH")?2:5);
 }
-
+function spread(s){
+if(s.includes("JPY"))return .02;
+if(s.includes("XAU"))return .30;
+if(s.includes("XAG"))return .03;
+if(s.includes("BTC"))return 10;
+if(s.includes("ETH"))return 1;
+return .0002;
+}
+function quote(s){
+if(!prices[s])return null;
+let p=prices[s].price,sp=spread(s);
+return{bid:p-sp/2,ask:p+sp/2,mid:p};
+}
 function renderCategories(){
-const cats=["All","Forex","Metals","Energy","Indices","Crypto"];
-document.getElementById("categories").innerHTML=cats.map(c=>
-`<button class="${category===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
-).join("");
+document.getElementById("categories").innerHTML=["All","Forex","Metals","Crypto"].map(c=>
+`<button class="${c===category?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("");
 }
-
+function setCategory(c){category=c;renderCategories();renderMarkets()}
 function renderMarkets(){
-const q=document.getElementById("search").value.toLowerCase();
-
-document.getElementById("marketList").innerHTML=instruments
-.filter(x=>(category==="All"||x[2]===category)&&
-(x[0].toLowerCase().includes(q)||x[1].toLowerCase().includes(q)))
-.map(x=>{
-const quote=marketPrices[x[0]];
-const price=quote?formatPrice(x[0],quote.price):"—";
-
-return `<div class="market ${selected===x[0]?'active':''}" onclick="selectMarket('${x[0]}')">
-<div><b>${x[0]}</b><small>${x[1]}</small></div>
-<div class="marketPrice">${price}</div>
-</div>`;
-}).join("");
+let q=document.getElementById("search").value.toLowerCase();
+document.getElementById("marketList").innerHTML=symbols.filter(s=>
+(category==="All"||s[2]===category)&&(s[0].toLowerCase().includes(q)||s[1].toLowerCase().includes(q)))
+.map(s=>`<div class="market ${selected===s[0]?'active':''}" onclick="selectMarket('${s[0]}')">
+<div><b>${s[0]}</b><small>${s[1]}</small></div><div class="marketPrice">${prices[s[0]]?fmt(s[0],prices[s[0]].price):"—"}</div></div>`).join("");
 }
-
-function formatPrice(symbol,price){
-if(!Number.isFinite(price))return "—";
-if(symbol.includes("JPY"))return price.toFixed(3);
-if(symbol.includes("XAU")||symbol.includes("XAG"))return price.toFixed(2);
-if(symbol.includes("BTC")||symbol.includes("ETH"))return price.toFixed(2);
-return price.toFixed(5);
+function setStatus(id,msg,cls="status"){
+let e=document.getElementById(id);e.textContent=msg;e.className=cls;
 }
-
-function getSpread(symbol,price){
-if(symbol.includes("JPY"))return 0.02;
-if(symbol.includes("XAU"))return 0.30;
-if(symbol.includes("XAG"))return 0.03;
-if(symbol.includes("BTC"))return 10;
-if(symbol.includes("ETH"))return 1;
-return price<10?0.0002:0.02;
+function createChart(){
+const el=document.getElementById("chart");
+mainChart=LightweightCharts.createChart(el,{
+width:el.clientWidth,height:490,
+layout:{background:{color:"#ffffff"},textColor:"#26352c"},
+grid:{vertLines:{color:"#f0f2f0"},horzLines:{color:"#f0f2f0"}},
+crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
+rightPriceScale:{borderColor:"#e1e8e3"},
+timeScale:{borderColor:"#e1e8e3",timeVisible:true,secondsVisible:false},
+handleScroll:true,handleScale:true
+});
+candleSeries=mainChart.addCandlestickSeries({
+upColor:"#08915b",downColor:"#dc4242",
+borderUpColor:"#08915b",borderDownColor:"#dc4242",
+wickUpColor:"#08915b",wickDownColor:"#dc4242"
+});
+lineSeries=mainChart.addLineSeries({color:"#087a50",lineWidth:2,visible:false});
+indicatorChart=LightweightCharts.createChart(document.getElementById("indicatorChart"),{
+width:document.getElementById("indicatorChart").clientWidth,height:150,
+layout:{background:{color:"#ffffff"},textColor:"#26352c"},
+grid:{vertLines:{color:"#f0f2f0"},horzLines:{color:"#f0f2f0"}},
+rightPriceScale:{borderColor:"#e1e8e3"},
+timeScale:{visible:false}
+});
+indicatorSeries=indicatorChart.addLineSeries({color:"#2874cc",lineWidth:2});
+window.addEventListener("resize",()=>{
+mainChart.applyOptions({width:el.clientWidth});
+indicatorChart.applyOptions({width:document.getElementById("indicatorChart").clientWidth});
+});
 }
-
-function getQuote(symbol){
-const q=marketPrices[symbol];
-if(!q)return null;
-const spread=getSpread(symbol,q.price);
-return{bid:q.price-spread/2,ask:q.price+spread/2,mid:q.price};
+function parseTime(s){
+let d=new Date(s.replace(" ","T")+"Z");
+if(Number.isNaN(d.getTime()))d=new Date(s);
+return Math.floor(d.getTime()/1000);
 }
-
-function selectMarket(symbol){
-selected=symbol;
-const x=instruments.find(i=>i[0]===symbol);
-
-document.getElementById("symbolTitle").textContent=x[0];
-document.getElementById("symbolDesc").textContent=x[2]+" · "+x[1];
-document.getElementById("tradeSymbol").value=x[0];
-document.getElementById("quoteSymbol").textContent=x[0];
-
-document.getElementById("chartframe").src=
-"https://pravex.app/chart/?embed=1&s=REF:"+x[3]+"&i=15m";
-
-updateSelectedQuote();
-renderMarkets();
-fetchMarketPrice(symbol);
-}
-
-function setIntervalChart(t){
-const x=instruments.find(i=>i[0]===selected);
-document.getElementById("chartframe").src=
-"https://pravex.app/chart/?embed=1&s=REF:"+x[3]+"&i="+t;
-}
-
-function setChartType(t){
-const x=instruments.find(i=>i[0]===selected);
-document.getElementById("chartframe").src=
-"https://pravex.app/chart/?embed=1&s=REF:"+x[3]+"&i=15m&type="+t.toLowerCase();
-}
-
-async function fetchMarketPrice(symbol=selected){
-if(!API_SYMBOLS.has(symbol))return;
-if(fetchingSymbols.has(symbol))return;
-
-fetchingSymbols.add(symbol);
-
-if(symbol===selected){
-document.getElementById("marketStatus").textContent="Fetching market quote...";
-document.getElementById("marketStatus").className="status";
-}
-
+async function loadCandles(){
 try{
-const response=await fetch(API_BASE+"/market/price?symbol="+encodeURIComponent(symbol));
-const data=await response.json();
-
-if(!response.ok||!Number.isFinite(Number(data.price))){
-throw new Error(data.message||"Price request failed");
+setStatus("chartStatus","Loading historical OHLC candles...");
+let r=await fetch(API+"/market/time-series?symbol="+encodeURIComponent(selected)+"&interval="+interval);
+let d=await r.json();
+if(!r.ok||!Array.isArray(d.candles))throw Error(d.message||"Candle data unavailable");
+candles=d.candles.map(c=>({time:parseTime(c.time),open:+c.open,high:+c.high,low:+c.low,close:+c.close}))
+.filter(c=>Number.isFinite(c.time)&&c.open>0&&c.high>0&&c.low>0&&c.close>0)
+.sort((a,b)=>a.time-b.time);
+candles=candles.filter((c,i)=>i===0||c.time!==candles[i-1].time);
+if(!candles.length)throw Error("No valid candles returned");
+candleSeries.setData(candles);
+lineSeries.setData(candles.map(c=>({time:c.time,value:c.close})));
+mainChart.timeScale().fitContent();
+drawOverlay();drawIndicator();
+setStatus("chartStatus","Historical candles loaded · "+d.source+" · Live price polling enabled","status ok");
+}catch(e){setStatus("chartStatus","Chart load error: "+e.message,"status error")}
 }
-
-marketPrices[symbol]={
-price:Number(data.price),
-source:data.source,
-fetchedAt:data.fetchedAt
-};
-
-if(symbol===selected){
-updateSelectedQuote();
-document.getElementById("marketStatus").textContent=
-"Provider quote received · "+data.source+" · "+new Date(data.fetchedAt).toLocaleTimeString();
-document.getElementById("marketStatus").className="status ok";
+function setIntervalChart(i,b){
+interval=i;
+document.querySelectorAll("#timeframes button").forEach(x=>x.classList.remove("active"));
+if(b)b.classList.add("active");
+loadCandles();
 }
-
+function setChartType(t,b){
+chartType=t;
+candleSeries.applyOptions({visible:t==="candles"});
+lineSeries.applyOptions({visible:t==="line"});
+document.querySelectorAll(".tools button").forEach(x=>{if(x.textContent==="Candles"||x.textContent==="Line")x.classList.remove("active")});
+if(b)b.classList.add("active");
+}
+function resetChart(){mainChart.timeScale().fitContent()}
+function fullscreenChart(){
+let e=document.getElementById("chart");
+if(e.requestFullscreen)e.requestFullscreen();
+}
+async function fetchPrice(s=selected){
+if(!supported.has(s))return;
+try{
+let r=await fetch(API+"/market/price?symbol="+encodeURIComponent(s));
+let d=await r.json();
+if(!r.ok||!Number.isFinite(+d.price))throw Error(d.message||"Price unavailable");
+prices[s]={price:+d.price,source:d.source,fetchedAt:d.fetchedAt};
+if(s===selected){
+updateQuote();
+updateLiveCandle(+d.price);
+setStatus("marketStatus","Price feed · "+d.source+" · "+new Date(d.fetchedAt).toLocaleTimeString(),"status ok");
+}
+renderMarkets();updateAccount();renderPositions();checkStops();
+}catch(e){if(s===selected)setStatus("marketStatus","Quote error: "+e.message,"status error")}
+}
+function updateLiveCandle(price){
+if(!candles.length)return;
+let last=candles[candles.length-1];
+let now=Math.floor(Date.now()/1000);
+let seconds=interval==="1min"?60:interval==="5min"?300:interval==="15min"?900:interval==="30min"?1800:interval==="1h"?3600:interval==="4h"?14400:86400;
+let bucket=Math.floor(now/seconds)*seconds;
+if(bucket>last.time){
+last={time:bucket,open:price,high:price,low:price,close:price};
+candles.push(last);
+}else{
+last={...last,high:Math.max(last.high,price),low:Math.min(last.low,price),close:price};
+candles[candles.length-1]=last;
+}
+candleSeries.update(last);
+lineSeries.update({time:last.time,value:price});
+drawOverlay();drawIndicator();
+}
+function updateQuote(){
+let q=quote(selected);if(!q)return;
+document.getElementById("bid").textContent=fmt(selected,q.bid);
+document.getElementById("ask").textContent=fmt(selected,q.ask);
+document.getElementById("spread").textContent=fmt(selected,q.ask-q.bid);
+document.getElementById("currentPrice").textContent=fmt(selected,q.mid);
+document.getElementById("entryPrice").value=fmt(selected,q.mid);
+}
+async function selectMarket(s){
+selected=s;
+let meta=symbols.find(x=>x[0]===s);
+document.getElementById("symbolTitle").textContent=s;
+document.getElementById("symbolDesc").textContent=meta[2]+" · "+meta[1];
+document.getElementById("tradeSymbol").value=s;
 renderMarkets();
-updateAccount();
-renderPositions();
-checkStops();
-
-}catch(error){
-if(symbol===selected){
-document.getElementById("marketStatus").textContent="Market data unavailable: "+error.message;
-document.getElementById("marketStatus").className="status error";
+await loadCandles();
+await fetchPrice(s);
 }
-}finally{
-fetchingSymbols.delete(symbol);
+function closes(){return candles.map(c=>c.close)}
+function sma(arr,n){
+return arr.map((v,i)=>i<n-1?null:arr.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n)
+}
+function ema(arr,n){
+let out=[],k=2/(n+1),prev=null;
+arr.forEach(v=>{prev=prev===null?v:v*k+prev*(1-k);out.push(prev)});
+return out;
+}
+function rsi(arr,n=14){
+let out=Array(arr.length).fill(null);
+for(let i=n;i<arr.length;i++){
+let up=0,down=0;
+for(let j=i-n+1;j<=i;j++){let d=arr[j]-arr[j-1];if(d>0)up+=d;else down-=d}
+let rs=down===0?100:up/down;
+out[i]=100-100/(1+rs);
+}
+return out;
+}
+function macd(arr){
+let a=ema(arr,12),b=ema(arr,26);
+let m=arr.map((v,i)=>a[i]-b[i]);
+let sig=ema(m,9);
+return m.map((v,i)=>v-sig[i]);
+}
+function stochastic(n=14){
+return candles.map((c,i)=>{
+if(i<n-1)return null;
+let slice=candles.slice(i-n+1,i+1),hi=Math.max(...slice.map(x=>x.high)),lo=Math.min(...slice.map(x=>x.low));
+return hi===lo?50:(c.close-lo)/(hi-lo)*100;
+});
+}
+function atr(n=14){
+return candles.map((c,i)=>{
+if(i===0)return null;
+let tr=Math.max(c.high-c.low,Math.abs(c.high-candles[i-1].close),Math.abs(c.low-candles[i-1].close));
+return i<n?tr:null;
+}).map((v,i)=>v===null?null:i<n?null:candles.slice(i-n+1,i+1).reduce((sum,c,j)=>{
+let prev=candles[i-n+j];
+return sum+Math.max(c.high-c.low,Math.abs(c.high-prev.close),Math.abs(c.low-prev.close));
+},0)/n);
+}
+function cci(n=20){
+return candles.map((c,i)=>{
+if(i<n-1)return null;
+let tp=candles.slice(i-n+1,i+1).map(x=>(x.high+x.low+x.close)/3);
+let mean=tp.reduce((a,b)=>a+b,0)/n;
+let md=tp.reduce((a,b)=>a+Math.abs(b-mean),0)/n;
+return md===0?0:(tp[n-1]-mean)/(.015*md);
+});
+}
+function adx(n=14){
+let out=Array(candles.length).fill(null);
+for(let i=n;i<candles.length;i++){
+let tr=0,pdm=0,mdm=0;
+for(let j=i-n+1;j<=i;j++){
+let c=candles[j],p=candles[j-1];
+if(!p)continue;
+tr+=Math.max(c.high-c.low,Math.abs(c.high-p.close),Math.abs(c.low-p.close));
+let up=c.high-p.high,down=p.low-c.low;
+if(up>down&&up>0)pdm+=up;
+if(down>up&&down>0)mdm+=down;
+}
+let pdi=tr?pdm/tr*100:0,mdi=tr?mdm/tr*100:0;
+out[i]=pdi+mdi?Math.abs(pdi-mdi)/(pdi+mdi)*100:0;
+}
+return out;
+}
+function seriesData(values){
+return values.map((v,i)=>v===null||!Number.isFinite(v)?null:{time:candles[i].time,value:v}).filter(Boolean);
+}
+function drawIndicator(){
+let type=document.getElementById("indicator").value;
+let el=document.getElementById("indicatorChart");
+if(type==="none"){el.style.display="none";return}
+el.style.display="block";
+let arr=closes(),v=[];
+if(type==="RSI")v=rsi(arr);
+if(type==="MACD")v=macd(arr);
+if(type==="Stochastic")v=stochastic();
+if(type==="ATR")v=atr();
+if(type==="CCI")v=cci();
+if(type==="ADX")v=adx();
+indicatorSeries.setData(seriesData(v));
+indicatorChart.timeScale().fitContent();
+}
+function clearOverlay(){overlaySeries.forEach(s=>mainChart.removeSeries(s));overlaySeries=[]}
+function drawOverlay(){
+if(!mainChart||!candles.length)return;
+clearOverlay();
+let type=document.getElementById("overlay").value,arr=closes();
+if(type==="none")return;
+function add(data,color){
+let s=mainChart.addLineSeries({color,lineWidth:2,priceLineVisible:false,lastValueVisible:false});
+s.setData(seriesData(data));overlaySeries.push(s);
+}
+if(type==="EMA")add(ema(arr,20),"#2874cc");
+if(type==="EMA50")add(ema(arr,50),"#2874cc");
+if(type==="EMA200")add(ema(arr,200),"#8e44ad");
+if(type==="SMA")add(sma(arr,20),"#2874cc");
+if(type==="BB"){
+let mid=sma(arr,20);
+let upper=[],lower=[];
+arr.forEach((v,i)=>{
+if(i<19){upper.push(null);lower.push(null);return}
+let slice=arr.slice(i-19,i+1),m=mid[i];
+let sd=Math.sqrt(slice.reduce((a,b)=>a+(b-m)**2,0)/20);
+upper.push(m+2*sd);lower.push(m-2*sd);
+});
+add(upper,"#2874cc");add(mid,"#777");add(lower,"#2874cc");
 }
 }
-
-function updateSelectedQuote(){
-const q=getQuote(selected);
-
-if(!q){
-document.getElementById("bid").textContent="—";
-document.getElementById("ask").textContent="—";
-document.getElementById("spread").textContent="—";
-return;
-}
-
-document.getElementById("bid").textContent=formatPrice(selected,q.bid);
-document.getElementById("ask").textContent=formatPrice(selected,q.ask);
-document.getElementById("spread").textContent=formatPrice(selected,q.ask-q.bid);
-
-const p=marketPrices[selected].price;
-document.getElementById("entryPrice").value=p.toFixed(
-selected.includes("JPY")?3:
-selected.includes("XAU")||selected.includes("XAG")?2:
-selected.includes("BTC")||selected.includes("ETH")?2:5
-);
-}
-
-// Simplified practice contract assumptions
-function contractSize(symbol){
-if(symbol.includes("XAU"))return 100;
-if(symbol.includes("XAG"))return 5000;
-if(symbol.includes("BTC")||symbol.includes("ETH"))return 1;
-if(["WTI","BRENT","NATURAL GAS"].includes(symbol))return 1000;
+function contract(s){
+if(s.includes("XAU"))return 100;
+if(s.includes("XAG"))return 5000;
+if(s.includes("BTC")||s.includes("ETH"))return 1;
 return 100000;
 }
-
-function calculatePL(trade,currentPrice){
-const difference=trade.side==="BUY"
-?currentPrice-trade.entry
-:trade.entry-currentPrice;
-
-let pnl=difference*contractSize(trade.symbol)*trade.lots;
-
-// For JPY-quoted FX pairs, approximate conversion to USD
-if(trade.symbol.endsWith("/JPY")){
-const usdJpy=marketPrices["USD/JPY"]?.price||150;
-pnl=pnl/usdJpy;
+function pnl(p){
+let q=quote(p.symbol);if(!q)return 0;
+let close=p.side==="BUY"?q.bid:q.ask;
+let v=(p.side==="BUY"?close-p.entry:p.entry-close)*contract(p.symbol)*p.lots;
+if(p.symbol.endsWith("/JPY"))v/=prices["USD/JPY"]?.price||150;
+return v;
 }
-
-// For EUR/GBP/AUD/NZD-quoted currencies, this simplified
-// simulator does not apply exact account-currency conversion.
-return pnl;
-}
-
-function currentPositionPrice(trade){
-const q=getQuote(trade.symbol);
-if(!q)return trade.entry;
-
-// Close BUY at bid and SELL at ask
-return trade.side==="BUY"?q.bid:q.ask;
-}
-
-function positionPL(trade){
-const price=currentPositionPrice(trade);
-return calculatePL(trade,price);
-}
-
 function openTrade(side){
-const lots=Number(document.getElementById("lots").value);
-const manualPrice=Number(document.getElementById("entryPrice").value);
-const quote=getQuote(selected);
-
-if(!quote&&!manualPrice){
-alert("Waiting for a market quote");
-return;
+let q=quote(selected),manual=+document.getElementById("entryPrice").value;
+if(!q&&!manual)return alert("Waiting for quote");
+let entry=q?(side==="BUY"?q.ask:q.bid):manual;
+let lots=+document.getElementById("lots").value,sl=+document.getElementById("sl").value||null,tp=+document.getElementById("tp").value||null;
+if(sl&&((side==="BUY"&&sl>=entry)||(side==="SELL"&&sl<=entry)))return alert("Invalid Stop Loss direction");
+if(tp&&((side==="BUY"&&tp<=entry)||(side==="SELL"&&tp>=entry)))return alert("Invalid Take Profit direction");
+let margin=lots*contract(selected)*entry/100;
+let used=positions.reduce((a,p)=>a+p.margin,0);
+let equity=balance+positions.reduce((a,p)=>a+pnl(p),0);
+if(margin>equity-used)return alert("Insufficient demo free margin");
+let p={id:Date.now()+Math.random(),symbol:selected,side,lots,entry,sl,tp,margin,time:new Date().toLocaleString()};
+positions.push(p);history.unshift({...p,status:"OPEN",closePrice:null,pnl:null});
+save();updateAccount();renderPositions();renderHistory();
 }
-
-if(!quote&&!confirm("No provider quote available. Open using manual demo price?"))return;
-
-const entry=quote?(side==="BUY"?quote.ask:quote.bid):manualPrice;
-const sl=Number(document.getElementById("sl").value)||null;
-const tp=Number(document.getElementById("tp").value)||null;
-
-if(sl&&((side==="BUY"&&sl>=entry)||(side==="SELL"&&sl<=entry))){
-alert("Stop Loss must be below entry for BUY and above entry for SELL");
-return;
+function closeTrade(id,reason="Closed"){
+let p=positions.find(x=>x.id===id);if(!p)return;
+let q=quote(p.symbol),price=q?(p.side==="BUY"?q.bid:q.ask):p.entry;
+let profit=pnl(p);balance+=profit;positions=positions.filter(x=>x.id!==id);
+let h=history.find(x=>x.id===id);if(h){h.status=reason;h.closePrice=price;h.pnl=profit;h.closedAt=new Date().toLocaleString()}
+save();updateAccount();renderPositions();renderHistory();
 }
-
-if(tp&&((side==="BUY"&&tp<=entry)||(side==="SELL"&&tp>=entry))){
-alert("Take Profit must be above entry for BUY and below entry for SELL");
-return;
-}
-
-const margin=lots*contractSize(selected)*entry/100;
-
-const used=positions.reduce((sum,p)=>sum+p.margin,0);
-const floating=positions.reduce((sum,p)=>sum+positionPL(p),0);
-const equity=balance+floating;
-const free=equity-used;
-
-if(margin>free){
-alert("Insufficient virtual free margin");
-return;
-}
-
-const trade={
-id:Date.now()+Math.random(),
-symbol:selected,
-side,
-lots,
-entry,
-sl,
-tp,
-margin,
-time:new Date().toLocaleString(),
-quoteSource:quote?"Twelve Data":"Manual Demo Quote"
-};
-
-positions.push(trade);
-history.unshift({...trade,status:"OPEN",closePrice:null,pnl:null});
-
-saveState();
-updateAccount();
-renderPositions();
-renderHistory();
-
-alert(side+" practice order opened for "+selected+" at "+formatPrice(selected,entry));
-}
-
-function closeTrade(id,reason="Manual Close"){
-const p=positions.find(x=>x.id===id);
-if(!p)return;
-
-const price=currentPositionPrice(p);
-const pnl=calculatePL(p,price);
-
-balance+=pnl;
-positions=positions.filter(x=>x.id!==id);
-
-const h=history.find(x=>x.id===id);
-if(h){
-h.status=reason;
-h.closePrice=price;
-h.pnl=pnl;
-h.closedAt=new Date().toLocaleString();
-}
-
-saveState();
-updateAccount();
-renderPositions();
-renderHistory();
-}
-
 function checkStops(){
-const toClose=[];
-
+let list=[];
 positions.forEach(p=>{
-const q=marketPrices[p.symbol];
-if(!q)return;
-
-const price=q.price;
-
-if(p.side==="BUY"){
-if(p.sl&&price<=p.sl)toClose.push([p.id,"Stop Loss"]);
-else if(p.tp&&price>=p.tp)toClose.push([p.id,"Take Profit"]);
-}else{
-if(p.sl&&price>=p.sl)toClose.push([p.id,"Stop Loss"]);
-else if(p.tp&&price<=p.tp)toClose.push([p.id,"Take Profit"]);
-}
+let q=prices[p.symbol];if(!q)return;
+if(p.side==="BUY"){if(p.sl&&q.price<=p.sl)list.push([p.id,"Stop Loss"]);else if(p.tp&&q.price>=p.tp)list.push([p.id,"Take Profit"])}
+else{if(p.sl&&q.price>=p.sl)list.push([p.id,"Stop Loss"]);else if(p.tp&&q.price<=p.tp)list.push([p.id,"Take Profit"])}
 });
-
-toClose.forEach(([id,reason])=>closeTrade(id,reason));
+list.forEach(x=>closeTrade(x[0],x[1]));
 }
-
 function updateAccount(){
-const used=positions.reduce((sum,p)=>sum+p.margin,0);
-const floating=positions.reduce((sum,p)=>sum+positionPL(p),0);
-const equity=balance+floating;
-const free=equity-used;
-const level=used>0?(equity/used)*100:null;
-
+let used=positions.reduce((a,p)=>a+p.margin,0),floating=positions.reduce((a,p)=>a+pnl(p),0),equity=balance+floating;
 document.getElementById("balance").textContent="$"+balance.toFixed(2);
 document.getElementById("topBalance").textContent=balance.toFixed(2);
 document.getElementById("equity").textContent="$"+equity.toFixed(2);
 document.getElementById("floating").textContent=(floating>=0?"+$":"-$")+Math.abs(floating).toFixed(2);
 document.getElementById("floating").className=floating>=0?"profit":"loss";
 document.getElementById("usedMargin").textContent="$"+used.toFixed(2);
-document.getElementById("freeMargin").textContent="$"+free.toFixed(2);
-document.getElementById("marginLevel").textContent=level===null?"—":level.toFixed(1)+"%";
+document.getElementById("freeMargin").textContent="$"+(equity-used).toFixed(2);
+document.getElementById("marginLevel").textContent=used?(equity/used*100).toFixed(1)+"%":"—";
 }
-
 function renderPositions(){
-const el=document.getElementById("positions");
-
-if(!positions.length){
-el.innerHTML='<tr><td colspan="9">No open positions</td></tr>';
-return;
+let el=document.getElementById("positions");
+if(!positions.length){el.innerHTML='<tr><td colspan="9">No open positions</td></tr>';return}
+el.innerHTML=positions.map(p=>`<tr><td>${p.symbol}</td><td>${p.side}</td><td>${p.lots}</td><td>${fmt(p.symbol,p.entry)}</td><td>${prices[p.symbol]?fmt(p.symbol,prices[p.symbol].price):"—"}</td><td class="${pnl(p)>=0?'profit':'loss'}">${pnl(p)>=0?'+$':'-$'}${Math.abs(pnl(p)).toFixed(2)}</td><td>${p.sl||"—"}</td><td>${p.tp||"—"}</td><td><button class="red" onclick="closeTrade(${p.id})">Close</button></td></tr>`).join("");
 }
-
-el.innerHTML=positions.map(p=>{
-const current=currentPositionPrice(p);
-const pnl=positionPL(p);
-
-return `<tr>
-<td>${p.symbol}</td>
-<td>${p.side}</td>
-<td>${p.lots}</td>
-<td>${formatPrice(p.symbol,p.entry)}</td>
-<td>${formatPrice(p.symbol,current)}</td>
-<td class="${pnl>=0?'profit':'loss'}">${pnl>=0?'+$':'-$'}${Math.abs(pnl).toFixed(2)}</td>
-<td>${p.sl||"—"}</td>
-<td>${p.tp||"—"}</td>
-<td><button class="sell" onclick="closeTrade(${p.id})">Close</button></td>
-</tr>`;
-}).join("");
-}
-
 function renderHistory(){
-const el=document.getElementById("history");
-
-if(!history.length){
-el.innerHTML='<tr><td colspan="8">No history available</td></tr>';
-return;
+let el=document.getElementById("history");
+if(!history.length){el.innerHTML='<tr><td colspan="8">No history available</td></tr>';return}
+el.innerHTML=history.map(p=>`<tr><td>${p.symbol}</td><td>${p.side}</td><td>${p.lots}</td><td>${fmt(p.symbol,p.entry)}</td><td>${p.closePrice?fmt(p.symbol,p.closePrice):"—"}</td><td>${p.closedAt||p.time}</td><td>${p.pnl===null||p.pnl===undefined?"—":(p.pnl>=0?"+$":"-$")+Math.abs(p.pnl).toFixed(2)}</td><td>${p.status}</td></tr>`).join("");
 }
-
-el.innerHTML=history.map(p=>`
-<tr>
-<td>${p.symbol}</td>
-<td>${p.side}</td>
-<td>${p.lots}</td>
-<td>${formatPrice(p.symbol,p.entry)}</td>
-<td>${p.closePrice?formatPrice(p.symbol,p.closePrice):"—"}</td>
-<td>${p.closedAt||p.time}</td>
-<td class="${p.pnl===null||p.pnl===undefined?'':p.pnl>=0?'profit':'loss'}">${p.pnl===null||p.pnl===undefined?'—':(p.pnl>=0?'+$':'-$')+Math.abs(p.pnl).toFixed(2)}</td>
-<td>${p.status}</td>
-</tr>`).join("");
-}
-
 function resetAccount(){
-if(!confirm("Reset demo account balance and remove all practice trades?"))return;
-
-balance=10000;
-positions=[];
-history=[];
-saveState();
-updateAccount();
-renderPositions();
-renderHistory();
+if(!confirm("Reset demo account and all trades?"))return;
+balance=10000;positions=[];history=[];save();updateAccount();renderPositions();renderHistory();
 }
-
-function refreshPositionMarkets(){
-const symbols=[...new Set(positions.map(p=>p.symbol))];
-
-symbols.forEach(symbol=>{
-if(symbol!==selected)fetchMarketPrice(symbol);
-});
+function refreshPositions(){
+[...new Set(positions.map(p=>p.symbol))].forEach(s=>{if(s!==selected)fetchPrice(s)});
 }
 
 renderCategories();
+createChart();
 renderMarkets();
-selectMarket("EUR/USD");
 updateAccount();
 renderPositions();
 renderHistory();
+selectMarket("EUR/USD");
 
-// Refresh selected quote and open-position symbols
-setInterval(()=>{
-fetchMarketPrice(selected);
-refreshPositionMarkets();
-},REFRESH_MS);
+setInterval(async()=>{
+if(pollBusy)return;
+pollBusy=true;
+try{await fetchPrice(selected);refreshPositions()}finally{pollBusy=false}
+},5000);
 
-// Recalculate floating P/L every second using latest cached quotes
-setInterval(()=>{
-updateAccount();
-renderPositions();
-},1000);
+setInterval(()=>{updateAccount();renderPositions()},1000);
 </script>
-
 </body>
 </html>
