@@ -1,164 +1,1180 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTAGE FX | Explore Global Markets</title>
-<meta name="description" content="Explore forex, gold, commodities and global financial markets with VANTAGE FX. Practise trading with a demo account.">
+<title>VANTAGE FX | Global Markets & Demo Trading</title>
+<meta name="description" content="Explore forex, metals and energy markets. Practise trading in the VANTAGE FX virtual demo terminal.">
+<meta name="theme-color" content="#071a17">
+
 <style>
 :root {
-  --green:#087a50;
-  --dark:#064b34;
-  --light:#e8f5ed;
-  --bg:#f6f9f7;
-  --text:#172a20;
-  --muted:#65756b;
-  --border:#dfe8e2;
+  --dark: #071a17;
+  --dark2: #0c2921;
+  --green: #19c38a;
+  --lime: #b9f36b;
+  --paper: #f4f8f5;
+  --muted: #a9beb2;
+  --line: #dce7e1;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
-.logo{font-size:24px;font-weight:900;color:var(--green);letter-spacing:1px}
-.logo span{color:var(--text)}
-nav{display:flex;align-items:center;gap:25px}
-nav a{text-decoration:none;color:#405247;font-size:14px;font-weight:600}
-.btn{display:inline-block;border:0;border-radius:8px;padding:13px 22px;font-weight:700;text-decoration:none;cursor:pointer}
-.primary{background:var(--green);color:white}
-.primary:hover{background:var(--dark)}
-.outline{border:1px solid var(--green);color:var(--green);background:white}
-.hero{padding:85px 7%;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;background:linear-gradient(120deg,#fff 60%,#e3f3e9)}
-.tag{color:var(--green);font-weight:800;font-size:13px;letter-spacing:2px}
-h1{font-size:clamp(38px,5vw,60px);line-height:1.13;margin:20px 0}
-h1 span{color:var(--green)}
-.hero p{font-size:17px;color:var(--muted);max-width:580px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin:28px 0}
-.card{background:white;padding:28px;border:1px solid var(--border);border-radius:16px;box-shadow:0 15px 45px #164d2b10}
-.card h3{margin-bottom:12px}
-.market{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--border)}
-.market:last-child{border:0}
-.green{color:var(--green);font-weight:700}
-section{padding:70px 7%}
-.title{text-align:center;font-size:34px;margin-bottom:10px}
-.subtitle{text-align:center;color:var(--muted);margin-bottom:35px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feature{background:white;border:1px solid var(--border);padding:28px;border-radius:13px}
-.feature h3{margin:12px 0}
-.feature p{color:var(--muted)}
-.banner{background:var(--dark);color:white;text-align:center;padding:55px 7%}
-.banner p{color:#d3e5da;margin:15px 0 25px}
-footer{background:white;padding:35px 7%;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
-footer h3{color:var(--green);margin-bottom:10px}
-.disclaimer{margin-top:20px;font-size:12px}
-@media(max-width:800px){
-header{padding:14px 5%}
-nav{gap:10px}
-nav a{display:none}
-.hero{grid-template-columns:1fr;padding:55px 6%}
-.grid{grid-template-columns:1fr}
-section{padding:50px 6%}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Inter, Segoe UI, Arial, sans-serif;
+  background: var(--paper);
+  color: #12271e;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.wrap {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+
+/* TOP BAR */
+
+.topline {
+  background: #04110e;
+  color: #c2d5ca;
+  font-size: 11px;
+  padding: 8px 0;
+}
+
+.topline .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.topline b {
+  color: var(--lime);
+  letter-spacing: 1px;
+}
+
+/* NAVIGATION */
+
+header {
+  background: var(--dark);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid #244337;
+}
+
+.nav {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.brand span {
+  color: var(--green);
+}
+
+.mark {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(140deg, var(--lime), var(--green));
+  color: #062018;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+  color: #d1e0d8;
+  font-weight: 600;
+}
+
+.links a:hover {
+  color: var(--lime);
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 17px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--green);
+  color: #052018;
+}
+
+.primary:hover {
+  background: var(--lime);
+}
+
+.outline {
+  border-color: #476457;
+  color: white;
+}
+
+.menu {
+  display: none;
+  background: none;
+  border: 1px solid #476457;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 19px;
+}
+
+/* HERO */
+
+.hero {
+  background:
+    radial-gradient(ellipse at 80% 20%, #174b39, transparent 36%),
+    linear-gradient(115deg, #071a17, #0c2a21);
+  color: white;
+  padding: 76px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.kicker {
+  font-size: 11px;
+  color: var(--lime);
+  font-weight: 850;
+  letter-spacing: 2.3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(40px, 5.5vw, 67px);
+  line-height: 1.06;
+  letter-spacing: -2px;
+  margin: 19px 0;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--lime);
+}
+
+.lead {
+  font-size: 16px;
+  color: #c1d4c9;
+  max-width: 550px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 27px 0 18px;
+}
+
+.small {
+  font-size: 11px;
+  color: #91aa9d;
+}
+
+/* MARKET SNAPSHOT */
+
+.snapshot {
+  background: #0a211a;
+  border: 1px solid #2b5040;
+  border-radius: 17px;
+  padding: 22px;
+  box-shadow: 0 25px 70px #0004;
+}
+
+.snaphead {
+  display: flex;
+  justify-content: space-between;
+  color: #a9c1b4;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.demo {
+  color: var(--lime);
+  font-weight: 800;
+}
+
+.pair {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+}
+
+.pair h2 {
+  font-size: 25px;
+}
+
+.pair small {
+  color: #91aa9d;
+}
+
+.pair b {
+  font-size: 24px;
+  color: var(--lime);
+}
+
+.chart {
+  height: 175px;
+  margin: 17px 0;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 43px, #1c3a2d 44px),
+    repeating-linear-gradient(to right, transparent 0 64px, #1c3a2d 65px);
+  border-top: 1px solid #244436;
+  border-bottom: 1px solid #244436;
+}
+
+.chart svg {
+  width: 100%;
+  height: 100%;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.stat {
+  background: #102e23;
+  padding: 11px;
+  border-radius: 7px;
+}
+
+.stat small {
+  display: block;
+  font-size: 10px;
+  color: #94ab9e;
+}
+
+.stat b {
+  font-size: 14px;
+  color: white;
+}
+
+/* MARKET TICKER */
+
+.ticker {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.tick {
+  padding: 16px 20px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+
+.tick:first-child {
+  border-left: 1px solid var(--line);
+}
+
+.tick b {
+  font-size: 13px;
+}
+
+.tick small {
+  display: block;
+  color: #788a80;
+  font-size: 10px;
+}
+
+.tick span {
+  font-size: 11px;
+  color: #14835e;
+  font-weight: 800;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 75px 0;
+}
+
+.heading {
+  text-align: center;
+  max-width: 690px;
+  margin: 0 auto 38px;
+}
+
+.heading .kicker {
+  color: #16865f;
+}
+
+.heading h2 {
+  font-size: clamp(29px, 4vw, 43px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin: 12px 0;
+}
+
+.heading p {
+  color: #718177;
+  font-size: 14px;
+}
+
+/* MARKET CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 23px;
+  transition: .2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 35px #0d382012;
+}
+
+.icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #e5f5ec;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.card p {
+  color: #718177;
+  font-size: 13px;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.tags span {
+  background: #f1f5f2;
+  border: 1px solid #e1eae4;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 10px;
+  font-weight: 750;
+  color: #52675b;
+}
+
+/* PLATFORM */
+
+.platform {
+  background: #eaf2ed;
+}
+
+.platform-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.platform-copy .kicker {
+  color: #16865f;
+}
+
+.platform-copy h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.13;
+  margin: 12px 0 17px;
+}
+
+.platform-copy p {
+  color: #6c7d72;
+  font-size: 14px;
+}
+
+.checks {
+  display: grid;
+  gap: 12px;
+  margin: 23px 0;
+  color: #2b4839;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.checks span:before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  background: #d2f2df;
+  color: #14835e;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+/* TERMINAL PREVIEW */
+
+.terminal {
+  background: #071a17;
+  color: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 24px 55px #0c34221a;
+}
+
+.termhead {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #234034;
+  padding-bottom: 14px;
+  font-size: 12px;
+}
+
+.termhead b {
+  font-size: 15px;
+}
+
+.badge {
+  background: #173c2d;
+  color: var(--lime);
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 9px;
+}
+
+.termrow {
+  display: grid;
+  grid-template-columns: 1fr 145px;
+  gap: 12px;
+  padding-top: 14px;
+}
+
+.termchart {
+  height: 220px;
+  border: 1px solid #234034;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 43px, #183429 44px),
+    repeating-linear-gradient(to right, transparent 0 52px, #183429 53px);
+}
+
+.termchart svg {
+  width: 100%;
+  height: 100%;
+}
+
+.order {
+  background: #10271f;
+  border-radius: 8px;
+  padding: 13px;
+  font-size: 11px;
+}
+
+.order small {
+  display: block;
+  color: #91a99d;
+  margin-bottom: 5px;
+}
+
+.order b {
+  font-size: 18px;
+}
+
+.buy-sell {
+  display: flex;
+  gap: 6px;
+  margin-top: 15px;
+}
+
+.buy-sell span {
+  flex: 1;
+  text-align: center;
+  padding: 8px;
+  border-radius: 5px;
+  background: #0c9a65;
+  font-weight: 800;
+}
+
+.buy-sell span:last-child {
+  background: #d14c56;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.step {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.num {
+  width: 35px;
+  height: 35px;
+  background: var(--dark);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.step h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.step p {
+  font-size: 13px;
+  color: #718177;
+}
+
+/* FAQ */
+
+.faq {
+  max-width: 800px;
+  margin: auto;
+}
+
+details {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 17px 20px;
+  margin: 10px 0;
+}
+
+summary {
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+details p {
+  font-size: 13px;
+  color: #6b7b71;
+  margin-top: 12px;
+}
+
+/* CTA */
+
+.cta {
+  background: var(--dark);
+  color: white;
+  padding: 55px 0;
+}
+
+.cta-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.cta h2 {
+  font-size: clamp(27px, 4vw, 39px);
+  line-height: 1.15;
+}
+
+.cta p {
+  color: #a9beb2;
+  margin-top: 9px;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+  background: #04110e;
+  color: #9eb4a8;
+  padding: 40px 0 22px;
+}
+
+.footgrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 30px;
+}
+
+.footbrand {
+  color: white;
+  margin-bottom: 13px;
+}
+
+.footgrid p {
+  font-size: 12px;
+  max-width: 360px;
+}
+
+.footgrid h4 {
+  font-size: 12px;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.footlinks {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.footlinks a:hover {
+  color: var(--lime);
+}
+
+.legal {
+  border-top: 1px solid #1b342a;
+  margin-top: 27px;
+  padding-top: 18px;
+  font-size: 10px;
+  line-height: 1.7;
+  color: #71877b;
+}
+
+.copy {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+  font-size: 10px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .links {
+    gap: 13px;
+  }
+
+  .hero-grid,
+  .platform-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ticks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tick:nth-child(3) {
+    border-left: 1px solid var(--line);
+  }
+}
+
+@media(max-width:650px) {
+  .nav {
+    height: 64px;
+  }
+
+  .links,
+  .actions .outline {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  h1 {
+    letter-spacing: -1.3px;
+  }
+
+  .cards,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .tick {
+    padding: 12px 9px;
+  }
+
+  .tick span {
+    font-size: 9px;
+  }
+
+  section {
+    padding: 58px 0;
+  }
+
+  .termrow {
+    grid-template-columns: 1fr;
+  }
+
+  .order {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .buy-sell {
+    margin: 0;
+  }
+
+  .footgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footgrid > div:first-child {
+    grid-column: 1/-1;
+  }
+
+  .cta-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .snapshot {
+    padding: 15px;
+  }
 }
 </style>
 </head>
+
 <body>
 
+<div class="topline">
+  <div class="wrap">
+    <span><b>VANTAGE FX</b> &nbsp; GLOBAL MARKETS & DEMO PLATFORM</span>
+    <span>Practice with virtual funds · No real-money trading</span>
+  </div>
+</div>
+
 <header>
-<div class="logo">VANTAGE <span>FX</span></div>
-<nav>
-<a href="#markets">Markets</a>
-<a href="#platform">Platform</a>
-<a href="#about">About</a>
-<a href="client-portal.html" class="btn outline">Client Login</a>
-<a href="demo.html" class="btn primary">Try Demo</a>
-</nav>
+  <div class="wrap nav">
+
+    <a class="brand" href="index.html">
+      <span class="mark">V</span> VANTAGE <span>FX</span>
+    </a>
+
+    <nav class="links">
+      <a href="#markets">Markets</a>
+      <a href="#platform">Platform</a>
+      <a href="#how">How It Works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="actions">
+      <a class="btn outline" href="client-portal.html">Client Login</a>
+      <a class="btn primary" href="demo.html">Launch Web Terminal ↗</a>
+    </div>
+
+    <button class="menu" onclick="toggleNav()">☰</button>
+
+  </div>
+
+  <div id="mobileNav" style="display:none;background:#0c2921;padding:13px 4%">
+    <a href="#markets">Markets</a> ·
+    <a href="#platform">Platform</a> ·
+    <a href="#how">How It Works</a> ·
+    <a href="#faq">FAQ</a> ·
+    <a href="client-portal.html">Login</a> ·
+    <a href="demo.html">Demo Terminal</a>
+  </div>
 </header>
 
 <main>
-<div class="hero">
+
+<section class="hero">
+<div class="wrap hero-grid">
+
 <div>
-<div class="tag">DISCOVER GLOBAL FINANCIAL MARKETS</div>
-<h1>Explore the Markets<br>with <span>Confidence</span></h1>
-<p>Discover forex, gold, oil and other popular markets in one easy-to-use trading experience. Follow price movements, explore trading tools and practise with virtual funds.</p>
-<div class="actions">
-<a href="demo.html" class="btn primary">Start Demo Trading →</a>
-<a href="client-portal.html" class="btn outline">Client Login</a>
-</div>
-<p style="font-size:12px">Demo trading uses virtual funds and does not involve real money.</p>
+  <div class="kicker">Explore global markets · Your way</div>
+
+  <h1>Trade the markets.<br>
+  <em>Learn with confidence.</em></h1>
+
+  <p class="lead">
+  A clean, modern market experience for exploring forex, metals and energy.
+  Discover market tools and practise your strategy in a browser-based demo
+  terminal using virtual funds.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn primary" href="demo.html">Start Demo Trading →</a>
+    <a class="btn outline" href="#markets">Explore Markets</a>
+  </div>
+
+  <p class="small">Demo experience only · Virtual balance · No real-money orders</p>
 </div>
 
-<div class="card">
-<h3>Explore Popular Markets</h3>
-<p style="font-size:13px;color:var(--muted);margin-bottom:15px">Market overview preview</p>
-<div class="market"><b>EUR/USD</b><span>Euro / US Dollar</span><span class="green">Forex</span></div>
-<div class="market"><b>GBP/USD</b><span>British Pound / US Dollar</span><span class="green">Forex</span></div>
-<div class="market"><b>USD/JPY</b><span>US Dollar / Japanese Yen</span><span class="green">Forex</span></div>
-<div class="market"><b>XAU/USD</b><span>Gold / US Dollar</span><span class="green">Metals</span></div>
-<div class="market"><b>WTI Oil</b><span>Crude Oil</span><span class="green">Energy</span></div>
+<div class="snapshot">
+
+  <div class="snaphead">
+    <span>MARKET SNAPSHOT · EUR/USD</span>
+    <span class="demo">● DEMO PREVIEW</span>
+  </div>
+
+  <div class="pair">
+    <div>
+      <h2>Euro / US Dollar</h2>
+      <small>Forex · Illustrative market view</small>
+    </div>
+    <b>EUR/USD</b>
+  </div>
+
+  <div class="chart">
+    <svg viewBox="0 0 600 180" preserveAspectRatio="none">
+      <polyline points="0,150 35,130 62,142 92,105 120,117 150,90 180,103 210,76 245,92 270,55 305,68 330,45 360,61 390,35 420,55 450,24 480,40 510,18 540,33 570,12 600,22"
+      fill="none" stroke="#b9f36b" stroke-width="3"/>
+    </svg>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Markets</small><b>Forex & more</b></div>
+    <div class="stat"><small>Trading mode</small><b>Practice</b></div>
+    <div class="stat"><small>Funds</small><b>Virtual USD</b></div>
+  </div>
+
+</div>
+</div>
+</section>
+
+<div class="ticker">
+<div class="wrap ticks">
+
+<div class="tick">
+  <div><b>EUR/USD</b><small>Forex</small></div>
+  <span>Currency pair ↗</span>
+</div>
+
+<div class="tick">
+  <div><b>GBP/USD</b><small>Forex</small></div>
+  <span>Currency pair ↗</span>
+</div>
+
+<div class="tick">
+  <div><b>XAU/USD</b><small>Gold</small></div>
+  <span>Metal market ↗</span>
+</div>
+
+<div class="tick">
+  <div><b>WTI Oil</b><small>Energy</small></div>
+  <span>Energy market ↗</span>
+</div>
+
 </div>
 </div>
 
 <section id="markets">
-<h2 class="title">Discover the Markets</h2>
-<p class="subtitle">Explore different financial markets and understand how prices move</p>
-<div class="grid">
-<div class="feature">
-<h2>🌐</h2>
-<h3>Forex Trading</h3>
-<p>Explore currency pairs such as EUR/USD, GBP/USD and USD/JPY. Learn how exchange rates change throughout the trading day.</p>
+<div class="wrap">
+
+<div class="heading">
+  <div class="kicker">Markets at a glance</div>
+  <h2>Explore the instruments<br>that move the world</h2>
+  <p>Learn about popular market categories and follow price movements in the demo terminal.</p>
 </div>
-<div class="feature">
-<h2>🥇</h2>
-<h3>Gold & Silver</h3>
-<p>Follow precious metals and explore the factors that can influence their market prices.</p>
-</div>
-<div class="feature">
-<h2>🛢️</h2>
-<h3>Energy Markets</h3>
-<p>Discover popular energy markets including crude oil and natural gas through market charts.</p>
+
+<div class="cards">
+
+<article class="card">
+  <div class="icon">🌐</div>
+  <h3>Forex</h3>
+  <p>Explore currency pairs and understand how exchange rates respond to global news and market activity.</p>
+  <div class="tags">
+    <span>EUR/USD</span><span>GBP/USD</span>
+    <span>USD/JPY</span><span>AUD/USD</span>
+  </div>
+</article>
+
+<article class="card">
+  <div class="icon">🥇</div>
+  <h3>Metals</h3>
+  <p>Follow precious metals and learn about the factors that can influence their prices.</p>
+  <div class="tags"><span>XAU/USD</span><span>XAG/USD</span></div>
+</article>
+
+<article class="card">
+  <div class="icon">🛢️</div>
+  <h3>Energy</h3>
+  <p>Discover energy instruments such as crude oil and natural gas through market charts.</p>
+  <div class="tags">
+    <span>WTI Oil</span><span>Brent Oil</span><span>Natural Gas</span>
+  </div>
+</article>
+
 </div>
 </div>
 </section>
 
-<section id="platform" style="background:var(--light)">
-<h2 class="title">A Trading Platform Made Clear</h2>
-<p class="subtitle">Explore the tools and services available in the VANTAGE FX platform preview</p>
-<div class="grid">
-<div class="feature">
-<h3>📈 Easy-to-Read Charts</h3>
-<p>Follow market price movements with clear charts and different time intervals.</p>
+<section class="platform" id="platform">
+<div class="wrap platform-grid">
+
+<div class="platform-copy">
+  <div class="kicker">Your browser-based trading workspace</div>
+  <h2>Tools to explore.<br>Room to practise.</h2>
+
+  <p>
+  Move from market discovery to a hands-on demo experience.
+  Review charts, switch timeframes, study indicators and test
+  practice orders in one place.
+  </p>
+
+  <div class="checks">
+    <span>Interactive price chart and time intervals</span>
+    <span>Technical indicator and overlay options</span>
+    <span>Virtual account, positions and practice history</span>
+    <span>Responsive layout for desktop and mobile</span>
+  </div>
+
+  <a class="btn primary" href="demo.html">Open Demo Terminal →</a>
 </div>
-<div class="feature">
-<h3>💻 Demo Trading</h3>
-<p>Practise using virtual funds and become familiar with the trading terminal without risking real money.</p>
-</div>
-<div class="feature">
-<h3>👤 Client Portal</h3>
-<p>Explore your profile, account overview, trading history and available account services in one place.</p>
+
+<div class="terminal">
+
+  <div class="termhead">
+    <b>VANTAGE FX / Web Terminal</b>
+    <span class="badge">PRACTICE MODE</span>
+  </div>
+
+  <div class="termrow">
+
+    <div class="termchart">
+      <svg viewBox="0 0 420 220" preserveAspectRatio="none">
+        <polyline points="0,170 25,148 48,160 70,125 95,138 115,105 140,120 165,78 190,100 215,65 245,88 270,50 300,72 325,37 350,54 375,28 400,40 420,18"
+        fill="none" stroke="#19c38a" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <div class="order">
+      <div><small>Instrument</small><b>EUR/USD</b></div>
+      <div><small>Demo balance</small><b>$10,000</b></div>
+      <div><small>Mode</small><b style="color:var(--lime)">Virtual</b></div>
+
+      <div class="buy-sell">
+        <span>BUY</span>
+        <span>SELL</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="small" style="margin-top:12px">
+  Illustrative interface preview · Not a live order book
+  </p>
+
 </div>
 </div>
 </section>
 
-<section id="about">
-<h2 class="title">Welcome to VANTAGE FX</h2>
-<p class="subtitle">A modern platform concept designed to make exploring global markets easier</p>
-<div class="card" style="max-width:850px;margin:auto">
-<p>VANTAGE FX brings market information, chart tools and a demo trading experience together in one convenient interface. Whether you are learning about currency pairs or exploring commodity markets, the platform is designed to help you navigate with clarity.</p>
-<p style="margin-top:15px">Start with a demo account to explore the trading interface and understand how simulated orders work.</p>
+<section id="how">
+<div class="wrap">
+
+<div class="heading">
+  <div class="kicker">Getting started</div>
+  <h2>Three simple steps to practise</h2>
+  <p>Explore the platform without depositing funds or placing real orders.</p>
+</div>
+
+<div class="steps">
+
+<article class="step">
+  <div class="num">01</div>
+  <h3>Explore markets</h3>
+  <p>Browse currency pairs, metals and energy instruments to find markets you want to study.</p>
+</article>
+
+<article class="step">
+  <div class="num">02</div>
+  <h3>Open the demo terminal</h3>
+  <p>Launch the browser-based chart workspace and review prices, timeframes and indicators.</p>
+</article>
+
+<article class="step">
+  <div class="num">03</div>
+  <h3>Practise with virtual funds</h3>
+  <p>Test simulated BUY and SELL orders, manage demo positions and review practice history.</p>
+</article>
+
+</div>
 </div>
 </section>
 
-<div class="banner">
-<h2>Ready to Explore the Markets?</h2>
-<p>Start with virtual funds and experience the demo trading terminal.</p>
-<a href="demo.html" class="btn primary" style="background:white;color:var(--dark)">Explore Demo Trading →</a>
+<section id="faq" style="background:#edf4ef">
+<div class="wrap">
+
+<div class="heading">
+  <div class="kicker">Questions, answered</div>
+  <h2>A few things to know</h2>
+  <p>Clear information about this platform preview and demo experience.</p>
 </div>
+
+<div class="faq">
+
+<details>
+  <summary>Does VANTAGE FX execute real trades?</summary>
+  <p>No. This project is a market exploration and demo trading prototype. It does not execute trades through a broker or accept real-money deposits.</p>
+</details>
+
+<details>
+  <summary>Are demo funds real money?</summary>
+  <p>No. Demo balance and practice orders are virtual, have no cash value and cannot be deposited or withdrawn.</p>
+</details>
+
+<details>
+  <summary>Is market data guaranteed to be live?</summary>
+  <p>Data availability depends on the connected provider and backend. Some charts or quotes may be delayed, indicative or simulated.</p>
+</details>
+
+<details>
+  <summary>Can I use the platform on mobile?</summary>
+  <p>The website and demo interface are designed to adapt to desktop, tablet and mobile screens. A larger screen may be more comfortable for chart analysis.</p>
+</details>
+
+<details>
+  <summary>Is this a licensed brokerage service?</summary>
+  <p>No brokerage service is offered by this prototype. Real brokerage, customer funds, identity verification and trade execution require appropriate regulated providers, compliance and secure integrations.</p>
+</details>
+
+</div>
+</div>
+</section>
+
+<div class="cta">
+<div class="wrap cta-inner">
+  <div>
+    <h2>Ready to explore your next market?</h2>
+    <p>Open the demo terminal and start practising with virtual funds.</p>
+  </div>
+  <a class="btn primary" href="demo.html">Launch Demo Terminal ↗</a>
+</div>
+</div>
+
 </main>
 
 <footer>
-<h3>VANTAGE FX</h3>
-<p>Explore Global Markets · Forex · Metals · Energy</p>
-<p class="disclaimer">Risk Notice: Trading leveraged financial products involves significant risk and may not be suitable for everyone. This website is a platform prototype and does not provide brokerage services or execute real trades. Demo funds are virtual and have no cash value. Market information may be delayed or simulated. Real trading, account services, payments and identity verification require appropriate provider integrations and regulatory compliance.</p>
-<p style="margin-top:15px">© 2026 VANTAGE FX. All rights reserved.</p>
+<div class="wrap">
+
+<div class="footgrid">
+
+<div>
+  <div class="brand footbrand"><span class="mark">V</span> VANTAGE <span>FX</span></div>
+  <p>Explore global markets with a modern market learning and demo trading experience.</p>
+</div>
+
+<div>
+  <h4>EXPLORE</h4>
+  <div class="footlinks">
+    <a href="#markets">Markets</a>
+    <a href="#platform">Platform</a>
+    <a href="#how">How It Works</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</div>
+
+<div>
+  <h4>PLATFORM</h4>
+  <div class="footlinks">
+    <a href="demo.html">Demo Web Terminal</a>
+    <a href="client-portal.html">Client Portal</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div>
+
+</div>
+
+<div class="legal">
+<b>Risk & platform notice:</b>
+Trading leveraged financial products involves significant risk and may not be suitable for everyone.
+VANTAGE FX in this project is a website prototype for market exploration and simulated practice;
+it is not a brokerage, does not provide investment advice, and does not execute real trades or
+accept customer funds. Demo funds are virtual and have no cash value. Market information may be
+delayed, indicative or simulated. Any future real-money services, payments, identity verification
+or trade execution require appropriate licensed providers, regulatory compliance, security controls
+and legal review.
+</div>
+
+<div class="copy">
+  <span>© 2026 VANTAGE FX. All rights reserved.</span>
+  <span>Practice first · Understand the risk</span>
+</div>
+
+</div>
 </footer>
+
+<script>
+function toggleNav() {
+  let n = document.getElementById('mobileNav');
+  n.style.display = n.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+
 </body>
 </html>
