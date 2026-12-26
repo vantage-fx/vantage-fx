@@ -4,92 +4,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTAGE FX | Global Trading</title>
-<meta name="description" content="VANTAGE FX - Professional forex and commodity trading platform">
-<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<title>VANTAGE FX | Explore Global Markets</title>
+<meta name="description" content="Explore forex, gold, commodities and global financial markets with VANTAGE FX. Practise trading with a demo account.">
 <style>
-:root{
---green:#087d45;
---darkgreen:#075c35;
---lime:#e7f6ed;
---white:#fff;
---bg:#f5f8f6;
---text:#172b20;
---muted:#758279;
---border:#e1e9e3;
+:root {
+  --green:#087a50;
+  --dark:#064b34;
+  --light:#e8f5ed;
+  --bg:#f6f9f7;
+  --text:#172a20;
+  --muted:#65756b;
+  --border:#dfe8e2;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,select{font:inherit}
-button{cursor:pointer}
-header{
-height:76px;background:#fff;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;padding:0 6%;
-position:sticky;top:0;z-index:10
-}
-.logo{font-size:25px;font-weight:900;color:var(--green);letter-spacing:1px}
-.logo span{color:#1b2a21}
-nav{display:flex;gap:26px;align-items:center}
-nav a{text-decoration:none;color:#435248;font-size:14px}
-.btn{padding:12px 22px;border:0;border-radius:7px;font-weight:bold}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:white;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:900;color:var(--green);letter-spacing:1px}
+.logo span{color:var(--text)}
+nav{display:flex;align-items:center;gap:25px}
+nav a{text-decoration:none;color:#405247;font-size:14px;font-weight:600}
+.btn{display:inline-block;border:0;border-radius:8px;padding:13px 22px;font-weight:700;text-decoration:none;cursor:pointer}
 .primary{background:var(--green);color:white}
-.primary:hover{background:var(--darkgreen)}
-.outline{background:white;border:1px solid var(--green);color:var(--green)}
-.hero{padding:90px 7%;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;background:linear-gradient(120deg,#fff 65%,#e8f7ed)}
-.tag{color:var(--green);font-size:13px;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:54px;line-height:1.12;margin:20px 0}
-.hero h1 span{color:var(--green)}
-.hero p{font-size:17px;color:var(--muted);line-height:1.8;max-width:550px}
-.actions{display:flex;gap:14px;margin-top:30px}
-.hero-card{background:#fff;border:1px solid var(--border);padding:26px;border-radius:18px;box-shadow:0 20px 60px #174e2c12}
-.market-row{display:flex;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--border)}
-.market-row:last-child{border:0}
-.up{color:var(--green);font-weight:bold}
+.primary:hover{background:var(--dark)}
+.outline{border:1px solid var(--green);color:var(--green);background:white}
+.hero{padding:85px 7%;display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;background:linear-gradient(120deg,#fff 60%,#e3f3e9)}
+.tag{color:var(--green);font-weight:800;font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.13;margin:20px 0}
+h1 span{color:var(--green)}
+.hero p{font-size:17px;color:var(--muted);max-width:580px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin:28px 0}
+.card{background:white;padding:28px;border:1px solid var(--border);border-radius:16px;box-shadow:0 15px 45px #164d2b10}
+.card h3{margin-bottom:12px}
+.market{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--border)}
+.market:last-child{border:0}
+.green{color:var(--green);font-weight:700}
 section{padding:70px 7%}
-.section-title{text-align:center;font-size:32px;margin-bottom:15px}
-.section-desc{text-align:center;color:var(--muted);margin-bottom:35px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feature{background:#fff;border:1px solid var(--border);padding:28px;border-radius:12px}
-.feature h3{margin:15px 0}
-.feature p{color:var(--muted);line-height:1.6}
-footer{padding:30px 7%;background:#fff;border-top:1px solid var(--border);color:var(--muted)}
-.page{display:none;padding:35px 5%;min-height:80vh}
-.page.active{display:block}
-.auth-box{max-width:470px;margin:40px auto;background:#fff;padding:35px;border-radius:14px;border:1px solid var(--border)}
-.auth-box h2{margin-bottom:10px}
-.auth-box p{color:var(--muted);margin-bottom:25px}
-label{display:block;font-size:13px;font-weight:bold;margin:16px 0 8px}
-input,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:7px;background:#fff}
-.auth-box button{width:100%;margin-top:20px}
-.small{text-align:center;margin-top:18px;color:var(--muted);font-size:14px}
-.small a{color:var(--green);cursor:pointer}
-.terminal{display:grid;grid-template-columns:240px 1fr;gap:20px}
-.sidebar,.panel{background:#fff;border:1px solid var(--border);border-radius:12px;padding:20px}
-.sidebar button{width:100%;text-align:left;padding:14px;border:0;background:white;border-radius:7px;margin:4px 0;color:#425248}
-.sidebar button:hover{background:var(--lime);color:var(--green)}
-.account-summary{display:flex;gap:25px;flex-wrap:wrap;margin-bottom:20px}
-.stat{background:#fff;border:1px solid var(--border);padding:18px 25px;border-radius:10px;min-width:160px}
-.stat small{color:var(--muted)}
-.stat h2{margin-top:10px}
-.chart-top{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
-.chart-top select{width:auto}
-#chart{height:430px;width:100%}
-.trading-grid{display:grid;grid-template-columns:1fr 270px;gap:20px}
-.order-box button{width:48%;padding:12px;border:0;color:#fff;border-radius:6px}
-.buy{background:#0a9a58}.sell{background:#d9534f}
-.portal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.portal-item{background:white;border:1px solid var(--border);padding:25px;border-radius:10px;text-align:left}
-.portal-item:hover{border-color:var(--green)}
-.notice{background:#fff7df;padding:15px;border-radius:8px;color:#805e12;margin:15px 0;font-size:13px}
+.title{text-align:center;font-size:34px;margin-bottom:10px}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature{background:white;border:1px solid var(--border);padding:28px;border-radius:13px}
+.feature h3{margin:12px 0}
+.feature p{color:var(--muted)}
+.banner{background:var(--dark);color:white;text-align:center;padding:55px 7%}
+.banner p{color:#d3e5da;margin:15px 0 25px}
+footer{background:white;padding:35px 7%;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+footer h3{color:var(--green);margin-bottom:10px}
+.disclaimer{margin-top:20px;font-size:12px}
 @media(max-width:800px){
+header{padding:14px 5%}
+nav{gap:10px}
 nav a{display:none}
 .hero{grid-template-columns:1fr;padding:55px 6%}
-.hero h1{font-size:39px}
-.features,.portal-grid{grid-template-columns:1fr}
-.terminal,.trading-grid{grid-template-columns:1fr}
-.sidebar{display:flex;overflow:auto;gap:5px}
-.sidebar button{white-space:nowrap;width:auto}
-#chart{height:350px}
+.grid{grid-template-columns:1fr}
 section{padding:50px 6%}
 }
 </style>
@@ -99,287 +65,100 @@ section{padding:50px 6%}
 <header>
 <div class="logo">VANTAGE <span>FX</span></div>
 <nav>
-<a href="#" onclick="showPage('home')">Home</a>
 <a href="#markets">Markets</a>
 <a href="#platform">Platform</a>
-<button class="btn outline" onclick="showPage('login')">Login</button>
-<button class="btn primary" onclick="showPage('terminal')">Demo Trade</button>
+<a href="#about">About</a>
+<a href="client-portal.html" class="btn outline">Client Login</a>
+<a href="demo.html" class="btn primary">Try Demo</a>
 </nav>
 </header>
 
-<div id="home" class="page active" style="padding:0">
+<main>
 <div class="hero">
 <div>
-<div class="tag">GLOBAL FINANCIAL MARKETS</div>
-<h1>Trade the world<br>with <span>confidence</span></h1>
-<p>Discover global forex and commodity markets through a modern trading platform built for clarity, speed and flexibility.</p>
+<div class="tag">DISCOVER GLOBAL FINANCIAL MARKETS</div>
+<h1>Explore the Markets<br>with <span>Confidence</span></h1>
+<p>Discover forex, gold, oil and other popular markets in one easy-to-use trading experience. Follow price movements, explore trading tools and practise with virtual funds.</p>
 <div class="actions">
-<button class="btn primary" onclick="showPage('terminal')">Start Demo Trading →</button>
-<button class="btn outline" onclick="showPage('login')">Client Login</button>
+<a href="demo.html" class="btn primary">Start Demo Trading →</a>
+<a href="client-portal.html" class="btn outline">Client Login</a>
 </div>
-<p style="font-size:12px;margin-top:20px">Demo trading is simulated and does not involve real funds</p>
+<p style="font-size:12px">Demo trading uses virtual funds and does not involve real money.</p>
 </div>
-<div class="hero-card">
-<h3>Market Overview</h3>
-<p style="font-size:13px;margin:8px 0 15px">Live market data preview</p>
-<div class="market-row"><b>EUR/USD</b><span id="eur">1.08500</span><span class="up">Forex</span></div>
-<div class="market-row"><b>GBP/USD</b><span id="gbp">1.27000</span><span class="up">Forex</span></div>
-<div class="market-row"><b>USD/JPY</b><span id="jpy">150.200</span><span class="up">Forex</span></div>
-<div class="market-row"><b>XAU/USD</b><span id="gold">2,650.00</span><span class="up">Gold</span></div>
-<div class="market-row"><b>BTC/USD</b><span>Market data varies</span><span>Crypto</span></div>
+
+<div class="card">
+<h3>Explore Popular Markets</h3>
+<p style="font-size:13px;color:var(--muted);margin-bottom:15px">Market overview preview</p>
+<div class="market"><b>EUR/USD</b><span>Euro / US Dollar</span><span class="green">Forex</span></div>
+<div class="market"><b>GBP/USD</b><span>British Pound / US Dollar</span><span class="green">Forex</span></div>
+<div class="market"><b>USD/JPY</b><span>US Dollar / Japanese Yen</span><span class="green">Forex</span></div>
+<div class="market"><b>XAU/USD</b><span>Gold / US Dollar</span><span class="green">Metals</span></div>
+<div class="market"><b>WTI Oil</b><span>Crude Oil</span><span class="green">Energy</span></div>
 </div>
 </div>
 
 <section id="markets">
-<h2 class="section-title">Explore Global Markets</h2>
-<p class="section-desc">Access a range of financial markets from one platform</p>
-<div class="features">
-<div class="feature"><h3>🌐 Forex</h3><p>Explore major, minor and selected exotic currency pairs.</p></div>
-<div class="feature"><h3>🥇 Commodities</h3><p>Follow gold, silver and other commodity market prices.</p></div>
-<div class="feature"><h3>📊 Market Charts</h3><p>View price movements and technical market charts.</p></div>
+<h2 class="title">Discover the Markets</h2>
+<p class="subtitle">Explore different financial markets and understand how prices move</p>
+<div class="grid">
+<div class="feature">
+<h2>🌐</h2>
+<h3>Forex Trading</h3>
+<p>Explore currency pairs such as EUR/USD, GBP/USD and USD/JPY. Learn how exchange rates change throughout the trading day.</p>
+</div>
+<div class="feature">
+<h2>🥇</h2>
+<h3>Gold & Silver</h3>
+<p>Follow precious metals and explore the factors that can influence their market prices.</p>
+</div>
+<div class="feature">
+<h2>🛢️</h2>
+<h3>Energy Markets</h3>
+<p>Discover popular energy markets including crude oil and natural gas through market charts.</p>
+</div>
 </div>
 </section>
 
-<section id="platform" style="background:#eaf6ee">
-<h2 class="section-title">A Modern Trading Experience</h2>
-<p class="section-desc">Designed for a clear and accessible trading workflow</p>
-<div class="features">
-<div class="feature"><h3>Real-time Market Data</h3><p>Market data integration can provide current prices and chart updates.</p></div>
-<div class="feature"><h3>Client Portal</h3><p>Access profile details, account information and account services.</p></div>
-<div class="feature"><h3>Demo Account</h3><p>Practice using a simulated account before considering real-money trading.</p></div>
+<section id="platform" style="background:var(--light)">
+<h2 class="title">A Trading Platform Made Clear</h2>
+<p class="subtitle">Explore the tools and services available in the VANTAGE FX platform preview</p>
+<div class="grid">
+<div class="feature">
+<h3>📈 Easy-to-Read Charts</h3>
+<p>Follow market price movements with clear charts and different time intervals.</p>
 </div>
-<div style="text-align:center;margin-top:35px">
-<button class="btn primary" onclick="showPage('register')">Create Account</button>
+<div class="feature">
+<h3>💻 Demo Trading</h3>
+<p>Practise using virtual funds and become familiar with the trading terminal without risking real money.</p>
+</div>
+<div class="feature">
+<h3>👤 Client Portal</h3>
+<p>Explore your profile, account overview, trading history and available account services in one place.</p>
+</div>
 </div>
 </section>
-</div>
 
-<!-- LOGIN -->
-<div id="login" class="page">
-<div class="auth-box">
-<h2>Welcome Back</h2>
-<p>Sign in to your VANTAGE FX client account</p>
-<label>Email or Client ID</label>
-<input id="loginId" placeholder="Enter email or client ID">
-<label>Password</label>
-<input id="loginPass" type="password" placeholder="Enter password">
-<button class="btn primary" onclick="loginUser()">Login to Account</button>
-<div class="small">Don't have an account? <a onclick="showPage('register')">Create New Account</a></div>
-<div class="small"><a onclick="showPage('home')">← Back to Home</a></div>
+<section id="about">
+<h2 class="title">Welcome to VANTAGE FX</h2>
+<p class="subtitle">A modern platform concept designed to make exploring global markets easier</p>
+<div class="card" style="max-width:850px;margin:auto">
+<p>VANTAGE FX brings market information, chart tools and a demo trading experience together in one convenient interface. Whether you are learning about currency pairs or exploring commodity markets, the platform is designed to help you navigate with clarity.</p>
+<p style="margin-top:15px">Start with a demo account to explore the trading interface and understand how simulated orders work.</p>
 </div>
-</div>
+</section>
 
-<!-- REGISTRATION -->
-<div id="register" class="page">
-<div class="auth-box">
-<h2>Create Your Account</h2>
-<p>Register for a VANTAGE FX client account</p>
-<label>Full Name *</label>
-<input id="regName" required placeholder="Full legal name">
-<label>Email Address</label>
-<input id="regEmail" type="email" placeholder="name@example.com">
-<label>Contact Number</label>
-<input id="regPhone" type="tel" placeholder="+ country code and number">
-<label>Country *</label>
-<select id="regCountry">
-<option value="">Select country</option>
-<option>India</option><option>Nepal</option><option>United Arab Emirates</option>
-<option>United Kingdom</option><option>United States</option><option>Canada</option>
-<option>Australia</option><option>Singapore</option><option>Other</option>
-</select>
-<label>Referral Number (Optional)</label>
-<input id="referral" placeholder="Referral code">
-<label>Password *</label>
-<input id="regPass" type="password" placeholder="Create a password">
-<label>OTP Verification</label>
-<input id="otp" placeholder="OTP code">
-<button class="btn outline" onclick="sendOtp()">Send Verification OTP</button>
-<button class="btn primary" onclick="registerUser()">Create Account</button>
-<div class="notice">OTP verification and secure account creation require backend integration. This prototype does not send a real OTP.</div>
-<div class="small">Already registered? <a onclick="showPage('login')">Login</a></div>
+<div class="banner">
+<h2>Ready to Explore the Markets?</h2>
+<p>Start with virtual funds and experience the demo trading terminal.</p>
+<a href="demo.html" class="btn primary" style="background:white;color:var(--dark)">Explore Demo Trading →</a>
 </div>
-</div>
-
-<!-- TRADING TERMINAL -->
-<div id="terminal" class="page">
-<h2 style="margin-bottom:25px">Trading Terminal</h2>
-<div class="account-summary">
-<div class="stat"><small>Account Type</small><h2>Demo</h2></div>
-<div class="stat"><small>Client</small><h2 id="clientName">Demo Trader</h2></div>
-<div class="stat"><small>Demo Balance</small><h2 id="balance">$10,000.00</h2></div>
-<div class="stat"><small>Account ID</small><h2 id="clientId">DEMO-10001</h2></div>
-</div>
-<div class="terminal">
-<div class="sidebar">
-<button onclick="showPage('terminal')">📈 Trading Terminal</button>
-<button onclick="showPage('portal')">👤 My Profile</button>
-<button onclick="showPage('portal')">📜 Trade History</button>
-<button onclick="showPage('portal')">💳 Deposit History</button>
-<button onclick="showPage('portal')">💸 Withdrawal History</button>
-<button onclick="showPage('portal')">🪪 Verification</button>
-<button onclick="showPage('portal')">🤖 AI Assistance</button>
-<button onclick="showPage('portal')">🎧 Customer Support</button>
-<button onclick="showPage('login')">Logout</button>
-</div>
-<div>
-<div class="panel">
-<div class="chart-top">
-<h3>Market Chart</h3>
-<select id="pair" onchange="changePair()">
-<option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option>
-<option>AUDUSD</option><option>USDCAD</option><option>USDCHF</option>
-<option>NZDUSD</option><option>XAUUSD</option><option>XAGUSD</option>
-<option>BTCUSD</option><option>ETHUSD</option>
-</select>
-<select id="interval">
-<option>1m</option><option>5m</option><option>15m</option>
-<option>1H</option><option>4H</option><option>1D</option>
-</select>
-</div>
-<div id="chart"></div>
-<div class="notice">Chart data is provided by a third-party public chart feed. It is not broker-executable market data.</div>
-</div>
-<div class="panel order-box" style="margin-top:20px">
-<h3>Demo Order Ticket</h3>
-<label>Volume</label>
-<select id="volume"><option>0.01</option><option>0.10</option><option>1.00</option></select>
-<label>Order Type</label>
-<select><option>Market Order</option><option>Limit Order (UI only)</option></select>
-<div style="display:flex;justify-content:space-between;margin-top:20px">
-<button class="buy" onclick="demoOrder('BUY')">BUY</button>
-<button class="sell" onclick="demoOrder('SELL')">SELL</button>
-</div>
-<p id="orderMsg" style="margin-top:15px;color:var(--muted)"></p>
-<div class="notice">Orders here are demo UI simulations only. They are not sent to a broker and do not represent real trade execution.</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- CLIENT PORTAL -->
-<div id="portal" class="page">
-<h2 style="margin-bottom:10px">Client Portal</h2>
-<p style="color:var(--muted);margin-bottom:30px">Manage your account and access client services</p>
-<div class="account-summary">
-<div class="stat"><small>Client Name</small><h2 id="portalName">Demo Trader</h2></div>
-<div class="stat"><small>Client ID</small><h2 id="portalId">DEMO-10001</h2></div>
-<div class="stat"><small>Account Balance</small><h2 id="portalBalance">$10,000</h2></div>
-</div>
-<div class="portal-grid">
-<button class="portal-item" onclick="portalMessage('Trade History')"><h3>📜 Trade History</h3><p>Review previous demo trades</p></button>
-<button class="portal-item" onclick="portalMessage('Withdrawal History')"><h3>💸 Withdrawal History</h3><p>View withdrawal request status</p></button>
-<button class="portal-item" onclick="portalMessage('Deposit History')"><h3>💳 Deposit History</h3><p>View deposits and transaction status</p></button>
-<button class="portal-item" onclick="portalMessage('Real Name Verification')"><h3>🪪 Real Name Verification</h3><p>Identity verification and KYC</p></button>
-<button class="portal-item" onclick="portalMessage('Customer Support')"><h3>🎧 Customer Support</h3><p>Contact the support team</p></button>
-<button class="portal-item" onclick="portalMessage('AI Assistance')"><h3>🤖 AI Assistance</h3><p>Platform and account assistance</p></button>
-<button class="portal-item" onclick="portalMessage('Deposit')"><h3>＋ Deposit</h3><p>Deposit service availability</p></button>
-<button class="portal-item" onclick="portalMessage('Withdrawal')"><h3>↗ Withdrawal</h3><p>Withdrawal service availability</p></button>
-<button class="portal-item" onclick="portalMessage('Profile Settings')"><h3>⚙ Profile Settings</h3><p>Account information and settings</p></button>
-</div>
-<p id="portalMessage" style="margin-top:25px;color:var(--green)"></p>
-<button class="btn primary" style="margin-top:25px" onclick="showPage('terminal')">Back to Trading Terminal</button>
-</div>
+</main>
 
 <footer>
-<div class="logo">VANTAGE <span>FX</span></div>
-<p style="margin-top:12px">Global Markets · Forex · Commodities</p>
-<p style="margin-top:15px;font-size:12px">Trading involves risk. This frontend demo is not a live broker or financial service. Live trading, account services, verification and payment functionality require appropriate integrations and regulatory compliance.</p>
+<h3>VANTAGE FX</h3>
+<p>Explore Global Markets · Forex · Metals · Energy</p>
+<p class="disclaimer">Risk Notice: Trading leveraged financial products involves significant risk and may not be suitable for everyone. This website is a platform prototype and does not provide brokerage services or execute real trades. Demo funds are virtual and have no cash value. Market information may be delayed or simulated. Real trading, account services, payments and identity verification require appropriate provider integrations and regulatory compliance.</p>
+<p style="margin-top:15px">© 2026 VANTAGE FX. All rights reserved.</p>
 </footer>
-
-<script>
-let balance=10000;
-let demoUser={name:"Demo Trader",id:"DEMO-10001"};
-let chart,series;
-
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo(0,0);
-if(id==="terminal")setTimeout(initChart,100);
-}
-
-function sendOtp(){
-const email=document.getElementById("regEmail").value.trim();
-const phone=document.getElementById("regPhone").value.trim();
-if(!email&&!phone){alert("Enter your email or contact number first");return}
-alert("OTP sending needs an email/SMS backend service. This frontend demo does not send a real OTP.");
-}
-
-function registerUser(){
-let name=document.getElementById("regName").value.trim();
-let email=document.getElementById("regEmail").value.trim();
-let phone=document.getElementById("regPhone").value.trim();
-let country=document.getElementById("regCountry").value;
-let pass=document.getElementById("regPass").value;
-if(!name||(!email&&!phone)||!country||!pass){
-alert("Please fill Name, Email or Contact, Country and Password");
-return;
-}
-alert("Registration UI completed. Secure account creation and OTP verification must be connected to the backend before this can create a real account.");
-}
-
-function loginUser(){
-const email=document.getElementById("loginId").value.trim();
-const pass=document.getElementById("loginPass").value;
-if(!email||!pass){alert("Enter your login details");return}
-alert("Login UI ready. Actual login needs the backend API.");
-}
-
-function initChart(){
-const el=document.getElementById("chart");
-if(!el||!window.LightweightCharts)return;
-el.innerHTML="";
-chart=LightweightCharts.createChart(el,{
-width:el.clientWidth,height:430,
-layout:{background:{color:"#ffffff"},textColor:"#526157"},
-grid:{vertLines:{color:"#edf1ee"},horzLines:{color:"#edf1ee"}},
-rightPriceScale:{borderColor:"#dce5de"},
-timeScale:{borderColor:"#dce5de",timeVisible:true},
-});
-series=chart.addCandlestickSeries({
-upColor:"#15965a",downColor:"#e65c5c",
-borderUpColor:"#15965a",borderDownColor:"#e65c5c",
-wickUpColor:"#15965a",wickDownColor:"#e65c5c"
-});
-const now=Math.floor(Date.now()/1000);
-let data=[],price=1.085;
-for(let i=100;i>=0;i--){
-let open=price;
-let close=price+(Math.random()-.5)*.008;
-let high=Math.max(open,close)+Math.random()*.003;
-let low=Math.min(open,close)-Math.random()*.003;
-data.push({time:now-i*3600,open,high,low,close});
-price=close;
-}
-series.setData(data);
-chart.timeScale().fitContent();
-window.addEventListener("resize",()=>chart.applyOptions({width:el.clientWidth}));
-}
-
-function changePair(){
-if(!chart)return;
-initChart();
-}
-
-function demoOrder(side){
-let pair=document.getElementById("pair").value;
-let volume=document.getElementById("volume").value;
-document.getElementById("orderMsg").textContent=
-"Demo UI: "+side+" "+volume+" "+pair+" selected. No broker order was executed.";
-}
-
-function portalMessage(title){
-document.getElementById("portalMessage").textContent=
-title+" is currently a frontend preview. Secure backend integration is required for actual account services.";
-}
-
-function updateMarket(){
-document.getElementById("eur").textContent=(1.085+Math.random()*.001).toFixed(5);
-document.getElementById("gbp").textContent=(1.270+Math.random()*.001).toFixed(5);
-document.getElementById("jpy").textContent=(150.2+Math.random()*.1).toFixed(3);
-document.getElementById("gold").textContent=(2650+Math.random()*2).toFixed(2);
-}
-updateMarket();
-</script>
 </body>
 </html>
