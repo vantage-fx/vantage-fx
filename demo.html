@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,12 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VANTAGE FX | Live Demo Terminal</title>
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+
 <style>
 :root{--g:#087a50;--bg:#f3f6f4;--line:#e1e8e3;--text:#17251d;--muted:#77827b;--red:#dc4242}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
 header{padding:15px 22px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-size:23px;font-weight:900;color:var(--g)}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#788278;margin-top:4px}
+.brand{font-size:23px;font-weight:900;color:var(--g)}
+.brand small{display:block;font-size:10px;letter-spacing:3px;color:#788278;margin-top:4px}
 button{border:0;border-radius:6px;padding:9px 12px;font-weight:bold;cursor:pointer;background:#edf1ee;color:#34463a}
 button.active,button.green{background:var(--g);color:white}
 button.red{background:var(--red);color:white}
@@ -42,14 +43,20 @@ table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
 th,td{text-align:left;padding:11px;border-bottom:1px solid #eee}
 th{color:var(--muted);background:#f8faf8}
 .notice{font-size:12px;line-height:1.6;padding:12px;background:#fff8e9;border:1px solid #f0dfb7;color:#765b30;border-radius:7px;margin:12px 0}
-.status{font-size:12px;color:var(--muted);margin:9px 0}.ok{color:var(--g)}.error{color:var(--red)}
+.status{font-size:12px;color:var(--muted);margin:9px 0}
+.ok{color:var(--g)}.error{color:var(--red)}
 .profit{color:var(--g);font-weight:bold}.loss{color:var(--red);font-weight:bold}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.tradegrid{grid-template-columns:1fr}#chart{height:390px}.quotegrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+.tradegrid{grid-template-columns:1fr}
+#chart{height:390px}
+.quotegrid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
 <div class="brand">VANTAGE FX<small>DEMO TRADING TERMINAL</small></div>
 <div>Demo Balance $<strong id="topBalance">10000.00</strong>
@@ -172,19 +179,29 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <div class="notice">Demo platform only · Virtual balance has no cash value · No live broker execution or real-money deposits and withdrawals.</div>
 </main>
 </div>
+
 <footer>VANTAGE FX · Practice Trading Platform</footer>
 
 <script>
 const API="https://vantage-fx-backend.netlify.app/api";
+
 const symbols=[
-["EUR/USD","Euro / US Dollar","Forex"],["GBP/USD","British Pound / US Dollar","Forex"],
-["USD/JPY","US Dollar / Japanese Yen","Forex"],["USD/CHF","US Dollar / Swiss Franc","Forex"],
-["AUD/USD","Australian Dollar / US Dollar","Forex"],["NZD/USD","New Zealand Dollar / US Dollar","Forex"],
-["USD/CAD","US Dollar / Canadian Dollar","Forex"],["EUR/GBP","Euro / British Pound","Forex"],
-["EUR/JPY","Euro / Japanese Yen","Forex"],["GBP/JPY","British Pound / Japanese Yen","Forex"],
-["AUD/JPY","Australian Dollar / Japanese Yen","Forex"],["CAD/JPY","Canadian Dollar / Japanese Yen","Forex"],
-["XAU/USD","Gold / US Dollar","Metals"],["XAG/USD","Silver / US Dollar","Metals"],
-["BTC/USD","Bitcoin / US Dollar","Crypto"],["ETH/USD","Ethereum / US Dollar","Crypto"]
+["EUR/USD","Euro / US Dollar","Forex"],
+["GBP/USD","British Pound / US Dollar","Forex"],
+["USD/JPY","US Dollar / Japanese Yen","Forex"],
+["USD/CHF","US Dollar / Swiss Franc","Forex"],
+["AUD/USD","Australian Dollar / US Dollar","Forex"],
+["NZD/USD","New Zealand Dollar / US Dollar","Forex"],
+["USD/CAD","US Dollar / Canadian Dollar","Forex"],
+["EUR/GBP","Euro / British Pound","Forex"],
+["EUR/JPY","Euro / Japanese Yen","Forex"],
+["GBP/JPY","British Pound / Japanese Yen","Forex"],
+["AUD/JPY","Australian Dollar / Japanese Yen","Forex"],
+["CAD/JPY","Canadian Dollar / Japanese Yen","Forex"],
+["XAU/USD","Gold / US Dollar","Metals"],
+["XAG/USD","Silver / US Dollar","Metals"],
+["BTC/USD","Bitcoin / US Dollar","Crypto"],
+["ETH/USD","Ethereum / US Dollar","Crypto"]
 ];
 
 const supported=new Set(symbols.map(s=>s[0]));
@@ -201,10 +218,12 @@ if(s){balance=Number(s.balance)||10000;positions=s.positions||[];history=s.histo
 function save(){
 localStorage.setItem("vantageDemoState",JSON.stringify({balance,positions,history}));
 }
+
 function fmt(s,p){
 if(!Number.isFinite(p))return "—";
 return p.toFixed(s.includes("JPY")?3:s.includes("XAU")||s.includes("XAG")?2:s.includes("BTC")||s.includes("ETH")?2:5);
 }
+
 function spread(s){
 if(s.includes("JPY"))return .02;
 if(s.includes("XAU"))return .30;
@@ -213,28 +232,36 @@ if(s.includes("BTC"))return 10;
 if(s.includes("ETH"))return 1;
 return .0002;
 }
+
 function quote(s){
 if(!prices[s])return null;
 let p=prices[s].price,sp=spread(s);
 return{bid:p-sp/2,ask:p+sp/2,mid:p};
 }
+
 function renderCategories(){
 document.getElementById("categories").innerHTML=["All","Forex","Metals","Crypto"].map(c=>
 `<button class="${c===category?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("");
 }
+
 function setCategory(c){category=c;renderCategories();renderMarkets()}
+
 function renderMarkets(){
 let q=document.getElementById("search").value.toLowerCase();
 document.getElementById("marketList").innerHTML=symbols.filter(s=>
 (category==="All"||s[2]===category)&&(s[0].toLowerCase().includes(q)||s[1].toLowerCase().includes(q)))
 .map(s=>`<div class="market ${selected===s[0]?'active':''}" onclick="selectMarket('${s[0]}')">
-<div><b>${s[0]}</b><small>${s[1]}</small></div><div class="marketPrice">${prices[s[0]]?fmt(s[0],prices[s[0]].price):"—"}</div></div>`).join("");
+<div><b>${s[0]}</b><small>${s[1]}</small></div>
+<div class="marketPrice">${prices[s[0]]?fmt(s[0],prices[s[0]].price):"—"}</div></div>`).join("");
 }
+
 function setStatus(id,msg,cls="status"){
 let e=document.getElementById(id);e.textContent=msg;e.className=cls;
 }
+
 function createChart(){
 const el=document.getElementById("chart");
+
 mainChart=LightweightCharts.createChart(el,{
 width:el.clientWidth,height:490,
 layout:{background:{color:"#ffffff"},textColor:"#26352c"},
@@ -244,12 +271,15 @@ rightPriceScale:{borderColor:"#e1e8e3"},
 timeScale:{borderColor:"#e1e8e3",timeVisible:true,secondsVisible:false},
 handleScroll:true,handleScale:true
 });
+
 candleSeries=mainChart.addCandlestickSeries({
 upColor:"#08915b",downColor:"#dc4242",
 borderUpColor:"#08915b",borderDownColor:"#dc4242",
 wickUpColor:"#08915b",wickDownColor:"#dc4242"
 });
+
 lineSeries=mainChart.addLineSeries({color:"#087a50",lineWidth:2,visible:false});
+
 indicatorChart=LightweightCharts.createChart(document.getElementById("indicatorChart"),{
 width:document.getElementById("indicatorChart").clientWidth,height:150,
 layout:{background:{color:"#ffffff"},textColor:"#26352c"},
@@ -257,74 +287,120 @@ grid:{vertLines:{color:"#f0f2f0"},horzLines:{color:"#f0f2f0"}},
 rightPriceScale:{borderColor:"#e1e8e3"},
 timeScale:{visible:false}
 });
+
 indicatorSeries=indicatorChart.addLineSeries({color:"#2874cc",lineWidth:2});
+
 window.addEventListener("resize",()=>{
 mainChart.applyOptions({width:el.clientWidth});
 indicatorChart.applyOptions({width:document.getElementById("indicatorChart").clientWidth});
 });
 }
+
 function parseTime(s){
 let d=new Date(s.replace(" ","T")+"Z");
 if(Number.isNaN(d.getTime()))d=new Date(s);
 return Math.floor(d.getTime()/1000);
 }
+
+/* UPDATED HISTORICAL CANDLE LOADER */
 async function loadCandles(){
 try{
-setStatus("chartStatus","Loading historical OHLC candles...");
-let r=await fetch(API+"/market/time-series?symbol="+encodeURIComponent(selected)+"&interval="+interval);
-let d=await r.json();
-if(!r.ok||!Array.isArray(d.candles))throw Error(d.message||"Candle data unavailable");
-candles=d.candles.map(c=>({time:parseTime(c.time),open:+c.open,high:+c.high,low:+c.low,close:+c.close}))
-.filter(c=>Number.isFinite(c.time)&&c.open>0&&c.high>0&&c.low>0&&c.close>0)
-.sort((a,b)=>a.time-b.time);
-candles=candles.filter((c,i)=>i===0||c.time!==candles[i-1].time);
-if(!candles.length)throw Error("No valid candles returned");
+setStatus("chartStatus","Loading market chart...");
+
+const url=API+"/market/time-series?symbol="+encodeURIComponent(selected)+"&interval="+interval;
+const response=await fetch(url);
+const data=await response.json();
+
+if(!response.ok)throw new Error(data.message||"Market API error");
+if(!Array.isArray(data.candles)||!data.candles.length)throw new Error("No historical candles received");
+
+const parsed=data.candles.map(c=>({
+time:parseTime(c.time),
+open:Number(c.open),
+high:Number(c.high),
+low:Number(c.low),
+close:Number(c.close)
+})).filter(c=>
+Number.isFinite(c.time)&&
+c.open>0&&c.high>0&&c.low>0&&c.close>0
+);
+
+parsed.sort((a,b)=>a.time-b.time);
+
+candles=parsed.filter((c,i)=>i===0||c.time!==parsed[i-1].time);
+
+if(!candles.length)throw new Error("Candle timestamps or prices are invalid");
+
 candleSeries.setData(candles);
 lineSeries.setData(candles.map(c=>({time:c.time,value:c.close})));
+
 mainChart.timeScale().fitContent();
-drawOverlay();drawIndicator();
-setStatus("chartStatus","Historical candles loaded · "+d.source+" · Live price polling enabled","status ok");
-}catch(e){setStatus("chartStatus","Chart load error: "+e.message,"status error")}
+
+drawOverlay();
+drawIndicator();
+
+setStatus("chartStatus","Chart connected · "+data.source+" · "+candles.length+" candles loaded","status ok");
+
+}catch(error){
+console.error("VANTAGE FX Chart Error:",error);
+setStatus("chartStatus","Chart error: "+error.message,"status error");
 }
+}
+
 function setIntervalChart(i,b){
 interval=i;
 document.querySelectorAll("#timeframes button").forEach(x=>x.classList.remove("active"));
 if(b)b.classList.add("active");
 loadCandles();
 }
+
 function setChartType(t,b){
 chartType=t;
 candleSeries.applyOptions({visible:t==="candles"});
 lineSeries.applyOptions({visible:t==="line"});
-document.querySelectorAll(".tools button").forEach(x=>{if(x.textContent==="Candles"||x.textContent==="Line")x.classList.remove("active")});
+document.querySelectorAll(".tools button").forEach(x=>{
+if(x.textContent==="Candles"||x.textContent==="Line")x.classList.remove("active");
+});
 if(b)b.classList.add("active");
 }
+
 function resetChart(){mainChart.timeScale().fitContent()}
+
 function fullscreenChart(){
 let e=document.getElementById("chart");
 if(e.requestFullscreen)e.requestFullscreen();
 }
+
 async function fetchPrice(s=selected){
 if(!supported.has(s))return;
 try{
 let r=await fetch(API+"/market/price?symbol="+encodeURIComponent(s));
 let d=await r.json();
 if(!r.ok||!Number.isFinite(+d.price))throw Error(d.message||"Price unavailable");
+
 prices[s]={price:+d.price,source:d.source,fetchedAt:d.fetchedAt};
+
 if(s===selected){
 updateQuote();
 updateLiveCandle(+d.price);
 setStatus("marketStatus","Price feed · "+d.source+" · "+new Date(d.fetchedAt).toLocaleTimeString(),"status ok");
 }
+
 renderMarkets();updateAccount();renderPositions();checkStops();
-}catch(e){if(s===selected)setStatus("marketStatus","Quote error: "+e.message,"status error")}
+
+}catch(e){
+if(s===selected)setStatus("marketStatus","Quote error: "+e.message,"status error");
 }
+}
+
 function updateLiveCandle(price){
 if(!candles.length)return;
+
 let last=candles[candles.length-1];
 let now=Math.floor(Date.now()/1000);
 let seconds=interval==="1min"?60:interval==="5min"?300:interval==="15min"?900:interval==="30min"?1800:interval==="1h"?3600:interval==="4h"?14400:86400;
 let bucket=Math.floor(now/seconds)*seconds;
+
 if(bucket>last.time){
 last={time:bucket,open:price,high:price,low:price,close:price};
 candles.push(last);
@@ -332,10 +408,12 @@ candles.push(last);
 last={...last,high:Math.max(last.high,price),low:Math.min(last.low,price),close:price};
 candles[candles.length-1]=last;
 }
+
 candleSeries.update(last);
 lineSeries.update({time:last.time,value:price});
 drawOverlay();drawIndicator();
 }
+
 function updateQuote(){
 let q=quote(selected);if(!q)return;
 document.getElementById("bid").textContent=fmt(selected,q.bid);
@@ -344,6 +422,7 @@ document.getElementById("spread").textContent=fmt(selected,q.ask-q.bid);
 document.getElementById("currentPrice").textContent=fmt(selected,q.mid);
 document.getElementById("entryPrice").value=fmt(selected,q.mid);
 }
+
 async function selectMarket(s){
 selected=s;
 let meta=symbols.find(x=>x[0]===s);
@@ -354,38 +433,49 @@ renderMarkets();
 await loadCandles();
 await fetchPrice(s);
 }
+
 function closes(){return candles.map(c=>c.close)}
+
 function sma(arr,n){
 return arr.map((v,i)=>i<n-1?null:arr.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n)
 }
+
 function ema(arr,n){
 let out=[],k=2/(n+1),prev=null;
 arr.forEach(v=>{prev=prev===null?v:v*k+prev*(1-k);out.push(prev)});
 return out;
 }
+
 function rsi(arr,n=14){
 let out=Array(arr.length).fill(null);
 for(let i=n;i<arr.length;i++){
 let up=0,down=0;
-for(let j=i-n+1;j<=i;j++){let d=arr[j]-arr[j-1];if(d>0)up+=d;else down-=d}
+for(let j=i-n+1;j<=i;j++){
+let d=arr[j]-arr[j-1];
+if(d>0)up+=d;else down-=d;
+}
 let rs=down===0?100:up/down;
 out[i]=100-100/(1+rs);
 }
 return out;
 }
+
 function macd(arr){
 let a=ema(arr,12),b=ema(arr,26);
 let m=arr.map((v,i)=>a[i]-b[i]);
 let sig=ema(m,9);
 return m.map((v,i)=>v-sig[i]);
 }
+
 function stochastic(n=14){
 return candles.map((c,i)=>{
 if(i<n-1)return null;
-let slice=candles.slice(i-n+1,i+1),hi=Math.max(...slice.map(x=>x.high)),lo=Math.min(...slice.map(x=>x.low));
+let slice=candles.slice(i-n+1,i+1);
+let hi=Math.max(...slice.map(x=>x.high)),lo=Math.min(...slice.map(x=>x.low));
 return hi===lo?50:(c.close-lo)/(hi-lo)*100;
 });
 }
+
 function atr(n=14){
 return candles.map((c,i)=>{
 if(i===0)return null;
@@ -396,6 +486,7 @@ let prev=candles[i-n+j];
 return sum+Math.max(c.high-c.low,Math.abs(c.high-prev.close),Math.abs(c.low-prev.close));
 },0)/n);
 }
+
 function cci(n=20){
 return candles.map((c,i)=>{
 if(i<n-1)return null;
@@ -405,6 +496,7 @@ let md=tp.reduce((a,b)=>a+Math.abs(b-mean),0)/n;
 return md===0?0:(tp[n-1]-mean)/(.015*md);
 });
 }
+
 function adx(n=14){
 let out=Array(candles.length).fill(null);
 for(let i=n;i<candles.length;i++){
@@ -422,9 +514,11 @@ out[i]=pdi+mdi?Math.abs(pdi-mdi)/(pdi+mdi)*100:0;
 }
 return out;
 }
+
 function seriesData(values){
 return values.map((v,i)=>v===null||!Number.isFinite(v)?null:{time:candles[i].time,value:v}).filter(Boolean);
 }
+
 function drawIndicator(){
 let type=document.getElementById("indicator").value;
 let el=document.getElementById("indicatorChart");
@@ -440,23 +534,30 @@ if(type==="ADX")v=adx();
 indicatorSeries.setData(seriesData(v));
 indicatorChart.timeScale().fitContent();
 }
-function clearOverlay(){overlaySeries.forEach(s=>mainChart.removeSeries(s));overlaySeries=[]}
+
+function clearOverlay(){
+overlaySeries.forEach(s=>mainChart.removeSeries(s));
+overlaySeries=[];
+}
+
 function drawOverlay(){
 if(!mainChart||!candles.length)return;
 clearOverlay();
 let type=document.getElementById("overlay").value,arr=closes();
 if(type==="none")return;
+
 function add(data,color){
 let s=mainChart.addLineSeries({color,lineWidth:2,priceLineVisible:false,lastValueVisible:false});
 s.setData(seriesData(data));overlaySeries.push(s);
 }
+
 if(type==="EMA")add(ema(arr,20),"#2874cc");
 if(type==="EMA50")add(ema(arr,50),"#2874cc");
 if(type==="EMA200")add(ema(arr,200),"#8e44ad");
 if(type==="SMA")add(sma(arr,20),"#2874cc");
+
 if(type==="BB"){
-let mid=sma(arr,20);
-let upper=[],lower=[];
+let mid=sma(arr,20),upper=[],lower=[];
 arr.forEach((v,i)=>{
 if(i<19){upper.push(null);lower.push(null);return}
 let slice=arr.slice(i-19,i+1),m=mid[i];
@@ -466,12 +567,14 @@ upper.push(m+2*sd);lower.push(m-2*sd);
 add(upper,"#2874cc");add(mid,"#777");add(lower,"#2874cc");
 }
 }
+
 function contract(s){
 if(s.includes("XAU"))return 100;
 if(s.includes("XAG"))return 5000;
 if(s.includes("BTC")||s.includes("ETH"))return 1;
 return 100000;
 }
+
 function pnl(p){
 let q=quote(p.symbol);if(!q)return 0;
 let close=p.side==="BUY"?q.bid:q.ask;
@@ -479,39 +582,60 @@ let v=(p.side==="BUY"?close-p.entry:p.entry-close)*contract(p.symbol)*p.lots;
 if(p.symbol.endsWith("/JPY"))v/=prices["USD/JPY"]?.price||150;
 return v;
 }
+
 function openTrade(side){
 let q=quote(selected),manual=+document.getElementById("entryPrice").value;
 if(!q&&!manual)return alert("Waiting for quote");
+
 let entry=q?(side==="BUY"?q.ask:q.bid):manual;
-let lots=+document.getElementById("lots").value,sl=+document.getElementById("sl").value||null,tp=+document.getElementById("tp").value||null;
+let lots=+document.getElementById("lots").value;
+let sl=+document.getElementById("sl").value||null;
+let tp=+document.getElementById("tp").value||null;
+
 if(sl&&((side==="BUY"&&sl>=entry)||(side==="SELL"&&sl<=entry)))return alert("Invalid Stop Loss direction");
 if(tp&&((side==="BUY"&&tp<=entry)||(side==="SELL"&&tp>=entry)))return alert("Invalid Take Profit direction");
+
 let margin=lots*contract(selected)*entry/100;
 let used=positions.reduce((a,p)=>a+p.margin,0);
 let equity=balance+positions.reduce((a,p)=>a+pnl(p),0);
 if(margin>equity-used)return alert("Insufficient demo free margin");
+
 let p={id:Date.now()+Math.random(),symbol:selected,side,lots,entry,sl,tp,margin,time:new Date().toLocaleString()};
-positions.push(p);history.unshift({...p,status:"OPEN",closePrice:null,pnl:null});
+positions.push(p);
+history.unshift({...p,status:"OPEN",closePrice:null,pnl:null});
 save();updateAccount();renderPositions();renderHistory();
 }
+
 function closeTrade(id,reason="Closed"){
 let p=positions.find(x=>x.id===id);if(!p)return;
 let q=quote(p.symbol),price=q?(p.side==="BUY"?q.bid:q.ask):p.entry;
-let profit=pnl(p);balance+=profit;positions=positions.filter(x=>x.id!==id);
-let h=history.find(x=>x.id===id);if(h){h.status=reason;h.closePrice=price;h.pnl=profit;h.closedAt=new Date().toLocaleString()}
+let profit=pnl(p);
+balance+=profit;
+positions=positions.filter(x=>x.id!==id);
+let h=history.find(x=>x.id===id);
+if(h){h.status=reason;h.closePrice=price;h.pnl=profit;h.closedAt=new Date().toLocaleString()}
 save();updateAccount();renderPositions();renderHistory();
 }
+
 function checkStops(){
 let list=[];
 positions.forEach(p=>{
 let q=prices[p.symbol];if(!q)return;
-if(p.side==="BUY"){if(p.sl&&q.price<=p.sl)list.push([p.id,"Stop Loss"]);else if(p.tp&&q.price>=p.tp)list.push([p.id,"Take Profit"])}
-else{if(p.sl&&q.price>=p.sl)list.push([p.id,"Stop Loss"]);else if(p.tp&&q.price<=p.tp)list.push([p.id,"Take Profit"])}
+if(p.side==="BUY"){
+if(p.sl&&q.price<=p.sl)list.push([p.id,"Stop Loss"]);
+else if(p.tp&&q.price>=p.tp)list.push([p.id,"Take Profit"]);
+}else{
+if(p.sl&&q.price>=p.sl)list.push([p.id,"Stop Loss"]);
+else if(p.tp&&q.price<=p.tp)list.push([p.id,"Take Profit"]);
+}
 });
 list.forEach(x=>closeTrade(x[0],x[1]));
 }
+
 function updateAccount(){
-let used=positions.reduce((a,p)=>a+p.margin,0),floating=positions.reduce((a,p)=>a+pnl(p),0),equity=balance+floating;
+let used=positions.reduce((a,p)=>a+p.margin,0);
+let floating=positions.reduce((a,p)=>a+pnl(p),0);
+let equity=balance+floating;
 document.getElementById("balance").textContent="$"+balance.toFixed(2);
 document.getElementById("topBalance").textContent=balance.toFixed(2);
 document.getElementById("equity").textContent="$"+equity.toFixed(2);
@@ -521,20 +645,39 @@ document.getElementById("usedMargin").textContent="$"+used.toFixed(2);
 document.getElementById("freeMargin").textContent="$"+(equity-used).toFixed(2);
 document.getElementById("marginLevel").textContent=used?(equity/used*100).toFixed(1)+"%":"—";
 }
+
 function renderPositions(){
 let el=document.getElementById("positions");
 if(!positions.length){el.innerHTML='<tr><td colspan="9">No open positions</td></tr>';return}
-el.innerHTML=positions.map(p=>`<tr><td>${p.symbol}</td><td>${p.side}</td><td>${p.lots}</td><td>${fmt(p.symbol,p.entry)}</td><td>${prices[p.symbol]?fmt(p.symbol,prices[p.symbol].price):"—"}</td><td class="${pnl(p)>=0?'profit':'loss'}">${pnl(p)>=0?'+$':'-$'}${Math.abs(pnl(p)).toFixed(2)}</td><td>${p.sl||"—"}</td><td>${p.tp||"—"}</td><td><button class="red" onclick="closeTrade(${p.id})">Close</button></td></tr>`).join("");
+el.innerHTML=positions.map(p=>`<tr>
+<td>${p.symbol}</td><td>${p.side}</td><td>${p.lots}</td>
+<td>${fmt(p.symbol,p.entry)}</td>
+<td>${prices[p.symbol]?fmt(p.symbol,prices[p.symbol].price):"—"}</td>
+<td class="${pnl(p)>=0?'profit':'loss'}">${pnl(p)>=0?'+$':'-$'}${Math.abs(pnl(p)).toFixed(2)}</td>
+<td>${p.sl||"—"}</td><td>${p.tp||"—"}</td>
+<td><button class="red" onclick="closeTrade(${p.id})">Close</button></td>
+</tr>`).join("");
 }
+
 function renderHistory(){
 let el=document.getElementById("history");
 if(!history.length){el.innerHTML='<tr><td colspan="8">No history available</td></tr>';return}
-el.innerHTML=history.map(p=>`<tr><td>${p.symbol}</td><td>${p.side}</td><td>${p.lots}</td><td>${fmt(p.symbol,p.entry)}</td><td>${p.closePrice?fmt(p.symbol,p.closePrice):"—"}</td><td>${p.closedAt||p.time}</td><td>${p.pnl===null||p.pnl===undefined?"—":(p.pnl>=0?"+$":"-$")+Math.abs(p.pnl).toFixed(2)}</td><td>${p.status}</td></tr>`).join("");
+el.innerHTML=history.map(p=>`<tr>
+<td>${p.symbol}</td><td>${p.side}</td><td>${p.lots}</td>
+<td>${fmt(p.symbol,p.entry)}</td>
+<td>${p.closePrice?fmt(p.symbol,p.closePrice):"—"}</td>
+<td>${p.closedAt||p.time}</td>
+<td>${p.pnl===null||p.pnl===undefined?"—":(p.pnl>=0?"+$":"-$")+Math.abs(p.pnl).toFixed(2)}</td>
+<td>${p.status}</td>
+</tr>`).join("");
 }
+
 function resetAccount(){
 if(!confirm("Reset demo account and all trades?"))return;
-balance=10000;positions=[];history=[];save();updateAccount();renderPositions();renderHistory();
+balance=10000;positions=[];history=[];
+save();updateAccount();renderPositions();renderHistory();
 }
+
 function refreshPositions(){
 [...new Set(positions.map(p=>p.symbol))].forEach(s=>{if(s!==selected)fetchPrice(s)});
 }
