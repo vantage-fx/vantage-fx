@@ -4,17 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>VANTAGE FX | Trading Terminal</title>
+<title>VANTAGE FX | Demo Trading Terminal</title>
 
 <style>
 :root{
---green:#087a50;
---light:#e7f6ed;
---red:#dc4242;
---bg:#f3f6f4;
---border:#e1e8e3;
---text:#17251d;
---muted:#77827b;
+--green:#087a50;--light:#e7f6ed;--red:#dc4242;
+--bg:#f3f6f4;--border:#e1e8e3;--text:#17251d;--muted:#77827b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
@@ -54,7 +49,7 @@ label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}
 .metric small{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
 .metric strong{font-size:16px}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:600px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
 th,td{text-align:left;padding:12px;border-bottom:1px solid #eee}
 th{color:var(--muted);background:#f8faf8}
 .notice{font-size:12px;line-height:1.7;padding:12px;background:#fff8e9;border:1px solid #f0dfb7;color:#765b30;border-radius:7px;margin:12px 0}
@@ -62,6 +57,8 @@ th{color:var(--muted);background:#f8faf8}
 .status{font-size:12px;color:var(--muted);margin:10px 0}
 .status.ok{color:var(--green)}
 .status.error{color:var(--red)}
+.profit{color:var(--green);font-weight:bold}
+.loss{color:var(--red);font-weight:bold}
 footer{text-align:center;padding:20px;font-size:12px;color:var(--muted)}
 @media(max-width:900px){
 .layout{grid-template-columns:1fr}
@@ -76,7 +73,7 @@ footer{text-align:center;padding:20px;font-size:12px;color:var(--muted)}
 <body>
 
 <header>
-<div class="brand">VANTAGE FX<small>TRADING TERMINAL</small></div>
+<div class="brand">VANTAGE FX<small>DEMO TRADING TERMINAL</small></div>
 <div class="topright">
 <div class="light" style="padding:12px;border-radius:7px;font-size:12px">
 Demo Balance $<span id="topBalance">10000.00</span>
@@ -90,7 +87,7 @@ Demo Balance $<span id="topBalance">10000.00</span>
 
 <aside class="box">
 <h3>Markets</h3>
-<input id="search" placeholder="Search currency or market..." oninput="renderMarkets()">
+<input id="search" placeholder="Search market..." oninput="renderMarkets()">
 <div class="tabs" id="categories"></div>
 <div id="marketList"></div>
 </aside>
@@ -98,7 +95,6 @@ Demo Balance $<span id="topBalance">10000.00</span>
 <main>
 
 <div class="box">
-
 <div class="charthead">
 <div>
 <h2 id="symbolTitle">EUR/USD</h2>
@@ -121,12 +117,9 @@ Demo Balance $<span id="topBalance">10000.00</span>
 
 <iframe id="chartframe"
 src="https://pravex.app/chart/?embed=1&s=REF:EURUSD&i=15m"
-title="VANTAGE FX Market Chart"
-loading="lazy"></iframe>
+title="Market Chart" loading="lazy"></iframe>
 
-<div class="status" id="chartStatus">
-Chart provided externally · Live quote feed connecting
-</div>
+<div class="status" id="chartStatus">External chart · Quote feed connecting</div>
 
 <div class="quotegrid">
 <div class="quote"><small>Indicative Bid</small><strong id="bid">—</strong></div>
@@ -138,7 +131,7 @@ Chart provided externally · Live quote feed connecting
 <div class="status" id="marketStatus">Connecting to market data...</div>
 
 <div class="notice">
-Quotes are fetched from Twelve Data through the VANTAGE FX backend. Bid and Ask are indicative estimates using a simulated spread, not an executable broker quote. The embedded chart is external and is not connected to this quote feed.
+Market price is supplied by Twelve Data. Bid/Ask spread is simulated. External chart may not use the same price feed. Practice orders and P/L are simulated and are not broker executable.
 </div>
 </div>
 
@@ -146,15 +139,10 @@ Quotes are fetched from Twelve Data through the VANTAGE FX backend. Bid and Ask 
 
 <div class="box">
 <h3>Place Practice Order</h3>
-<p class="muted">Simulated trading using virtual funds</p>
+<p class="muted">Virtual funds only</p>
 
 <label>Instrument</label>
 <input id="tradeSymbol" readonly value="EUR/USD">
-
-<label>Order Type</label>
-<select id="orderType">
-<option>Market Order</option>
-</select>
 
 <label>Lot Size</label>
 <select id="lots">
@@ -190,8 +178,10 @@ Quotes are fetched from Twelve Data through the VANTAGE FX backend. Bid and Ask 
 <div class="metrics">
 <div class="metric"><small>Balance</small><strong id="balance">$10,000</strong></div>
 <div class="metric"><small>Equity</small><strong id="equity">$10,000</strong></div>
+<div class="metric"><small>Floating P/L</small><strong id="floating">$0.00</strong></div>
 <div class="metric"><small>Used Margin</small><strong id="usedMargin">$0</strong></div>
 <div class="metric"><small>Free Margin</small><strong id="freeMargin">$10,000</strong></div>
+<div class="metric"><small>Margin Level</small><strong id="marginLevel">—</strong></div>
 </div>
 
 <h3 style="margin-top:25px">Open Positions</h3>
@@ -199,18 +189,12 @@ Quotes are fetched from Twelve Data through the VANTAGE FX backend. Bid and Ask 
 <table>
 <thead>
 <tr>
-<th>Market</th>
-<th>Side</th>
-<th>Lots</th>
-<th>Entry</th>
-<th>SL</th>
-<th>TP</th>
-<th>Margin</th>
-<th>Action</th>
+<th>Market</th><th>Side</th><th>Lots</th><th>Entry</th>
+<th>Current</th><th>Floating P/L</th><th>SL</th><th>TP</th><th>Action</th>
 </tr>
 </thead>
 <tbody id="positions">
-<tr><td colspan="8">No open positions</td></tr>
+<tr><td colspan="9">No open positions</td></tr>
 </tbody>
 </table>
 </div>
@@ -219,38 +203,30 @@ Quotes are fetched from Twelve Data through the VANTAGE FX backend. Bid and Ask 
 <div class="tablewrap">
 <table>
 <thead>
-<tr>
-<th>Market</th>
-<th>Side</th>
-<th>Lots</th>
-<th>Entry</th>
-<th>Time</th>
-<th>Status</th>
-</tr>
+<tr><th>Market</th><th>Side</th><th>Lots</th><th>Entry</th><th>Close</th><th>Time</th><th>Profit/Loss</th><th>Status</th></tr>
 </thead>
 <tbody id="history">
-<tr><td colspan="6">No history available</td></tr>
+<tr><td colspan="8">No history available</td></tr>
 </tbody>
 </table>
 </div>
 
 <button class="gray" style="margin-top:15px" onclick="resetAccount()">Reset Demo Account</button>
 </div>
-
 </div>
 
 <div class="notice">
-VANTAGE FX Demo Terminal · Virtual practice trading only · No live broker execution · No real deposits or withdrawals · Demo prices and balances have no cash value.
+Demo platform only · Virtual balance has no cash value · No live broker execution or real-money deposits and withdrawals.
 </div>
 
 </main>
 </div>
 
-<footer>VANTAGE FX · Demo Trading Platform</footer>
+<footer>VANTAGE FX · Practice Trading Platform</footer>
 
 <script>
-const API_BASE = "https://vantage-fx-backend.netlify.app/api";
-const REFRESH_MS = 15000;
+const API_BASE="https://vantage-fx-backend.netlify.app/api";
+const REFRESH_MS=15000;
 
 const instruments=[
 ["EUR/USD","Euro / US Dollar","Forex","EURUSD"],
@@ -279,7 +255,7 @@ const instruments=[
 ["ETH/USD","Ethereum / US Dollar","Crypto","ETHUSD"]
 ];
 
-const API_SYMBOLS = new Set([
+const API_SYMBOLS=new Set([
 "EUR/USD","GBP/USD","USD/JPY","USD/CHF",
 "AUD/USD","NZD/USD","USD/CAD","EUR/GBP",
 "EUR/JPY","GBP/JPY","AUD/JPY","CAD/JPY",
@@ -292,20 +268,37 @@ let balance=10000;
 let positions=[];
 let history=[];
 let marketPrices={};
-let lastPriceUpdate=null;
-let fetchingPrice=false;
+let fetchingSymbols=new Set();
 
-function renderCategories(){
-const cats=["All","Forex","Metals","Energy","Indices","Crypto"];
-document.getElementById("categories").innerHTML=cats.map(c=>
-`<button class="${category===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
-).join("");
+// Restore local demo state if saved in this browser
+try{
+const saved=JSON.parse(localStorage.getItem("vantageDemoState")||"null");
+if(saved){
+balance=Number(saved.balance)||10000;
+positions=Array.isArray(saved.positions)?saved.positions:[];
+history=Array.isArray(saved.history)?saved.history:[];
+}
+}catch(e){console.warn("Demo state restore failed");}
+
+function saveState(){
+try{
+localStorage.setItem("vantageDemoState",JSON.stringify({
+balance,positions,history
+}));
+}catch(e){console.warn("Local demo save failed");}
 }
 
 function setCategory(c){
 category=c;
 renderCategories();
 renderMarkets();
+}
+
+function renderCategories(){
+const cats=["All","Forex","Metals","Energy","Indices","Crypto"];
+document.getElementById("categories").innerHTML=cats.map(c=>
+`<button class="${category===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`
+).join("");
 }
 
 function renderMarkets(){
@@ -334,7 +327,6 @@ return price.toFixed(5);
 }
 
 function getSpread(symbol,price){
-// This is a simulated indicative spread, not a provider bid/ask.
 if(symbol.includes("JPY"))return 0.02;
 if(symbol.includes("XAU"))return 0.30;
 if(symbol.includes("XAG"))return 0.03;
@@ -343,9 +335,15 @@ if(symbol.includes("ETH"))return 1;
 return price<10?0.0002:0.02;
 }
 
+function getQuote(symbol){
+const q=marketPrices[symbol];
+if(!q)return null;
+const spread=getSpread(symbol,q.price);
+return{bid:q.price-spread/2,ask:q.price+spread/2,mid:q.price};
+}
+
 function selectMarket(symbol){
 selected=symbol;
-
 const x=instruments.find(i=>i[0]===symbol);
 
 document.getElementById("symbolTitle").textContent=x[0];
@@ -353,21 +351,18 @@ document.getElementById("symbolDesc").textContent=x[2]+" · "+x[1];
 document.getElementById("tradeSymbol").value=x[0];
 document.getElementById("quoteSymbol").textContent=x[0];
 
-const url="https://pravex.app/chart/?embed=1&s=REF:"+x[3]+"&i=15m";
-document.getElementById("chartframe").src=url;
+document.getElementById("chartframe").src=
+"https://pravex.app/chart/?embed=1&s=REF:"+x[3]+"&i=15m";
 
 updateSelectedQuote();
 renderMarkets();
-
-fetchMarketPrice();
+fetchMarketPrice(symbol);
 }
 
 function setIntervalChart(t){
 const x=instruments.find(i=>i[0]===selected);
-const intervalMap={"1m":"1m","5m":"5m","15m":"15m","1h":"1h","4h":"4h","1D":"1D"};
-
 document.getElementById("chartframe").src=
-"https://pravex.app/chart/?embed=1&s=REF:"+x[3]+"&i="+intervalMap[t];
+"https://pravex.app/chart/?embed=1&s=REF:"+x[3]+"&i="+t;
 }
 
 function setChartType(t){
@@ -376,118 +371,147 @@ document.getElementById("chartframe").src=
 "https://pravex.app/chart/?embed=1&s=REF:"+x[3]+"&i=15m&type="+t.toLowerCase();
 }
 
-async function fetchMarketPrice(){
-if(fetchingPrice)return;
+async function fetchMarketPrice(symbol=selected){
+if(!API_SYMBOLS.has(symbol))return;
+if(fetchingSymbols.has(symbol))return;
 
-if(!API_SYMBOLS.has(selected)){
-document.getElementById("marketStatus").textContent=
-"Live provider quote not configured for "+selected;
-document.getElementById("marketStatus").className="status error";
-return;
-}
+fetchingSymbols.add(symbol);
 
-fetchingPrice=true;
-const requestedSymbol=selected;
-
+if(symbol===selected){
 document.getElementById("marketStatus").textContent="Fetching market quote...";
 document.getElementById("marketStatus").className="status";
+}
 
 try{
-const url=API_BASE+"/market/price?symbol="+encodeURIComponent(requestedSymbol);
-
-const response=await fetch(url,{
-method:"GET",
-headers:{"Accept":"application/json"}
-});
-
+const response=await fetch(API_BASE+"/market/price?symbol="+encodeURIComponent(symbol));
 const data=await response.json();
 
 if(!response.ok||!Number.isFinite(Number(data.price))){
 throw new Error(data.message||"Price request failed");
 }
 
-marketPrices[requestedSymbol]={
+marketPrices[symbol]={
 price:Number(data.price),
 source:data.source,
 fetchedAt:data.fetchedAt
 };
 
-lastPriceUpdate=new Date(data.fetchedAt||Date.now());
-
-if(selected===requestedSymbol){
+if(symbol===selected){
 updateSelectedQuote();
-
 document.getElementById("marketStatus").textContent=
-"Provider quote received · "+data.source+" · "+lastPriceUpdate.toLocaleTimeString();
-
+"Provider quote received · "+data.source+" · "+new Date(data.fetchedAt).toLocaleTimeString();
 document.getElementById("marketStatus").className="status ok";
 }
 
 renderMarkets();
+updateAccount();
+renderPositions();
+checkStops();
 
 }catch(error){
-if(selected===requestedSymbol){
-document.getElementById("marketStatus").textContent=
-"Market data unavailable: "+error.message;
-
+if(symbol===selected){
+document.getElementById("marketStatus").textContent="Market data unavailable: "+error.message;
 document.getElementById("marketStatus").className="status error";
 }
 }finally{
-fetchingPrice=false;
+fetchingSymbols.delete(symbol);
 }
 }
 
 function updateSelectedQuote(){
-const quote=marketPrices[selected];
+const q=getQuote(selected);
 
-if(!quote){
+if(!q){
 document.getElementById("bid").textContent="—";
 document.getElementById("ask").textContent="—";
 document.getElementById("spread").textContent="—";
 return;
 }
 
-const price=quote.price;
-const spread=getSpread(selected,price);
-const bid=price-spread/2;
-const ask=price+spread/2;
+document.getElementById("bid").textContent=formatPrice(selected,q.bid);
+document.getElementById("ask").textContent=formatPrice(selected,q.ask);
+document.getElementById("spread").textContent=formatPrice(selected,q.ask-q.bid);
 
-document.getElementById("bid").textContent=formatPrice(selected,bid);
-document.getElementById("ask").textContent=formatPrice(selected,ask);
-document.getElementById("spread").textContent=formatPrice(selected,spread);
-
-// Set default entry price from current indicative quote
-document.getElementById("entryPrice").value=price.toFixed(
+const p=marketPrices[selected].price;
+document.getElementById("entryPrice").value=p.toFixed(
 selected.includes("JPY")?3:
 selected.includes("XAU")||selected.includes("XAG")?2:
 selected.includes("BTC")||selected.includes("ETH")?2:5
 );
 }
 
+// Simplified practice contract assumptions
+function contractSize(symbol){
+if(symbol.includes("XAU"))return 100;
+if(symbol.includes("XAG"))return 5000;
+if(symbol.includes("BTC")||symbol.includes("ETH"))return 1;
+if(["WTI","BRENT","NATURAL GAS"].includes(symbol))return 1000;
+return 100000;
+}
+
+function calculatePL(trade,currentPrice){
+const difference=trade.side==="BUY"
+?currentPrice-trade.entry
+:trade.entry-currentPrice;
+
+let pnl=difference*contractSize(trade.symbol)*trade.lots;
+
+// For JPY-quoted FX pairs, approximate conversion to USD
+if(trade.symbol.endsWith("/JPY")){
+const usdJpy=marketPrices["USD/JPY"]?.price||150;
+pnl=pnl/usdJpy;
+}
+
+// For EUR/GBP/AUD/NZD-quoted currencies, this simplified
+// simulator does not apply exact account-currency conversion.
+return pnl;
+}
+
+function currentPositionPrice(trade){
+const q=getQuote(trade.symbol);
+if(!q)return trade.entry;
+
+// Close BUY at bid and SELL at ask
+return trade.side==="BUY"?q.bid:q.ask;
+}
+
+function positionPL(trade){
+const price=currentPositionPrice(trade);
+return calculatePL(trade,price);
+}
+
 function openTrade(side){
-const lots=parseFloat(document.getElementById("lots").value);
-const manualPrice=parseFloat(document.getElementById("entryPrice").value);
-const quote=marketPrices[selected];
-const price=quote?quote.price:manualPrice;
+const lots=Number(document.getElementById("lots").value);
+const manualPrice=Number(document.getElementById("entryPrice").value);
+const quote=getQuote(selected);
 
-const sl=parseFloat(document.getElementById("sl").value)||null;
-const tp=parseFloat(document.getElementById("tp").value)||null;
-
-if(!price||price<=0){
-alert("Please wait for a valid market quote or enter a demo price");
+if(!quote&&!manualPrice){
+alert("Waiting for a market quote");
 return;
 }
 
-if(!quote){
-if(!confirm("No provider quote is available for this symbol. Open a practice order using the manually entered demo price?")){
+if(!quote&&!confirm("No provider quote available. Open using manual demo price?"))return;
+
+const entry=quote?(side==="BUY"?quote.ask:quote.bid):manualPrice;
+const sl=Number(document.getElementById("sl").value)||null;
+const tp=Number(document.getElementById("tp").value)||null;
+
+if(sl&&((side==="BUY"&&sl>=entry)||(side==="SELL"&&sl<=entry))){
+alert("Stop Loss must be below entry for BUY and above entry for SELL");
 return;
 }
+
+if(tp&&((side==="BUY"&&tp<=entry)||(side==="SELL"&&tp>=entry))){
+alert("Take Profit must be above entry for BUY and below entry for SELL");
+return;
 }
 
-const margin=lots*100000*price/100;
+const margin=lots*contractSize(selected)*entry/100;
 
-const used=positions.reduce((a,b)=>a+b.margin,0);
-const free=balance-used;
+const used=positions.reduce((sum,p)=>sum+p.margin,0);
+const floating=positions.reduce((sum,p)=>sum+positionPL(p),0);
+const equity=balance+floating;
+const free=equity-used;
 
 if(margin>free){
 alert("Insufficient virtual free margin");
@@ -495,78 +519,122 @@ return;
 }
 
 const trade={
-id:Date.now(),
+id:Date.now()+Math.random(),
 symbol:selected,
-side:side,
-lots:lots,
-entry:price,
-sl:sl,
-tp:tp,
-margin:margin,
+side,
+lots,
+entry,
+sl,
+tp,
+margin,
 time:new Date().toLocaleString(),
 quoteSource:quote?"Twelve Data":"Manual Demo Quote"
 };
 
 positions.push(trade);
-history.unshift({...trade,status:"OPEN"});
+history.unshift({...trade,status:"OPEN",closePrice:null,pnl:null});
 
+saveState();
 updateAccount();
 renderPositions();
 renderHistory();
 
-alert(side+" practice order opened for "+selected+" at "+formatPrice(selected,price));
+alert(side+" practice order opened for "+selected+" at "+formatPrice(selected,entry));
 }
 
-function closeTrade(id){
+function closeTrade(id,reason="Manual Close"){
 const p=positions.find(x=>x.id===id);
 if(!p)return;
 
+const price=currentPositionPrice(p);
+const pnl=calculatePL(p,price);
+
+balance+=pnl;
 positions=positions.filter(x=>x.id!==id);
 
 const h=history.find(x=>x.id===id);
-if(h)h.status="CLOSED";
+if(h){
+h.status=reason;
+h.closePrice=price;
+h.pnl=pnl;
+h.closedAt=new Date().toLocaleString();
+}
 
+saveState();
 updateAccount();
 renderPositions();
 renderHistory();
 }
 
+function checkStops(){
+const toClose=[];
+
+positions.forEach(p=>{
+const q=marketPrices[p.symbol];
+if(!q)return;
+
+const price=q.price;
+
+if(p.side==="BUY"){
+if(p.sl&&price<=p.sl)toClose.push([p.id,"Stop Loss"]);
+else if(p.tp&&price>=p.tp)toClose.push([p.id,"Take Profit"]);
+}else{
+if(p.sl&&price>=p.sl)toClose.push([p.id,"Stop Loss"]);
+else if(p.tp&&price<=p.tp)toClose.push([p.id,"Take Profit"]);
+}
+});
+
+toClose.forEach(([id,reason])=>closeTrade(id,reason));
+}
+
 function updateAccount(){
-const used=positions.reduce((a,b)=>a+b.margin,0);
+const used=positions.reduce((sum,p)=>sum+p.margin,0);
+const floating=positions.reduce((sum,p)=>sum+positionPL(p),0);
+const equity=balance+floating;
+const free=equity-used;
+const level=used>0?(equity/used)*100:null;
 
 document.getElementById("balance").textContent="$"+balance.toFixed(2);
 document.getElementById("topBalance").textContent=balance.toFixed(2);
-document.getElementById("equity").textContent="$"+balance.toFixed(2);
+document.getElementById("equity").textContent="$"+equity.toFixed(2);
+document.getElementById("floating").textContent=(floating>=0?"+$":"-$")+Math.abs(floating).toFixed(2);
+document.getElementById("floating").className=floating>=0?"profit":"loss";
 document.getElementById("usedMargin").textContent="$"+used.toFixed(2);
-document.getElementById("freeMargin").textContent="$"+(balance-used).toFixed(2);
+document.getElementById("freeMargin").textContent="$"+free.toFixed(2);
+document.getElementById("marginLevel").textContent=level===null?"—":level.toFixed(1)+"%";
 }
 
 function renderPositions(){
 const el=document.getElementById("positions");
 
 if(!positions.length){
-el.innerHTML='<tr><td colspan="8">No open positions</td></tr>';
+el.innerHTML='<tr><td colspan="9">No open positions</td></tr>';
 return;
 }
 
-el.innerHTML=positions.map(p=>`
-<tr>
+el.innerHTML=positions.map(p=>{
+const current=currentPositionPrice(p);
+const pnl=positionPL(p);
+
+return `<tr>
 <td>${p.symbol}</td>
 <td>${p.side}</td>
 <td>${p.lots}</td>
 <td>${formatPrice(p.symbol,p.entry)}</td>
+<td>${formatPrice(p.symbol,current)}</td>
+<td class="${pnl>=0?'profit':'loss'}">${pnl>=0?'+$':'-$'}${Math.abs(pnl).toFixed(2)}</td>
 <td>${p.sl||"—"}</td>
 <td>${p.tp||"—"}</td>
-<td>$${p.margin.toFixed(2)}</td>
 <td><button class="sell" onclick="closeTrade(${p.id})">Close</button></td>
-</tr>`).join("");
+</tr>`;
+}).join("");
 }
 
 function renderHistory(){
 const el=document.getElementById("history");
 
 if(!history.length){
-el.innerHTML='<tr><td colspan="6">No history available</td></tr>';
+el.innerHTML='<tr><td colspan="8">No history available</td></tr>';
 return;
 }
 
@@ -576,21 +644,31 @@ el.innerHTML=history.map(p=>`
 <td>${p.side}</td>
 <td>${p.lots}</td>
 <td>${formatPrice(p.symbol,p.entry)}</td>
-<td>${p.time}</td>
+<td>${p.closePrice?formatPrice(p.symbol,p.closePrice):"—"}</td>
+<td>${p.closedAt||p.time}</td>
+<td class="${p.pnl===null||p.pnl===undefined?'':p.pnl>=0?'profit':'loss'}">${p.pnl===null||p.pnl===undefined?'—':(p.pnl>=0?'+$':'-$')+Math.abs(p.pnl).toFixed(2)}</td>
 <td>${p.status}</td>
 </tr>`).join("");
 }
 
 function resetAccount(){
-if(!confirm("Reset all practice positions and restore $10,000 virtual balance?"))return;
+if(!confirm("Reset demo account balance and remove all practice trades?"))return;
 
 balance=10000;
 positions=[];
 history=[];
-
+saveState();
 updateAccount();
 renderPositions();
 renderHistory();
+}
+
+function refreshPositionMarkets(){
+const symbols=[...new Set(positions.map(p=>p.symbol))];
+
+symbols.forEach(symbol=>{
+if(symbol!==selected)fetchMarketPrice(symbol);
+});
 }
 
 renderCategories();
@@ -600,8 +678,17 @@ updateAccount();
 renderPositions();
 renderHistory();
 
-// Refresh selected instrument only to help limit API usage
-setInterval(fetchMarketPrice,REFRESH_MS);
+// Refresh selected quote and open-position symbols
+setInterval(()=>{
+fetchMarketPrice(selected);
+refreshPositionMarkets();
+},REFRESH_MS);
+
+// Recalculate floating P/L every second using latest cached quotes
+setInterval(()=>{
+updateAccount();
+renderPositions();
+},1000);
 </script>
 
 </body>
