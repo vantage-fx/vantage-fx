@@ -3,216 +3,1376 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>VANTAGE FX | Client Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Portal | VANTAGE FX</title>
+<meta name="description" content="VANTAGE FX client portal demo dashboard">
+
 <style>
-:root{--g:#087a50;--p:#e7f6ed;--line:#e2e9e4;--muted:#758179;--bg:#f4f7f5}
-*{box-sizing:border-box}
-body{margin:0;font-family:Segoe UI,Arial;background:var(--bg);color:#17231c;line-height:1.6}
-button,input,select,textarea{font:inherit}
-a{text-decoration:none;color:inherit}
-.top{background:white;border-bottom:1px solid var(--line);padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:900;color:var(--g);font-size:21px}
-.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:3px}
-.btn{border:0;border-radius:7px;padding:10px 13px;font-size:12px;font-weight:bold;cursor:pointer}
-.green{background:var(--g);color:white}
-.light{background:var(--p);color:var(--g)}
-.shell{max-width:1350px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:225px 1fr;gap:14px}
-.side,.card,.welcome{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.side h3{margin:0;padding:17px;border-bottom:1px solid var(--line)}
-.nav button{width:100%;text-align:left;padding:13px 16px;border:0;background:white;color:#4c5b51;cursor:pointer}
-.nav button.active,.nav button:hover{background:var(--p);color:var(--g);font-weight:bold}
-.content{min-width:0}
-.welcome{padding:20px;margin-bottom:13px}
-.welcome h1{margin:0 0 6px;font-size:25px}
-.welcome p{margin:0;color:var(--muted);font-size:13px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:13px}
-.metric{background:white;border:1px solid var(--line);border-radius:10px;padding:17px}
-.metric small{display:block;color:var(--muted);font-size:11px}
-.metric strong{display:block;color:var(--g);font-size:22px;margin-top:8px;overflow-wrap:anywhere}
-.section{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:20px}
-.section.active{display:block}
-.section h2{margin:0 0 16px;font-size:20px}
-.notice{padding:13px;background:#fff8e9;border:1px solid #f0dfb7;border-radius:7px;color:#755b2d;font-size:12px;line-height:1.7;margin:13px 0}
-.status{background:#fff3d9;color:#8b6719;padding:5px 8px;border-radius:20px;font-size:10px}
-.ok{background:var(--p);color:var(--g)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}
-.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:6px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.tablewrap{overflow:auto}
-.table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}
-.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
-.table th{background:#f7faf8;color:var(--muted)}
-.empty{padding:18px;color:var(--muted);font-size:13px}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:760px){
-.shell{display:flex;flex-direction:column}
-.nav{display:grid;grid-template-columns:1fr 1fr}
-.nav button{font-size:12px;padding:12px}
-.metrics{grid-template-columns:1fr 1fr}
-.metric strong{font-size:18px}
-.grid{grid-template-columns:1fr}
-.top{padding:12px}
-.brand{font-size:17px}
+:root {
+  --bg: #080d0c;
+  --panel: #101816;
+  --panel2: #141e1a;
+  --line: #25332d;
+  --text: #edf5ef;
+  --muted: #91a49a;
+  --green: #b7f34a;
+  --red: #ff6b70;
+  --amber: #f6c35b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 250px;
+  background: #0b1210;
+  border-right: 1px solid var(--line);
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-size: 19px;
+  padding: 4px 10px 28px;
+}
+
+.brandmark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--green);
+  color: #0a1208;
+  display: grid;
+  place-items: center;
+}
+
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.navlabel {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #64776d;
+  padding: 14px 12px 8px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 11px;
+  color: #9fb0a6;
+  font-size: 14px;
+  margin: 3px 0;
+}
+
+.nav a:hover,
+.nav a.active {
+  background: #1b2921;
+  color: var(--green);
+}
+
+.navicon {
+  width: 20px;
+  text-align: center;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.demo-note {
+  border: 1px solid #3c512d;
+  background: #182419;
+  border-radius: 12px;
+  padding: 13px;
+  margin: 12px 4px;
+  font-size: 12px;
+  color: #c5d5c5;
+  line-height: 1.5;
+}
+
+.demo-note strong {
+  color: var(--green);
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* MAIN */
+
+.main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  padding: 28px 34px 50px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 28px;
+  margin: 7px 0 0;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-pill {
+  font-size: 11px;
+  color: var(--green);
+  border: 1px solid #3b5429;
+  background: #182419;
+  padding: 8px 12px;
+  border-radius: 30px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #0a1208;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.menu-toggle {
+  display: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: white;
+  border-radius: 9px;
+  padding: 9px;
+}
+
+/* CARDS */
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.card,
+.section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 12px 0 8px;
+}
+
+.stat-foot {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stat-icon {
+  float: right;
+  background: #1b2921;
+  color: var(--green);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.content-grid {
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  margin-bottom: 20px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.section h2 {
+  font-size: 16px;
+  margin: 0;
+}
+
+.section-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.btn {
+  border: 1px solid var(--line);
+  background: #1a2721;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn:hover {
+  border-color: #5a773f;
+}
+
+.btn.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: #10170b;
+}
+
+.btn.primary:hover {
+  background: #c9ff68;
+}
+
+.btn.danger {
+  color: var(--red);
+}
+
+/* ACCOUNT ROWS */
+
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+}
+
+.account-row:last-child {
+  border-bottom: 0;
+}
+
+.account-name {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.account-desc {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.status {
+  font-size: 10px;
+  padding: 6px 9px;
+  border-radius: 30px;
+  background: #182419;
+  color: var(--green);
+  border: 1px solid #354a2b;
+  white-space: nowrap;
+}
+
+.status.pending {
+  color: var(--amber);
+  background: #2a2416;
+  border-color: #514326;
+}
+
+.status.neutral {
+  color: #a8b7af;
+  background: #1a2420;
+  border-color: #303c35;
+}
+
+/* QUICK ACTIONS */
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.quick {
+  border: 1px solid var(--line);
+  background: var(--panel2);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: left;
+  color: var(--text);
+}
+
+.quick:hover {
+  border-color: #5a773f;
+}
+
+.quick span {
+  display: block;
+  font-size: 22px;
+  color: var(--green);
+  margin-bottom: 12px;
+}
+
+.quick strong {
+  font-size: 13px;
+  display: block;
+}
+
+.quick small {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+  margin-top: 5px;
+}
+
+/* TABLES */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+th {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+td {
+  color: #d6e0d9;
+}
+
+.positive {
+  color: var(--green);
+}
+
+.negative {
+  color: var(--red);
+}
+
+/* FORMS */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+input,
+select,
+textarea {
+  background: #0a110e;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 12px;
+  color: var(--text);
+  width: 100%;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.notice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #182419;
+  border: 1px solid #354a2b;
+  color: #c7d7c5;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.notice strong {
+  color: var(--green);
+}
+
+.footer {
+  font-size: 11px;
+  color: #65776c;
+  text-align: center;
+  padding: 24px 0 0;
+  line-height: 1.6;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1b2921;
+  border: 1px solid #476334;
+  color: var(--green);
+  padding: 14px 18px;
+  border-radius: 12px;
+  z-index: 50;
+  display: none;
+}
+
+@media(max-width:1100px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main {
+    padding: 24px;
+  }
+}
+
+@media(max-width:800px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform .25s;
+    width: 260px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 16px 40px;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .demo-pill {
+    display: none;
+  }
+}
+
+@media(max-width:480px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .stat-value {
+    font-size: 21px;
+  }
+
+  .section {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<header class="top">
-<div class="brand">VANTAGE FX<small>YOUR CLIENT DASHBOARD</small></div>
-<a class="btn light" href="demo.html">Back to Practice Trading</a>
-</header>
+<div class="layout">
 
-<div class="shell">
-<aside class="side">
-<h3>My Account</h3>
-<nav class="nav">
-<button class="active" onclick="show('dashboard',this)">Dashboard</button>
-<button onclick="show('accounts',this)">My Trading Accounts</button>
-<button onclick="show('positions',this)">Current Positions</button>
-<button onclick="show('trades',this)">Trading History</button>
-<button onclick="show('deposit',this)">Deposit Information</button>
-<button onclick="show('withdraw',this)">Withdrawal Information</button>
-<button onclick="show('kyc',this)">Identity Verification</button>
-<button onclick="show('profile',this)">My Profile</button>
-<button onclick="show('security',this)">Security & Password</button>
-<button onclick="show('support',this)">Help & Support</button>
-<button onclick="show('notifications',this)">Notifications</button>
-</nav>
+<aside class="sidebar" id="sidebar">
+
+  <a class="brand" href="index.html">
+    <span class="brandmark">V</span>
+    <span>
+      VANTAGE FX
+      <small>CLIENT PORTAL</small>
+    </span>
+  </a>
+
+  <div class="navlabel">WORKSPACE</div>
+
+  <nav class="nav">
+    <a href="#dashboard" class="active">
+      <span class="navicon">⌂</span>Dashboard
+    </a>
+
+    <a href="#accounts">
+      <span class="navicon">▣</span>My Accounts
+    </a>
+
+    <a href="#activity">
+      <span class="navicon">↗</span>Trading Activity
+    </a>
+  </nav>
+
+  <div class="navlabel">ACCOUNT SERVICES</div>
+
+  <nav class="nav">
+    <a href="#funding">
+      <span class="navicon">⇄</span>Funding Requests
+    </a>
+
+    <a href="#verification">
+      <span class="navicon">✓</span>Verification
+    </a>
+
+    <a href="#profile">
+      <span class="navicon">♙</span>My Profile
+    </a>
+
+    <a href="#support">
+      <span class="navicon">?</span>Support
+    </a>
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <div class="demo-note">
+      <strong>DEMO ENVIRONMENT</strong>
+      This portal uses simulated data only. No real funds or broker services are connected.
+    </div>
+
+    <nav class="nav">
+      <a href="demo.html">
+        <span class="navicon">⌁</span>Open Web Terminal
+      </a>
+
+      <a href="index.html">
+        <span class="navicon">↩</span>Back to Website
+      </a>
+    </nav>
+
+  </div>
 </aside>
 
-<main class="content">
-<div class="welcome">
-<h1>Welcome to Your VANTAGE FX Account</h1>
-<p>Manage your profile, view your demo account and explore available client services</p>
-</div>
+<main class="main">
 
-<div class="metrics">
-<div class="metric"><small>Client ID</small><strong>VFX-DEMO-10001</strong></div>
-<div class="metric"><small>Virtual Account Balance</small><strong id="balance">$10,000.00</strong></div>
-<div class="metric"><small>Account Status</small><strong style="font-size:18px"><span class="status ok">Demo Account</span></strong></div>
-</div>
+<header class="topbar">
 
-<section id="dashboard" class="section active">
-<h2>Account Overview</h2>
-<p>Welcome to your VANTAGE FX client area. This preview shows how your account services are organised.</p>
-<div class="notice"><b>Demo account only</b><br>Your account balance is virtual and has no cash value. This portal does not execute real trades, receive deposits or process withdrawals. Your information is not yet saved to a secure server.</div>
-<div class="actions">
-<a class="btn green" href="demo.html">Start Practice Trading</a>
-<button class="btn light" onclick="show('kyc')">Identity Verification</button>
-</div>
+  <div class="topbar-left">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <div>
+      <div class="eyebrow">Client Workspace</div>
+      <h1 id="greeting">Welcome back, Trader</h1>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <span class="demo-pill">● DEMO ACCOUNT</span>
+    <div class="avatar" id="avatar">T</div>
+  </div>
+
+</header>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+  <div class="notice">
+    <strong>Practice Portal Notice</strong>
+    This dashboard is a frontend demonstration. Figures, activity, and service requests are stored locally in this browser and are not sent to a broker or financial institution.
+  </div>
+
+  <div class="grid cards">
+
+    <div class="card">
+      <span class="stat-icon">◎</span>
+      <div class="stat-label">Demo Balance</div>
+      <div class="stat-value" id="balance">$10,000.00</div>
+      <div class="stat-foot">Virtual practice funds</div>
+    </div>
+
+    <div class="card">
+      <span class="stat-icon">↗</span>
+      <div class="stat-label">Equity</div>
+      <div class="stat-value" id="equity">$10,000.00</div>
+      <div class="stat-foot">Balance plus simulated P/L</div>
+    </div>
+
+    <div class="card">
+      <span class="stat-icon">▤</span>
+      <div class="stat-label">Open Positions</div>
+      <div class="stat-value" id="positions">0</div>
+      <div class="stat-foot">Demo terminal activity</div>
+    </div>
+
+    <div class="card">
+      <span class="stat-icon">◷</span>
+      <div class="stat-label">Account Status</div>
+      <div class="stat-value" style="font-size:22px">Practice</div>
+      <div class="stat-foot">No live brokerage account</div>
+    </div>
+
+  </div>
+
+  <div class="grid content-grid">
+
+    <div class="section">
+
+      <div class="section-head">
+        <div>
+          <h2>Account Overview</h2>
+          <div class="section-sub">Your current practice account</div>
+        </div>
+
+        <a class="btn" href="demo.html">Open Terminal ↗</a>
+      </div>
+
+      <div class="account-row">
+        <div>
+          <div class="account-name">VANTAGE FX Demo</div>
+          <div class="account-desc">Virtual trading · USD base currency</div>
+        </div>
+        <span class="status">Active Demo</span>
+      </div>
+
+      <div class="account-row">
+        <div>
+          <div class="account-name">Account ID</div>
+          <div class="account-desc" id="accountId">VF-DEMO-10001</div>
+        </div>
+        <button class="btn" id="copyId">Copy ID</button>
+      </div>
+
+      <div class="account-row">
+        <div>
+          <div class="account-name">Profile Verification</div>
+          <div class="account-desc">Demo profile only · No document checks</div>
+        </div>
+        <span class="status neutral">Not Verified</span>
+      </div>
+
+    </div>
+
+    <div class="section">
+
+      <div class="section-head">
+        <div>
+          <h2>Quick Actions</h2>
+          <div class="section-sub">Manage your practice workspace</div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+
+        <a class="quick" href="demo.html">
+          <span>⌁</span>
+          <strong>Launch Terminal</strong>
+          <small>Practice trading</small>
+        </a>
+
+        <a class="quick" href="#funding">
+          <span>⇄</span>
+          <strong>Funding Requests</strong>
+          <small>Simulated request form</small>
+        </a>
+
+        <a class="quick" href="#profile">
+          <span>♙</span>
+          <strong>Update Profile</strong>
+          <small>Manage local details</small>
+        </a>
+
+        <a class="quick" href="#support">
+          <span>?</span>
+          <strong>Contact Support</strong>
+          <small>Demo support form</small>
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
-<section id="accounts" class="section">
-<h2>My Trading Accounts</h2>
-<div class="tablewrap"><table class="table">
-<tr><th>Client ID</th><th>Account Type</th><th>Currency</th><th>Balance</th><th>Status</th></tr>
-<tr><td>VFX-DEMO-10001</td><td>Demo</td><td>USD</td><td id="accountbal">$10,000.00</td><td><span class="status ok">Demo Active</span></td></tr>
-</table></div>
-<div class="notice">Real accounts, funding and broker services are not connected in this preview.</div>
+<!-- ACCOUNTS -->
+
+<section id="accounts" class="section" style="margin-top:20px">
+
+  <div class="section-head">
+    <div>
+      <h2>My Accounts</h2>
+      <div class="section-sub">Accounts available in this practice portal</div>
+    </div>
+
+    <span class="status">1 Demo Account</span>
+  </div>
+
+  <div class="account-row">
+    <div>
+      <div class="account-name">VANTAGE FX Demo Account</div>
+      <div class="account-desc">VF-DEMO-10001 · USD · Virtual balance</div>
+    </div>
+
+    <div style="text-align:right">
+      <strong id="accountBalance">$10,000.00</strong>
+      <div class="account-desc">Demo balance</div>
+    </div>
+  </div>
+
+  <div class="notice" style="margin-top:15px">
+    Real account opening, client onboarding, and regulated brokerage services are not available through this static demo portal.
+  </div>
+
 </section>
 
-<section id="positions" class="section">
-<h2>Current Positions</h2>
-<div class="empty">Your open positions will appear here when the demo terminal is connected to a persistent account database. Current practice orders are stored only in the browser session.</div>
+<!-- ACTIVITY -->
+
+<section id="activity" class="section" style="margin-top:20px">
+
+  <div class="section-head">
+    <div>
+      <h2>Trading Activity</h2>
+      <div class="section-sub">Sample recent activity for demonstration</div>
+    </div>
+
+    <a class="btn" href="demo.html">View Terminal</a>
+  </div>
+
+  <div class="table-wrap">
+
+    <table>
+      <thead>
+        <tr>
+          <th>SYMBOL</th>
+          <th>TYPE</th>
+          <th>VOLUME</th>
+          <th>STATUS</th>
+          <th>RESULT</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>EUR/USD</td>
+          <td>BUY</td>
+          <td>0.10</td>
+          <td><span class="status neutral">Sample</span></td>
+          <td class="positive">+$18.40</td>
+        </tr>
+
+        <tr>
+          <td>GBP/USD</td>
+          <td>SELL</td>
+          <td>0.05</td>
+          <td><span class="status neutral">Sample</span></td>
+          <td class="negative">-$6.25</td>
+        </tr>
+
+        <tr>
+          <td>XAU/USD</td>
+          <td>BUY</td>
+          <td>0.01</td>
+          <td><span class="status neutral">Sample</span></td>
+          <td class="positive">+$12.10</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <p class="section-sub">
+    These are illustrative sample rows, not verified or imported trading history.
+  </p>
+
 </section>
 
-<section id="trades" class="section">
-<h2>Trading History</h2>
-<div class="empty">Account-connected trading history is not available yet. Database storage and secure account authentication are required.</div>
+<!-- FUNDING -->
+
+<section id="funding" class="section" style="margin-top:20px">
+
+  <div class="section-head">
+    <div>
+      <h2>Funding Requests</h2>
+      <div class="section-sub">Demo-only deposit or withdrawal request log</div>
+    </div>
+
+    <span class="status pending">Simulated</span>
+  </div>
+
+  <div class="notice">
+    <strong>No Real Money Handling</strong>
+    Submitting this form only saves a local demonstration request in your browser. It does not transfer money, contact support, or create a real payment instruction.
+  </div>
+
+  <form id="fundingForm">
+
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="fundType">Request Type</label>
+        <select id="fundType">
+          <option>Demo Deposit Request</option>
+          <option>Demo Withdrawal Request</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fundAmount">Amount (Virtual USD)</label>
+        <input id="fundAmount" type="number" min="1" max="1000000" step="1" placeholder="e.g. 500" required>
+      </div>
+
+      <div class="field full">
+        <label for="fundNote">Note (Optional)</label>
+        <textarea id="fundNote" placeholder="Add a short note for this simulated request"></textarea>
+      </div>
+
+    </div>
+
+    <div class="form-actions">
+      <button class="btn primary" type="submit">Submit Demo Request</button>
+      <button class="btn" type="button" id="clearRequests">Clear Local Request Log</button>
+    </div>
+
+  </form>
+
+  <div style="margin-top:24px">
+    <h2 style="font-size:14px;margin-bottom:12px">Local Request Log</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>DATE</th>
+            <th>TYPE</th>
+            <th>AMOUNT</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+
+        <tbody id="fundingBody">
+          <tr>
+            <td colspan="4" style="color:var(--muted)">No requests submitted yet</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
 </section>
 
-<section id="deposit" class="section">
-<h2>Deposit Information</h2>
-<div class="notice">Real payments are not connected. Do not enter bank, card or wallet details in this preview.</div>
-<div class="field">
-<label>Account</label><select><option>Demo USD Account</option></select>
-<label>Virtual Amount</label><input id="dep" type="number" placeholder="Enter an amount">
-<label>Note</label><textarea rows="3" placeholder="Optional note"></textarea>
-<div class="actions"><button class="btn green" onclick="requestMsg('depmsg','Deposit')">Create Demo Request</button></div>
-<div id="depmsg"></div>
-</div>
+<!-- VERIFICATION -->
+
+<section id="verification" class="section" style="margin-top:20px">
+
+  <div class="section-head">
+    <div>
+      <h2>Verification Centre</h2>
+      <div class="section-sub">Profile readiness for this demo environment</div>
+    </div>
+
+    <span class="status neutral">Demo Only</span>
+  </div>
+
+  <div class="account-row">
+    <div>
+      <div class="account-name">Email Address</div>
+      <div class="account-desc">No email verification system is connected</div>
+    </div>
+    <span class="status neutral">Unverified</span>
+  </div>
+
+  <div class="account-row">
+    <div>
+      <div class="account-name">Identity Documents</div>
+      <div class="account-desc">Document upload and KYC checks are not enabled</div>
+    </div>
+    <span class="status neutral">Not Submitted</span>
+  </div>
+
+  <div class="account-row">
+    <div>
+      <div class="account-name">Address Verification</div>
+      <div class="account-desc">No address verification provider is connected</div>
+    </div>
+    <span class="status neutral">Not Submitted</span>
+  </div>
+
+  <div class="notice" style="margin-top:15px">
+    Do not upload identity documents, bank details, card information, or sensitive personal data to this static demo site.
+  </div>
+
 </section>
 
-<section id="withdraw" class="section">
-<h2>Withdrawal Information</h2>
-<div class="notice">Withdrawals are disabled for demo funds. No real money or payment services are connected.</div>
-<div class="field">
-<label>Account</label><select><option>Demo USD Account</option></select>
-<label>Amount</label><input type="number" placeholder="Enter amount">
-<label>Request Note</label><textarea rows="3"></textarea>
-<div class="actions"><button class="btn green" onclick="requestMsg('wmsg','Withdrawal')">Create Demo Request</button></div>
-<div id="wmsg"></div>
-</div>
+<!-- PROFILE -->
+
+<section id="profile" class="section" style="margin-top:20px">
+
+  <div class="section-head">
+    <div>
+      <h2>My Profile</h2>
+      <div class="section-sub">Edit the sample details stored in this browser</div>
+    </div>
+  </div>
+
+  <form id="profileForm" class="form-grid">
+
+    <div class="field">
+      <label for="fullName">Full Name</label>
+      <input id="fullName" maxlength="80" placeholder="Trader">
+    </div>
+
+    <div class="field">
+      <label for="profileEmail">Email (Display Only)</label>
+      <input id="profileEmail" type="email" maxlength="120" placeholder="demo@example.com">
+    </div>
+
+    <div class="field">
+      <label for="country">Country</label>
+      <select id="country">
+        <option value="">Select Country</option>
+        <option>India</option>
+        <option>Nepal</option>
+        <option>United Arab Emirates</option>
+        <option>United Kingdom</option>
+        <option>Canada</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="language">Preferred Language</label>
+      <select id="language">
+        <option>English</option>
+        <option>Hindi</option>
+      </select>
+    </div>
+
+    <div class="field full">
+      <label for="profilePhone">Phone (Display Only)</label>
+      <input id="profilePhone" maxlength="30" placeholder="Optional">
+    </div>
+
+    <div class="field full">
+      <div class="form-actions">
+        <button class="btn primary" type="submit">Save Profile Locally</button>
+        <button class="btn danger" type="button" id="resetProfile">Reset Profile</button>
+      </div>
+    </div>
+
+  </form>
+
 </section>
 
-<section id="kyc" class="section">
-<h2>Identity Verification (KYC)</h2>
-<p>Status: <span class="status">Not submitted</span></p>
-<div class="notice">Identity verification is not active yet. Do not upload identity documents in this preview.</div>
-<div class="grid">
-<div class="field"><label>Full Legal Name</label><input placeholder="Name as shown on your ID"></div>
-<div class="field"><label>Country of Residence</label><select><option>Select country</option><option>India</option><option>Nepal</option><option>Other</option></select></div>
-<div class="field"><label>Document Type</label><select><option>Select document</option><option>Passport</option><option>National ID</option><option>Driving Licence</option></select></div>
-<div class="field"><label>Verification Status</label><input readonly value="Verification not connected"></div>
-</div>
-<div class="actions"><button class="btn green" onclick="alert('Identity verification is not connected yet')">Continue (Preview)</button></div>
+<!-- SUPPORT -->
+
+<section id="support" class="section" style="margin-top:20px">
+
+  <div class="section-head">
+    <div>
+      <h2>Customer Support</h2>
+      <div class="section-sub">Send a sample message in this local demo</div>
+    </div>
+
+    <span class="status neutral">Offline Demo</span>
+  </div>
+
+  <div class="notice">
+    This form does not send email or create a support ticket on a server. It shows a confirmation in this browser only.
+  </div>
+
+  <form id="supportForm" class="form-grid">
+
+    <div class="field">
+      <label for="supportTopic">Topic</label>
+      <select id="supportTopic">
+        <option>General Question</option>
+        <option>Demo Terminal Help</option>
+        <option>Account Access</option>
+        <option>Website Feedback</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="supportEmail">Email (Optional)</label>
+      <input id="supportEmail" type="email" placeholder="demo@example.com">
+    </div>
+
+    <div class="field full">
+      <label for="supportMessage">Message</label>
+      <textarea id="supportMessage" maxlength="1000" required placeholder="Describe your question"></textarea>
+    </div>
+
+    <div class="field full">
+      <button class="btn primary" type="submit">Submit Demo Message</button>
+    </div>
+
+  </form>
+
 </section>
 
-<section id="profile" class="section">
-<h2>My Profile</h2>
-<div class="grid">
-<div class="field"><label>Client ID</label><input readonly value="VFX-DEMO-10001"></div>
-<div class="field"><label>Full Name</label><input id="name" placeholder="Your full name"></div>
-<div class="field"><label>Email Address</label><input id="email" type="email" placeholder="name@example.com"></div>
-<div class="field"><label>Contact Number</label><input placeholder="Your phone number"></div>
-<div class="field"><label>Country</label><select><option>Select country</option><option>India</option><option>Nepal</option><option>Other</option></select></div>
-</div>
-<div class="actions"><button class="btn green" onclick="document.getElementById('profmsg').innerHTML='<div class=notice>Preview only. Your profile has not been saved to a server.</div>'">Save Preview Profile</button></div>
-<div id="profmsg"></div>
-<div class="notice">Secure profile storage requires backend integration.</div>
-</section>
+<footer class="footer">
+  VANTAGE FX · Client Portal Demo<br>
+  Virtual practice environment only. Not a financial service, broker, investment adviser, or payment platform.
+</footer>
 
-<section id="security" class="section">
-<h2>Security & Password</h2>
-<p>Password reset, email verification, two-factor authentication and secure sessions require backend authentication.</p>
-<div class="notice">This static portal does not authenticate users or store passwords. Never put secret API keys or passwords in public website files.</div>
-</section>
-
-<section id="support" class="section">
-<h2>Help & Support</h2>
-<div class="field">
-<label>Subject</label><input id="subject" placeholder="What do you need help with?">
-<label>Message</label><textarea id="message" rows="5" placeholder="Tell us how we can help"></textarea>
-<div class="actions"><button class="btn green" onclick="requestMsg('supmsg','Support request')">Create Preview Ticket</button></div>
-<div id="supmsg"></div>
-</div>
-<div class="notice">This preview only displays a message. Your support request will not be sent until a support system is connected.</div>
-</section>
-
-<section id="notifications" class="section">
-<h2>Notifications</h2>
-<div class="empty">No notifications yet. Account alerts and transaction updates are not connected.</div>
-</section>
 </main>
 </div>
 
-<div class="footer">VANTAGE FX Client Portal · Demo Preview · Not a Live Brokerage Account</div>
+<div class="toast" id="toast"></div>
 
 <script>
-function show(id,b){
-document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
-if(b)b.classList.add('active');
-else{let n=[...document.querySelectorAll('.nav button')].find(x=>x.getAttribute('onclick').includes("'"+id+"'"));if(n)n.classList.add('active');}
-scrollTo({top:0,behavior:'smooth'});
+const $ = id => document.getElementById(id);
+
+const STORAGE = "vantageClientPortalDemo";
+
+const DEFAULT_PROFILE = {
+  name: "Trader",
+  email: "",
+  country: "",
+  language: "English",
+  phone: ""
+};
+
+const DEFAULT_BALANCE = 10000;
+
+let state = {
+  profile: {...DEFAULT_PROFILE},
+  requests: [],
+  balance: DEFAULT_BALANCE
+};
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE) || "null");
+
+    if (saved && typeof saved === "object") {
+      state = {
+        ...state,
+        ...saved,
+        profile: {...DEFAULT_PROFILE, ...(saved.profile || {})},
+        requests: Array.isArray(saved.requests) ? saved.requests : []
+      };
+    }
+  } catch (e) {}
 }
-function requestMsg(id,type){
-document.getElementById(id).innerHTML='<div class="notice">This '+type+' was not sent or saved. Backend integration is required.</div>';
+
+function saveState() {
+  localStorage.setItem(STORAGE, JSON.stringify(state));
 }
+
+function money(n) {
+  return "$" + Number(n || 0).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function showToast(message) {
+  const toast = $("toast");
+
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 3000);
+}
+
+function renderProfile() {
+  $("fullName").value = state.profile.name || "";
+  $("profileEmail").value = state.profile.email || "";
+  $("country").value = state.profile.country || "";
+  $("language").value = state.profile.language || "English";
+  $("profilePhone").value = state.profile.phone || "";
+
+  const name = (state.profile.name || "Trader").trim();
+
+  $("greeting").textContent =
+    "Welcome back, " + (name.split(/\s+/)[0] || "Trader");
+
+  $("avatar").textContent = (name[0] || "T").toUpperCase();
+}
+
+function renderRequests() {
+  const body = $("fundingBody");
+
+  if (!state.requests.length) {
+    body.innerHTML = `
+      <tr>
+        <td colspan="4" style="color:var(--muted)">
+          No requests submitted yet
+        </td>
+      </tr>
+    `;
+    return;
+  }
+
+  body.innerHTML = state.requests.map(request => `
+    <tr>
+      <td>${escapeHTML(request.date)}</td>
+      <td>${escapeHTML(request.type)}</td>
+      <td>${money(request.amount)}</td>
+      <td><span class="status pending">Demo Logged</span></td>
+    </tr>
+  `).join("");
+}
+
+function render() {
+  $("balance").textContent = money(state.balance);
+  $("equity").textContent = money(state.balance);
+  $("accountBalance").textContent = money(state.balance);
+  $("positions").textContent = "0";
+
+  renderProfile();
+  renderRequests();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+/* SAVE PROFILE */
+
+$("profileForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  state.profile = {
+    name: $("fullName").value.trim() || "Trader",
+    email: $("profileEmail").value.trim(),
+    country: $("country").value,
+    language: $("language").value,
+    phone: $("profilePhone").value.trim()
+  };
+
+  saveState();
+  renderProfile();
+
+  showToast("Profile saved locally in this browser");
+});
+
+/* RESET PROFILE */
+
+$("resetProfile").addEventListener("click", () => {
+  state.profile = {...DEFAULT_PROFILE};
+
+  saveState();
+  renderProfile();
+
+  showToast("Profile reset");
+});
+
+/* DEMO FUNDING REQUEST */
+
+$("fundingForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const amount = Number($("fundAmount").value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    showToast("Enter a valid amount");
+    return;
+  }
+
+  state.requests.unshift({
+    date: new Date().toLocaleString(),
+    type: $("fundType").value,
+    amount: amount,
+    note: $("fundNote").value.trim()
+  });
+
+  saveState();
+  renderRequests();
+
+  $("fundingForm").reset();
+
+  showToast("Demo request saved locally only");
+});
+
+/* CLEAR REQUESTS */
+
+$("clearRequests").addEventListener("click", () => {
+  if (confirm("Clear the locally stored demo request log?")) {
+    state.requests = [];
+
+    saveState();
+    renderRequests();
+
+    showToast("Local request log cleared");
+  }
+});
+
+/* DEMO SUPPORT MESSAGE */
+
+$("supportForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  $("supportForm").reset();
+
+  showToast("Demo message noted in this page only — not sent");
+});
+
+/* COPY ACCOUNT ID */
+
+$("copyId").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("accountId").textContent);
+    showToast("Demo account ID copied");
+  } catch (e) {
+    showToast("Demo account ID: " + $("accountId").textContent);
+  }
+});
+
+/* MOBILE MENU */
+
+$("menuToggle").addEventListener("click", () => {
+  $("sidebar").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.querySelectorAll(".nav a").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    link.classList.add("active");
+
+    $("sidebar").classList.remove("open");
+  });
+});
+
+loadState();
+render();
 </script>
+
 </body>
 </html>
