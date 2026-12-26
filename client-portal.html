@@ -1,370 +1,208 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VANTAGE FX | Client Trading Portal</title>
-
-<script src="https://s3.tradingview.com/tv.js"></script>
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VANTAGE FX | Client Portal</title>
 <style>
+:root{--g:#087a50;--p:#e7f6ed;--line:#e2e9e4;--muted:#758179;--bg:#f4f7f5}
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#e8eef7;font-family:Arial,sans-serif}
-header{height:68px;background:#0c192b;border-bottom:1px solid #24344a;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
-.logo{font-size:23px;font-weight:bold;color:#25c9a0}
-.logo span{color:white}
-button{cursor:pointer;border:0;border-radius:6px;padding:11px 15px;font-weight:bold}
-.primary{background:#21c69a;color:#06141c}
-.secondary{background:#20334b;color:white}
-.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 68px)}
-.sidebar{background:#0c192b;padding:20px 12px;border-right:1px solid #24344a}
-.sidebar button{width:100%;text-align:left;margin-bottom:8px;background:transparent;color:#a9bbd0;padding:14px}
-.sidebar button:hover,.sidebar button.active{background:#1b3047;color:#28d4a5}
-main{padding:24px;min-width:0}
-.notice{background:#15263a;border:1px solid #29415b;border-radius:8px;padding:12px;color:#9eb3ca;font-size:13px;margin-bottom:20px}
-h1{font-size:27px;margin:0 0 8px}
-.subtitle{color:#8fa5bd;margin-bottom:25px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}
-.card{background:#102036;border:1px solid #263a53;border-radius:10px;padding:18px}
-.card label{display:block;color:#91a6bd;font-size:13px;margin-bottom:12px}
-.card strong{font-size:24px}
-.green{color:#22d3a3}
-.red{color:#ff7777}
-.panel{background:#102036;border:1px solid #263a53;border-radius:10px;padding:20px;margin-bottom:20px}
-.panel h2{margin-top:0;font-size:18px}
-.chart{height:500px;width:100%}
-.formrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
-input,select{background:#081526;border:1px solid #30445c;color:white;padding:12px;border-radius:6px;min-width:130px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:13px 9px;border-bottom:1px solid #263a53}
-th{color:#8fa5bd}
-.profile{line-height:2}
-.page{display:none}
-.page.active{display:block}
-.status{color:#22d3a3}
-footer{color:#637990;text-align:center;padding:20px;font-size:12px}
-@media(max-width:900px){
-.layout{grid-template-columns:1fr}
-.sidebar{display:flex;overflow:auto;padding:10px}
-.sidebar button{white-space:nowrap;width:auto}
-.cards{grid-template-columns:repeat(2,1fr)}
-main{padding:14px}
-.chart{height:400px}
-}
-@media(max-width:500px){
-.cards{grid-template-columns:1fr 1fr}
-.card strong{font-size:18px}
-header{padding:0 12px}
+body{margin:0;font-family:Arial;background:var(--bg);color:#17231c}
+button,input,select,textarea{font:inherit}
+a{text-decoration:none;color:inherit}
+.top{background:white;border-bottom:1px solid var(--line);padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;color:var(--g);font-size:21px}
+.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px;margin-top:3px}
+.btn{border:0;border-radius:7px;padding:10px 13px;font-size:12px;font-weight:bold}
+.green{background:var(--g);color:white}
+.light{background:var(--p);color:var(--g)}
+.shell{max-width:1350px;margin:20px auto;padding:0 14px;display:grid;grid-template-columns:225px 1fr;gap:14px}
+.side,.card,.welcome{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.side h3{margin:0;padding:17px;border-bottom:1px solid var(--line)}
+.nav button{width:100%;text-align:left;padding:13px 16px;border:0;background:white;color:#4c5b51}
+.nav button.active,.nav button:hover{background:var(--p);color:var(--g);font-weight:bold}
+.content{min-width:0}
+.welcome{padding:20px;margin-bottom:13px}
+.welcome h1{margin:0 0 6px;font-size:22px}
+.welcome p{margin:0;color:var(--muted);font-size:12px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:13px}
+.metric{background:white;border:1px solid var(--line);border-radius:10px;padding:17px}
+.metric small{display:block;color:var(--muted);font-size:11px}
+.metric strong{display:block;color:var(--g);font-size:24px;margin-top:8px;overflow-wrap:anywhere}
+.section{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:20px}
+.section.active{display:block}
+.section h2{margin:0 0 16px;font-size:20px}
+.notice{padding:13px;background:#fff8e9;border:1px solid #f0dfb7;border-radius:7px;color:#755b2d;font-size:12px;line-height:1.7;margin:13px 0}
+.status{background:#fff3d9;color:#8b6719;padding:5px 8px;border-radius:20px;font-size:10px}
+.ok{background:var(--p);color:var(--g)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}
+.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:6px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.tablewrap{overflow:auto}
+.table{width:100%;border-collapse:collapse;min-width:500px;font-size:12px}
+.table th,.table td{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+.table th{background:#f7faf8;color:var(--muted)}
+.empty{padding:18px;color:var(--muted);font-size:13px}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:760px){
+.shell{display:flex;flex-direction:column}
+.nav{display:grid;grid-template-columns:1fr 1fr}
+.nav button{font-size:12px;padding:12px}
+.metrics{grid-template-columns:1fr 1fr}
+.metric strong{font-size:20px}
+.grid{grid-template-columns:1fr}
+.top{padding:12px}
+.brand{font-size:17px}
 }
 </style>
 </head>
-
 <body>
-
-<header>
-<div class="logo">VANTAGE <span>FX</span></div>
-<div>
-<span id="clientName">Demo Trader</span>
-<button class="secondary" onclick="logout()">Logout</button>
-</div>
+<header class="top">
+<div class="brand">VANTAGE FX<small>CLIENT PORTAL</small></div>
+<a class="btn light" href="demo.html">Back to Demo Terminal</a>
 </header>
 
-<div class="layout">
-
-<nav class="sidebar">
-<button class="active" onclick="showPage('dashboard',this)">Trading Terminal</button>
-<button onclick="showPage('markets',this)">Market Watch</button>
-<button onclick="showPage('orders',this)">Open Orders</button>
-<button onclick="showPage('history',this)">Trade History</button>
-<button onclick="showPage('profile',this)">My Profile</button>
-<button onclick="showPage('settings',this)">Account Settings</button>
+<div class="shell">
+<aside class="side">
+<h3>Client Area</h3>
+<nav class="nav">
+<button class="active" onclick="show('dashboard',this)">Dashboard</button>
+<button onclick="show('accounts',this)">My Accounts</button>
+<button onclick="show('positions',this)">Open Positions</button>
+<button onclick="show('trades',this)">Trade History</button>
+<button onclick="show('deposit',this)">Deposits</button>
+<button onclick="show('withdraw',this)">Withdrawals</button>
+<button onclick="show('kyc',this)">KYC Verification</button>
+<button onclick="show('profile',this)">Profile Settings</button>
+<button onclick="show('security',this)">Security</button>
+<button onclick="show('support',this)">Customer Support</button>
+<button onclick="show('notifications',this)">Notifications</button>
 </nav>
+</aside>
 
-<main>
-
-<div class="notice">
-DEMO ACCOUNT ONLY — Virtual funds and simulated orders. This dashboard is not connected to a live broker and does not execute real trades or accept deposits.
+<main class="content">
+<div class="welcome"><h1>Client Portal Dashboard</h1><p>Account overview and demo trading services</p></div>
+<div class="metrics">
+<div class="metric"><small>Client ID</small><strong>VFX-DEMO-10001</strong></div>
+<div class="metric"><small>Demo Balance</small><strong id="balance">$10,000.00</strong></div>
+<div class="metric"><small>Account Status</small><strong style="font-size:18px"><span class="status ok">Demo Active</span></strong></div>
 </div>
 
-<section id="dashboard" class="page active">
-<h1>Trading Terminal</h1>
-<div class="subtitle">Welcome to your VANTAGE FX demo trading dashboard</div>
+<section id="dashboard" class="section active">
+<h2>Overview</h2>
+<p>Welcome to VANTAGE FX client area. This is a frontend prototype and account details are not stored securely on a server yet.</p>
+<div class="notice"><b>Demo account only</b><br>Demo funds are virtual and have no cash value. This portal does not execute real trades, receive deposits or process withdrawals.</div>
+<div class="actions"><a class="btn green" href="demo.html">Open Demo Terminal</a><button class="btn light" onclick="show('kyc')">KYC Section</button></div>
+</section>
 
-<div class="cards">
-<div class="card"><label>Demo Balance</label><strong id="balance">$100,000.00</strong></div>
-<div class="card"><label>Equity</label><strong id="equity">$100,000.00</strong></div>
-<div class="card"><label>Open Positions</label><strong id="positionCount">0</strong></div>
-<div class="card"><label>Demo Account Status</label><strong class="green">Active</strong></div>
-</div>
+<section id="accounts" class="section">
+<h2>My Accounts</h2>
+<div class="tablewrap"><table class="table">
+<tr><th>Client ID</th><th>Account Type</th><th>Currency</th><th>Balance</th><th>Status</th></tr>
+<tr><td>VFX-DEMO-10001</td><td>Demo</td><td>USD</td><td id="accountbal">$10,000.00</td><td><span class="status ok">Demo Active</span></td></tr>
+</table></div>
+<div class="notice">Real accounts, approval and broker funding require compliant backend/provider integration.</div>
+</section>
 
-<div class="panel">
-<h2>Market Chart</h2>
-<div class="formrow">
-<select id="symbol" onchange="changeChart()">
-<option value="FX:EURUSD">EUR/USD</option>
-<option value="FX:GBPUSD">GBP/USD</option>
-<option value="FX:USDJPY">USD/JPY</option>
-<option value="FX:AUDUSD">AUD/USD</option>
-<option value="FX:USDCHF">USD/CHF</option>
-<option value="OANDA:XAUUSD">Gold XAU/USD</option>
-<option value="OANDA:XAGUSD">Silver XAG/USD</option>
-<option value="BITSTAMP:BTCUSD">Bitcoin BTC/USD</option>
-</select>
-</div>
-<div id="tradingview_chart" class="chart"></div>
-</div>
+<section id="positions" class="section">
+<h2>Open Positions</h2>
+<div class="empty">Positions will appear here after the demo terminal is connected to a persistent account database. Current terminal orders stay in that browser session.</div>
+</section>
 
-<div class="panel">
-<h2>Demo Order Ticket</h2>
-<div class="formrow">
-<select id="tradeSymbol">
-<option>EUR/USD</option>
-<option>GBP/USD</option>
-<option>USD/JPY</option>
-<option>AUD/USD</option>
-<option>USD/CHF</option>
-<option>XAU/USD</option>
-<option>XAG/USD</option>
-<option>BTC/USD</option>
-</select>
-<select id="tradeSide">
-<option value="BUY">BUY</option>
-<option value="SELL">SELL</option>
-</select>
-<input id="tradeLots" type="number" min="0.01" step="0.01" value="0.10" placeholder="Volume">
-</div>
-<button class="primary" onclick="placeTrade()">Place Demo Order</button>
+<section id="trades" class="section">
+<h2>Trade History</h2>
+<div class="empty">No portal-connected trade history yet. Database persistence and account authentication are required.</div>
+</section>
+
+<section id="deposit" class="section">
+<h2>Deposit Requests</h2>
+<div class="notice">No real payment gateway is connected. Do not enter card, bank or wallet credentials in this prototype.</div>
+<div class="field">
+<label>Demo account</label><select><option>Demo USD Account</option></select>
+<label>Virtual amount</label><input id="dep" type="number" placeholder="Amount">
+<label>Note</label><textarea rows="3" placeholder="Optional note"></textarea>
+<div class="actions"><button class="btn green" onclick="requestMsg('depmsg','Deposit')">Create Demo Request</button></div>
+<div id="depmsg"></div>
 </div>
 </section>
 
-<section id="markets" class="page">
-<h1>Market Watch</h1>
-<div class="subtitle">Select a market to view its chart</div>
-<div class="panel">
-<table>
-<thead><tr><th>Instrument</th><th>Market</th><th>Chart</th></tr></thead>
-<tbody>
-<tr><td>EUR/USD</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:EURUSD')">View</button></td></tr>
-<tr><td>GBP/USD</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:GBPUSD')">View</button></td></tr>
-<tr><td>USD/JPY</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:USDJPY')">View</button></td></tr>
-<tr><td>AUD/USD</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:AUDUSD')">View</button></td></tr>
-<tr><td>USD/CHF</td><td>Forex</td><td><button class="secondary" onclick="openSymbol('FX:USDCHF')">View</button></td></tr>
-<tr><td>Gold XAU/USD</td><td>Metal</td><td><button class="secondary" onclick="openSymbol('OANDA:XAUUSD')">View</button></td></tr>
-<tr><td>Silver XAG/USD</td><td>Metal</td><td><button class="secondary" onclick="openSymbol('OANDA:XAGUSD')">View</button></td></tr>
-<tr><td>BTC/USD</td><td>Crypto</td><td><button class="secondary" onclick="openSymbol('BITSTAMP:BTCUSD')">View</button></td></tr>
-</tbody>
-</table>
+<section id="withdraw" class="section">
+<h2>Withdrawals</h2>
+<div class="notice">Withdrawals are disabled for demo funds. No real money or payment rails are connected.</div>
+<div class="field">
+<label>Account</label><select><option>Demo USD Account</option></select>
+<label>Amount</label><input type="number" placeholder="Amount">
+<label>Request note</label><textarea rows="3"></textarea>
+<div class="actions"><button class="btn green" onclick="requestMsg('wmsg','Withdrawal')">Create Demo Request</button></div>
+<div id="wmsg"></div>
 </div>
 </section>
 
-<section id="orders" class="page">
-<h1>Open Orders</h1>
-<div class="subtitle">Your simulated demo positions</div>
-<div class="panel">
-<table>
-<thead><tr><th>Ticket</th><th>Market</th><th>Side</th><th>Volume</th><th>Status</th><th>Action</th></tr></thead>
-<tbody id="ordersTable"></tbody>
-</table>
+<section id="kyc" class="section">
+<h2>KYC Verification</h2>
+<p>Status: <span class="status">Not submitted</span></p>
+<div class="notice">Mock KYC only. Do not upload identity documents until secure storage, privacy policy, consent and authorized verification processes are implemented.</div>
+<div class="grid">
+<div class="field"><label>Full legal name</label><input placeholder="Name on ID"></div>
+<div class="field"><label>Country of residence</label><select><option>Select country</option><option>India</option><option>Nepal</option><option>Other</option></select></div>
+<div class="field"><label>Document type</label><select><option>Select document</option><option>Passport</option><option>National ID</option><option>Driving licence</option></select></div>
+<div class="field"><label>Verification status</label><input readonly value="Pending integration"></div>
 </div>
+<div class="actions"><button class="btn green" onclick="alert('KYC is not connected to a secure verification provider yet')">Continue (Demo)</button></div>
 </section>
 
-<section id="history" class="page">
-<h1>Trade History</h1>
-<div class="subtitle">Closed demo trades</div>
-<div class="panel">
-<table>
-<thead><tr><th>Ticket</th><th>Market</th><th>Side</th><th>Volume</th><th>Result</th></tr></thead>
-<tbody id="historyTable"></tbody>
-</table>
+<section id="profile" class="section">
+<h2>Profile Settings</h2>
+<div class="grid">
+<div class="field"><label>Client ID</label><input readonly value="VFX-DEMO-10001"></div>
+<div class="field"><label>Full Name</label><input id="name" placeholder="Demo Client"></div>
+<div class="field"><label>Email</label><input id="email" type="email" placeholder="demo@vantagefx.test"></div>
+<div class="field"><label>Phone</label><input placeholder="Not verified"></div>
+<div class="field"><label>Country</label><select><option>Select</option><option>India</option><option>Nepal</option><option>Other</option></select></div>
 </div>
+<div class="actions"><button class="btn green" onclick="document.getElementById('profmsg').innerHTML='<div class=notice>Demo profile only; not saved to server.</div>'">Save Demo Profile</button></div>
+<div id="profmsg"></div>
+<div class="notice">Permanent profile storage requires backend integration.</div>
 </section>
 
-<section id="profile" class="page">
-<h1>My Profile</h1>
-<div class="subtitle">Demo account information</div>
-<div class="panel profile">
-<p><b>Full Name:</b> <span id="profileName">Demo Trader</span></p>
-<p><b>Email:</b> <span id="profileEmail">demo@example.com</span></p>
-<p><b>Country:</b> <span id="profileCountry">Not provided</span></p>
-<p><b>Client ID:</b> <span id="clientId"></span></p>
-<p><b>Account Type:</b> Demo</p>
-<p><b>Account Currency:</b> USD</p>
-<p><b>Account Status:</b> <span class="status">Demo Active</span></p>
-</div>
+<section id="security" class="section">
+<h2>Security</h2>
+<p>Password reset, email OTP, two-factor authentication and sessions require secure backend authentication.</p>
+<div class="notice">This static portal does not authenticate users or store passwords. Never put passwords or secret API keys in public frontend files.</div>
 </section>
 
-<section id="settings" class="page">
-<h1>Account Settings</h1>
-<div class="subtitle">Demo portal preferences</div>
-<div class="panel">
-<p>Account type: Demo Trading Account</p>
-<p>Virtual balance: $100,000 USD</p>
-<p>Trading execution: Simulated only</p>
-<p>Authentication: Browser demo session</p>
-<p>Real account registration, password security, identity verification and trading execution require a secure backend service.</p>
-<button class="secondary" onclick="resetDemo()">Reset Demo Account</button>
+<section id="support" class="section">
+<h2>Customer Support</h2>
+<div class="field">
+<label>Subject</label><input id="subject" placeholder="How can we help?">
+<label>Message</label><textarea id="message" rows="5" placeholder="Write your message"></textarea>
+<div class="actions"><button class="btn green" onclick="requestMsg('supmsg','Support ticket')">Create Demo Ticket</button></div>
+<div id="supmsg"></div>
 </div>
+<div class="notice">This only displays a local confirmation; no ticket is sent. Add verified support contact or ticket backend before launch.</div>
 </section>
 
-<footer>VANTAGE FX Demo Portal | Virtual trading environment</footer>
+<section id="notifications" class="section">
+<h2>Notifications</h2><div class="empty">No notifications. Server alerts and transaction updates are not connected.</div>
+</section>
 </main>
 </div>
 
+<div class="footer">VANTAGE FX Client Portal · Prototype only · Not a live brokerage account</div>
 <script>
-let balance=100000;
-let trades=[];
-let history=[];
-let ticket=10001;
-
-function loadDemo(){
-const params=new URLSearchParams(window.location.search);
-const name=params.get("name")||sessionStorage.getItem("demoName")||"Demo Trader";
-const email=params.get("email")||sessionStorage.getItem("demoEmail")||"demo@example.com";
-const country=params.get("country")||sessionStorage.getItem("demoCountry")||"Not provided";
-
-sessionStorage.setItem("demoName",name);
-sessionStorage.setItem("demoEmail",email);
-sessionStorage.setItem("demoCountry",country);
-
-document.getElementById("clientName").textContent=name;
-document.getElementById("profileName").textContent=name;
-document.getElementById("profileEmail").textContent=email;
-document.getElementById("profileCountry").textContent=country;
-document.getElementById("clientId").textContent="VFX-DEMO-"+Math.floor(100000+Math.random()*900000);
-
-if(sessionStorage.getItem("demoBalance")){
-balance=Number(sessionStorage.getItem("demoBalance"));
+function show(id,b){
+document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+if(b)b.classList.add('active');
+else{let n=[...document.querySelectorAll('.nav button')].find(x=>x.getAttribute('onclick').includes("'"+id+"'"));if(n)n.classList.add('active');}
+scrollTo({top:0,behavior:'smooth'});
 }
-render();
-changeChart();
+function requestMsg(id,type){
+document.getElementById(id).innerHTML='<div class="notice">This '+type+' was not sent or saved. Backend integration is required.</div>';
 }
-
-function showPage(page,button){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(page).classList.add("active");
-document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-render();
-}
-
-function changeChart(){
-const symbol=document.getElementById("symbol").value;
-document.getElementById("tradingview_chart").innerHTML="";
-new TradingView.widget({
-"autosize":true,
-"symbol":symbol,
-"interval":"15",
-"timezone":"Etc/UTC",
-"theme":"dark",
-"style":"1",
-"locale":"en",
-"toolbar_bg":"#102036",
-"enable_publishing":false,
-"hide_top_toolbar":false,
-"hide_legend":false,
-"container_id":"tradingview_chart"
-});
-}
-
-function openSymbol(symbol){
-document.getElementById("symbol").value=symbol;
-showPage("dashboard",document.querySelector(".sidebar button"));
-changeChart();
-}
-
-function placeTrade(){
-const market=document.getElementById("tradeSymbol").value;
-const side=document.getElementById("tradeSide").value;
-const lots=Number(document.getElementById("tradeLots").value);
-
-if(!lots||lots<=0){
-alert("Please enter a valid demo volume");
-return;
-}
-
-if(lots>100){
-alert("Demo volume limit is 100 lots");
-return;
-}
-
-trades.push({
-ticket:ticket++,
-market:market,
-side:side,
-lots:lots,
-status:"OPEN"
-});
-
-alert("Demo order placed successfully. This is a simulated order only.");
-render();
-}
-
-function closeTrade(id){
-const index=trades.findIndex(t=>t.ticket===id);
-if(index<0)return;
-
-const trade=trades[index];
-const result=(Math.random()*200-100)*trade.lots;
-balance+=result;
-
-history.push({
-ticket:trade.ticket,
-market:trade.market,
-side:trade.side,
-lots:trade.lots,
-result:result
-});
-
-trades.splice(index,1);
-sessionStorage.setItem("demoBalance",balance);
-render();
-}
-
-function render(){
-document.getElementById("balance").textContent="$"+balance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-document.getElementById("equity").textContent="$"+balance.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-document.getElementById("positionCount").textContent=trades.length;
-
-document.getElementById("ordersTable").innerHTML=trades.map(t=>
-`<tr>
-<td>${t.ticket}</td>
-<td>${t.market}</td>
-<td>${t.side}</td>
-<td>${t.lots}</td>
-<td class="status">${t.status}</td>
-<td><button class="secondary" onclick="closeTrade(${t.ticket})">Close</button></td>
-</tr>`).join("");
-
-document.getElementById("historyTable").innerHTML=history.map(t=>
-`<tr>
-<td>${t.ticket}</td>
-<td>${t.market}</td>
-<td>${t.side}</td>
-<td>${t.lots}</td>
-<td class="${t.result>=0?'green':'red'}">${t.result.toFixed(2)} USD</td>
-</tr>`).join("");
-}
-
-function resetDemo(){
-if(!confirm("Reset your demo account and clear demo trades?"))return;
-balance=100000;
-trades=[];
-history=[];
-ticket=10001;
-sessionStorage.removeItem("demoBalance");
-render();
-alert("Demo account reset");
-}
-
-function logout(){
-sessionStorage.removeItem("demoName");
-sessionStorage.removeItem("demoEmail");
-sessionStorage.removeItem("demoCountry");
-window.location.href="index.html";
-}
-
-loadDemo();
 </script>
 </body>
 </html>
