@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +29,7 @@ label{display:block;font-size:12px;font-weight:bold;margin:12px 0 6px}
 .tabs button,.tools button{font-size:11px;padding:8px}
 .charthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .charthead h2{margin:0;font-size:23px}
-#chart{height:490px;width:100%;position:relative}
+#chart{height:520px;width:100%;position:relative;min-width:0}
 #indicatorChart{height:150px;width:100%;margin-top:8px}
 .quotegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
 .quote,.metric{background:#f5f8f6;padding:12px;border-radius:7px}
@@ -91,6 +92,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
 <button class="active" onclick="setChartType('candles',this)">Candles</button>
 <button onclick="setChartType('line',this)">Line</button>
 <button onclick="resetChart()">Reset Zoom</button>
+<button onclick="loadCandles()">Refresh Data</button>
 <button onclick="fullscreenChart()">Fullscreen</button>
 </div>
 
@@ -209,6 +211,25 @@ let selected="EUR/USD",interval="15min",category="All",chartType="candles";
 let prices={},candles=[],balance=10000,positions=[],history=[];
 let mainChart,candleSeries,lineSeries,indicatorChart,indicatorSeries,overlaySeries=[];
 let pollBusy=false;
+let chartRequestId=0;
+const chartCache=new Map();
+const CACHE_TTL=60*1000;
+const CACHE_LIMIT=12;
+
+function cacheKey(symbol,tf){return "vantageChart:"+symbol+":"+tf}
+function readChartCache(symbol,tf){
+ try{
+  const item=JSON.parse(sessionStorage.getItem(cacheKey(symbol,tf))||"null");
+  if(item&&Array.isArray(item.candles)&&item.candles.length)return item;
+ }catch(e){}
+ return chartCache.get(cacheKey(symbol,tf))||null;
+}
+function writeChartCache(symbol,tf,data){
+ const key=cacheKey(symbol,tf),item={candles:data.candles,savedAt:Date.now(),source:data.source||"cache"};
+ chartCache.set(key,item);
+ try{sessionStorage.setItem(key,JSON.stringify(item))}catch(e){}
+ while(chartCache.size>CACHE_LIMIT)chartCache.delete(chartCache.keys().next().value);
+}
 
 try{
 let s=JSON.parse(localStorage.getItem("vantageDemoState")||"null");
@@ -263,13 +284,15 @@ function createChart(){
 const el=document.getElementById("chart");
 
 mainChart=LightweightCharts.createChart(el,{
-width:el.clientWidth,height:490,
+width:el.clientWidth,height:520,
 layout:{background:{color:"#ffffff"},textColor:"#26352c"},
 grid:{vertLines:{color:"#f0f2f0"},horzLines:{color:"#f0f2f0"}},
 crosshair:{mode:LightweightCharts.CrosshairMode.Normal},
-rightPriceScale:{borderColor:"#e1e8e3"},
-timeScale:{borderColor:"#e1e8e3",timeVisible:true,secondsVisible:false},
-handleScroll:true,handleScale:true
+rightPriceScale:{borderColor:"#e1e8e3",autoScale:true,scaleMargins:{top:0.12,bottom:0.12}},
+timeScale:{borderColor:"#e1e8e3",timeVisible:true,secondsVisible:false,
+ rightOffset:8,barSpacing:8,minBarSpacing:3},
+handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:true},
+handleScale:{mouseWheel:true,pinch:true,axisPressedMouseMove:true}
 });
 
 candleSeries=mainChart.addCandlestickSeries({
@@ -296,55 +319,53 @@ indicatorChart.applyOptions({width:document.getElementById("indicatorChart").cli
 });
 }
 
-function parseTime(s){
-let d=new Date(s.replace(" ","T")+"Z");
-if(Number.isNaN(d.getTime()))d=new Date(s);
-return Math.floor(d.getTime()/1000);
-}
-
-/* UPDATED HISTORICAL CANDLE LOADER */
+/* CACHE-FIRST, RACE-SAFE HISTORICAL CANDLE LOADER */
 async function loadCandles(){
-try{
-setStatus("chartStatus","Loading market chart...");
+ const requestId=++chartRequestId;
+ const symbol=selected,tf=interval;
+ const cached=readChartCache(symbol,tf);
 
-const url=API+"/market/time-series?symbol="+encodeURIComponent(selected)+"&interval="+interval;
-const response=await fetch(url);
-const data=await response.json();
+ if(cached&&Array.isArray(cached.candles)&&cached.candles.length){
+  candles=cached.candles;
+  candleSeries.setData(candles);
+  lineSeries.setData(candles.map(c=>({time:c.time,value:c.close})));
+  mainChart.timeScale().fitContent();
+  drawOverlay();
+  drawIndicator();
+  setStatus("chartStatus","Instant chart · cached candles · refreshing market data…","status ok");
+  if(Date.now()-cached.savedAt<CACHE_TTL)return;
+ }
 
-if(!response.ok)throw new Error(data.message||"Market API error");
-if(!Array.isArray(data.candles)||!data.candles.length)throw new Error("No historical candles received");
+ try{
+  setStatus("chartStatus",cached?"Refreshing chart data…":"Loading market chart…");
+  const url=API+"/market/time-series?symbol="+encodeURIComponent(symbol)+"&interval="+tf;
+  const response=await fetch(url,{cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.message||"Market API error");
+  if(!Array.isArray(data.candles)||!data.candles.length)throw new Error("No historical candles received");
 
-const parsed=data.candles.map(c=>({
-time:parseTime(c.time),
-open:Number(c.open),
-high:Number(c.high),
-low:Number(c.low),
-close:Number(c.close)
-})).filter(c=>
-Number.isFinite(c.time)&&
-c.open>0&&c.high>0&&c.low>0&&c.close>0
-);
+  const parsed=data.candles.map(c=>({
+   time:parseTime(c.time),open:Number(c.open),high:Number(c.high),low:Number(c.low),close:Number(c.close)
+  })).filter(c=>Number.isFinite(c.time)&&c.open>0&&c.high>0&&c.low>0&&c.close>0);
 
-parsed.sort((a,b)=>a.time-b.time);
+  parsed.sort((a,b)=>a.time-b.time);
+  const clean=parsed.filter((c,i)=>i===0||c.time!==parsed[i-1].time);
+  if(!clean.length)throw new Error("Candle timestamps or prices are invalid");
+  writeChartCache(symbol,tf,{candles:clean,source:data.source});
 
-candles=parsed.filter((c,i)=>i===0||c.time!==parsed[i-1].time);
-
-if(!candles.length)throw new Error("Candle timestamps or prices are invalid");
-
-candleSeries.setData(candles);
-lineSeries.setData(candles.map(c=>({time:c.time,value:c.close})));
-
-mainChart.timeScale().fitContent();
-
-drawOverlay();
-drawIndicator();
-
-setStatus("chartStatus","Chart connected · "+data.source+" · "+candles.length+" candles loaded","status ok");
-
-}catch(error){
-console.error("VANTAGE FX Chart Error:",error);
-setStatus("chartStatus","Chart error: "+error.message,"status error");
-}
+  if(requestId!==chartRequestId||symbol!==selected||tf!==interval)return;
+  candles=clean;
+  candleSeries.setData(candles);
+  lineSeries.setData(candles.map(c=>({time:c.time,value:c.close})));
+  mainChart.timeScale().fitContent();
+  drawOverlay();
+  drawIndicator();
+  setStatus("chartStatus","Chart connected · "+data.source+" · "+candles.length+" candles loaded","status ok");
+ }catch(error){
+  if(requestId!==chartRequestId)return;
+  console.error("VANTAGE FX Chart Error:",error);
+  setStatus("chartStatus",cached?"Cached chart shown · refresh failed":"Chart error: "+error.message,"status error");
+ }
 }
 
 function setIntervalChart(i,b){
@@ -411,7 +432,7 @@ candles[candles.length-1]=last;
 
 candleSeries.update(last);
 lineSeries.update({time:last.time,value:price});
-drawOverlay();drawIndicator();
+// Heavy indicator/overlay recalculation is skipped on live quote ticks.
 }
 
 function updateQuote(){
